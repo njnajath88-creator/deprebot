@@ -14,6 +14,7 @@ const sectionAForm = document.getElementById('section-a-form');
 const sectionABackBtn = document.getElementById('section-a-back-btn');
 const sectionAError = document.getElementById('section-a-error');
 const participantCodeInput = document.getElementById('participant-code-input');
+const participantAgeInput = document.getElementById('participant-age-input');
 const participantDateInput = document.getElementById('participant-date-input');
 const appShell = document.getElementById('app-shell');
 const participantBadge = document.getElementById('participant-badge');
@@ -33,6 +34,7 @@ const state = {
   introDismissed: false,
   demographics: {
     participantCode: '',
+    age: '',
     date: '',
   },
   currentIndex: 0,
@@ -71,6 +73,9 @@ function showSectionA() {
   }
   if (state.demographics.participantCode) {
     participantCodeInput.value = state.demographics.participantCode;
+  }
+  if (state.demographics.age) {
+    participantAgeInput.value = state.demographics.age;
   }
 
   const fromScreen = !welcomeScreen.classList.contains('hidden') ? welcomeScreen : appShell;
@@ -226,7 +231,7 @@ async function startScreening() {
   typingRow.remove();
 
   const infoLine = state.demographics.participantCode
-    ? ` (Participant Code: <strong>${escapeHtml(state.demographics.participantCode)}</strong> · Date: <strong>${escapeHtml(state.demographics.date)}</strong>)`
+    ? ` (Participant Code: <strong>${escapeHtml(state.demographics.participantCode)}</strong> · Age: <strong>${escapeHtml(state.demographics.age)}</strong> · Date: <strong>${escapeHtml(state.demographics.date)}</strong>)`
     : '';
 
   appendMessage(
@@ -270,6 +275,7 @@ function buildReportText(result) {
     ...(state.demographics.participantCode
       ? [
           `Participant Code: ${state.demographics.participantCode}`,
+          `Age: ${state.demographics.age}`,
           `Assessment Date: ${state.demographics.date}`,
         ]
       : []),
@@ -331,7 +337,7 @@ async function showResults() {
     ${
       state.demographics.participantCode
         ? `<p style="margin: 0 0 10px; font-size: 0.84rem; font-weight: 600; color: #0d545e;">
-            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)}
+            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)}
           </p>`
         : ''
     }
@@ -465,12 +471,20 @@ async function handleFreeTextSubmit(event) {
 sectionAForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const participantCode = participantCodeInput.value.trim();
+  const ageRaw = participantAgeInput.value.trim();
+  const ageNum = Number(ageRaw);
   const date = participantDateInput.value.trim();
 
   if (!participantCode) {
     sectionAError.textContent = 'Please enter a Participant Code to continue.';
     sectionAError.classList.remove('hidden');
     participantCodeInput.focus();
+    return;
+  }
+  if (!ageRaw || !Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+    sectionAError.textContent = 'Please enter a valid Age (1–120) to continue.';
+    sectionAError.classList.remove('hidden');
+    participantAgeInput.focus();
     return;
   }
   if (!date) {
@@ -481,7 +495,7 @@ sectionAForm.addEventListener('submit', (event) => {
   }
 
   sectionAError.classList.add('hidden');
-  state.demographics = { participantCode, date };
+  state.demographics = { participantCode, age: String(ageNum), date };
   openChatbot();
 });
 

@@ -78,7 +78,7 @@
       </div>
 
       <p class="section-a-note">
-        Please enter your participant code and date before beginning the screening questions.
+        Please enter your participant code, age, and date before beginning the screening questions.
       </p>
 
       <div id="section-a-error" class="form-error hidden" role="alert"></div>
@@ -92,6 +92,19 @@
             class="field-input"
             placeholder="e.g. P-001"
             maxlength="40"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="participant-age-input">Age</label>
+          <input
+            id="participant-age-input"
+            type="number"
+            class="field-input"
+            placeholder="e.g. 28"
+            min="1"
+            max="120"
             required
           />
         </div>
