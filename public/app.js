@@ -7,8 +7,6 @@ import {
 
 const introScreen = document.getElementById('intro-screen');
 const introStartBtn = document.getElementById('intro-start-btn');
-const studyScreen = document.getElementById('study-screen');
-const studyBeginBtn = document.getElementById('study-begin-btn');
 const appShell = document.getElementById('app-shell');
 const chatMessages = document.getElementById('chat-messages');
 const quickReplies = document.getElementById('quick-replies');
@@ -29,24 +27,16 @@ const state = {
   busy: false,
 };
 
-let autoIntroTimer = null;
-
-function showStudyBriefing() {
+function openChatbot() {
   if (state.introDismissed) return;
   state.introDismissed = true;
-  if (autoIntroTimer) clearTimeout(autoIntroTimer);
 
   introScreen.classList.add('fade-out');
   setTimeout(() => {
     introScreen.classList.add('hidden');
-    studyScreen.classList.remove('hidden');
-  }, 880);
-}
-
-function openChatbot() {
-  studyScreen.classList.add('hidden');
-  appShell.classList.remove('hidden');
-  startScreening();
+    appShell.classList.remove('hidden');
+    startScreening();
+  }, 580);
 }
 
 function updateProgress() {
@@ -384,10 +374,7 @@ async function handleFreeTextSubmit(event) {
   );
 }
 
-introStartBtn.addEventListener('click', showStudyBriefing);
-studyBeginBtn.addEventListener('click', openChatbot);
+introStartBtn.addEventListener('click', openChatbot);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
 chatForm.addEventListener('submit', handleFreeTextSubmit);
-
-autoIntroTimer = setTimeout(showStudyBriefing, 5500);

@@ -8,76 +8,54 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Small & Neat Intro Splash matching DepreBot Brand Logo -->
+  <!-- Redesigned DepreBot Introduction Screen -->
   <section id="intro-screen" class="intro-screen" aria-label="DepreBot Introduction">
     <div class="intro-card">
-      <div class="intro-badge" aria-hidden="true">
-        <svg class="bot-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="14" r="6.5" fill="#0D545E" />
-          <path d="M60 20V29" stroke="#0D545E" stroke-width="5" stroke-linecap="round" />
-          <rect x="12" y="51" width="12" height="24" rx="6" fill="#0D545E" />
-          <rect x="96" y="51" width="12" height="24" rx="6" fill="#0D545E" />
-          <rect x="19" y="27" width="82" height="68" rx="31" fill="#0D545E" />
-          <path d="M35 89L31 106L50 93Z" fill="#0D545E" />
-          <rect x="30" y="38" width="60" height="46" rx="22" fill="#E3F4EE" />
-          <path d="M60 44V49" stroke="#6FA8A5" stroke-width="4" stroke-linecap="round" />
-          <path d="M47 49L50.5 53" stroke="#6FA8A5" stroke-width="4" stroke-linecap="round" />
-          <path d="M73 49L69.5 53" stroke="#6FA8A5" stroke-width="4" stroke-linecap="round" />
-          <circle cx="60" cy="65" r="10.5" fill="#F27658" />
-          <path d="M34 65C44 64 53 69 59 79C48 79 38 74 34 65Z" fill="#BBDED3" stroke="#0D545E" stroke-width="1.6" stroke-linejoin="round" />
-          <path d="M86 65C76 64 67 69 61 79C72 79 82 74 86 65Z" fill="#BBDED3" stroke="#0D545E" stroke-width="1.6" stroke-linejoin="round" />
-        </svg>
-      </div>
-
-      <h1 class="intro-title">DepreBot</h1>
-      <p class="intro-subtitle">AI-Powered Depression Screening Chatbot</p>
-
-      <p class="intro-note">
-        A calm, private check-in using a 9-question wellness scale.
-      </p>
-
-      <div class="intro-loader" aria-hidden="true">
-        <div class="intro-loader-bar"></div>
-      </div>
-
-      <button id="intro-start-btn" class="primary-btn" type="button">
-        Continue
-      </button>
-    </div>
-  </section>
-
-  <!-- Research Questionnaire Introduction & Instructions Screen -->
-  <section id="study-screen" class="study-screen hidden" aria-label="Research Questionnaire Introduction and Instructions">
-    <div class="study-card">
-      <div class="study-top">
-        <img class="study-logo" src="./logo.svg" alt="DepreBot logo" />
-        <div>
-          <span class="study-eyebrow">Research Questionnaire</span>
-          <h2 class="study-title">
-            A Study on the Effectiveness of an AI-Based Interactive Tool for Depression Screening Among Depressed Patients at a Selected Hospital in Bengaluru
-          </h2>
+      <div class="intro-hero">
+        <div class="intro-badge" aria-hidden="true">
+          <img class="bot-emblem" src="./logo.svg" alt="" />
         </div>
+        <h1 class="intro-title">DepreBot</h1>
+        <p class="intro-subtitle">AI-Powered Depression Screening Chatbot</p>
       </div>
 
-      <div class="study-block">
-        <h3 class="study-heading">Introduction</h3>
-        <p class="study-text">
-          This proposed research tool is intended to collect information about participants’ depressive symptoms and their experience of using an AI-based interactive depression screening tool. The information collected will be used for the stated research purpose. Participation should be voluntary, and responses should be handled confidentially according to the approved study protocol.
-        </p>
-      </div>
+      <div class="intro-body">
+        <div class="intro-welcome">
+          <span class="welcome-label">Introduction</span>
+          <p class="welcome-copy">
+            Welcome to a calm, private check-in powered by an interactive screening scale.
+            Your participation is completely voluntary, and your responses stay confidential in your browser.
+          </p>
+        </div>
 
-      <div class="study-block">
-        <h3 class="study-heading">Instructions</h3>
-        <ul class="study-list">
-          <li>Read each question or statement carefully.</li>
-          <li>For Section A, provide the requested demographic and clinical information.</li>
-          <li>For Section B, choose the response that best describes your experience during the past two weeks.</li>
-        </ul>
-      </div>
+        <div class="intro-steps" aria-label="How it works">
+          <div class="step-chip">
+            <span class="step-num">01</span>
+            <div>
+              <strong>Read Carefully</strong>
+              <p>Take your time with each question.</p>
+            </div>
+          </div>
+          <div class="step-chip">
+            <span class="step-num">02</span>
+            <div>
+              <strong>Past Two Weeks</strong>
+              <p>Pick the option that best fits the last 14 days.</p>
+            </div>
+          </div>
+          <div class="step-chip">
+            <span class="step-num">03</span>
+            <div>
+              <strong>Severity Scale</strong>
+              <p>View your score, breakdown, and next steps.</p>
+            </div>
+          </div>
+        </div>
 
-      <button id="study-begin-btn" class="primary-btn" type="button">
-        Begin Screening Questionnaire
-      </button>
+        <button id="intro-start-btn" class="primary-btn" type="button">
+          Start Screening
+        </button>
+      </div>
     </div>
   </section>
 
