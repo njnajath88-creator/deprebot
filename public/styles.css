@@ -345,6 +345,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .field-label {
@@ -354,7 +355,10 @@ body {
 }
 
 .field-input {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1.5px solid var(--mint-200);
   background: var(--mint-50);
   border-radius: 12px;
@@ -363,6 +367,13 @@ body {
   color: var(--teal-950);
   outline: none;
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="date"].field-input {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 46px;
+  text-align: left;
 }
 
 .field-input:focus {
@@ -1033,8 +1044,11 @@ body {
   .welcome-screen,
   .section-a-screen {
     min-height: 100dvh;
-    padding: 16px;
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
     align-items: flex-start;
+  }
+  .section-a-card {
+    overflow: hidden;
   }
   .intro-screen,
   .welcome-screen {
