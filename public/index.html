@@ -306,13 +306,58 @@
 
         <div class="section-a-actions">
           <button id="section-a-back-btn" type="button" class="secondary-btn">Back</button>
-          <button id="section-a-submit-btn" type="submit" class="primary-btn">Continue to Screening</button>
+          <button id="section-a-submit-btn" type="submit" class="primary-btn">Continue</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 4. Main DepreBot Chatbot Application -->
+  <!-- 4. Clinical Characteristics -->
+  <section id="clinical-screen" class="section-a-screen hidden" aria-label="Clinical Characteristics">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section A (Continued)</span>
+          <h2 class="section-a-title">Clinical Characteristics</h2>
+        </div>
+      </div>
+
+      <div id="clinical-error" class="form-error hidden" role="alert"></div>
+
+      <form id="clinical-form" class="section-a-form" novalidate>
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">1. Have you previously been diagnosed with depression by a qualified health professional?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="clinical-diagnosis" value="Yes" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Yes</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-diagnosis" value="No" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">No</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-diagnosis" value="Prefer not to say" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Prefer not to say</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="section-a-actions">
+          <button id="clinical-back-btn" type="button" class="secondary-btn">Back</button>
+          <button id="clinical-submit-btn" type="submit" class="primary-btn">Continue to Screening</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Main DepreBot Chatbot Application -->
   <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
     <div class="chat-frame">
       <!-- Top Header -->

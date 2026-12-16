@@ -13,6 +13,10 @@ const sectionAScreen = document.getElementById('section-a-screen');
 const sectionAForm = document.getElementById('section-a-form');
 const sectionABackBtn = document.getElementById('section-a-back-btn');
 const sectionAError = document.getElementById('section-a-error');
+const clinicalScreen = document.getElementById('clinical-screen');
+const clinicalForm = document.getElementById('clinical-form');
+const clinicalBackBtn = document.getElementById('clinical-back-btn');
+const clinicalError = document.getElementById('clinical-error');
 const participantCodeInput = document.getElementById('participant-code-input');
 const participantAgeInput = document.getElementById('participant-age-input');
 const participantDateInput = document.getElementById('participant-date-input');
@@ -45,6 +49,7 @@ const state = {
     education: '',
     occupation: '',
     residence: '',
+    priorDiagnosis: '',
   },
   currentIndex: 0,
   answers: [],
@@ -106,6 +111,27 @@ function backToWelcome() {
   }, 380);
 }
 
+function showClinicalScreen() {
+  clinicalError.classList.add('hidden');
+  clinicalError.textContent = '';
+
+  sectionAScreen.classList.add('fade-out');
+  setTimeout(() => {
+    sectionAScreen.classList.add('hidden');
+    sectionAScreen.classList.remove('fade-out');
+    clinicalScreen.classList.remove('hidden');
+  }, 380);
+}
+
+function backToSectionA() {
+  clinicalScreen.classList.add('fade-out');
+  setTimeout(() => {
+    clinicalScreen.classList.add('hidden');
+    clinicalScreen.classList.remove('fade-out');
+    sectionAScreen.classList.remove('hidden');
+  }, 380);
+}
+
 function openChatbot() {
   if (state.demographics.participantCode) {
     participantBadge.textContent = `ID: ${state.demographics.participantCode}`;
@@ -114,10 +140,10 @@ function openChatbot() {
     participantBadge.classList.add('hidden');
   }
 
-  sectionAScreen.classList.add('fade-out');
+  clinicalScreen.classList.add('fade-out');
   setTimeout(() => {
-    sectionAScreen.classList.add('hidden');
-    sectionAScreen.classList.remove('fade-out');
+    clinicalScreen.classList.add('hidden');
+    clinicalScreen.classList.remove('fade-out');
     appShell.classList.remove('hidden');
     startScreening();
   }, 380);
@@ -291,6 +317,7 @@ function buildReportText(result) {
           `Educational Qualification: ${state.demographics.education}`,
           `Occupation: ${state.demographics.occupation}`,
           `Residence: ${state.demographics.residence}`,
+          `Prior Depression Diagnosis: ${state.demographics.priorDiagnosis}`,
         ]
       : []),
     `Generated: ${new Date().toLocaleString()}`,
@@ -352,7 +379,8 @@ async function showResults() {
       state.demographics.participantCode
         ? `<p style="margin: 0 0 10px; font-size: 0.84rem; font-weight: 600; color: #0d545e;">
             Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Sex: ${escapeHtml(state.demographics.sex)}<br>
-            Marital Status: ${escapeHtml(state.demographics.maritalStatus)} &nbsp;|&nbsp; Education: ${escapeHtml(state.demographics.education)} &nbsp;|&nbsp; Occupation: ${escapeHtml(state.demographics.occupation)} &nbsp;|&nbsp; Residence: ${escapeHtml(state.demographics.residence)}
+            Marital Status: ${escapeHtml(state.demographics.maritalStatus)} &nbsp;|&nbsp; Education: ${escapeHtml(state.demographics.education)} &nbsp;|&nbsp; Occupation: ${escapeHtml(state.demographics.occupation)} &nbsp;|&nbsp; Residence: ${escapeHtml(state.demographics.residence)}<br>
+            Prior Depression Diagnosis: ${escapeHtml(state.demographics.priorDiagnosis)}
           </p>`
         : ''
     }
@@ -587,6 +615,7 @@ sectionAForm.addEventListener('submit', (event) => {
 
   sectionAError.classList.add('hidden');
   state.demographics = {
+    ...state.demographics,
     participantCode,
     date,
     age: String(ageNum),
@@ -596,12 +625,26 @@ sectionAForm.addEventListener('submit', (event) => {
     occupation: occupationValue,
     residence: selectedResidenceRadio.value,
   };
+  showClinicalScreen();
+});
+
+clinicalForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const selectedDiagnosis = clinicalForm.querySelector('input[name="clinical-diagnosis"]:checked');
+  if (!selectedDiagnosis) {
+    clinicalError.textContent = 'Please select an option to continue.';
+    clinicalError.classList.remove('hidden');
+    return;
+  }
+  clinicalError.classList.add('hidden');
+  state.demographics.priorDiagnosis = selectedDiagnosis.value;
   openChatbot();
 });
 
 introContinueBtn.addEventListener('click', showWelcomeCard);
 welcomeStartBtn.addEventListener('click', showSectionA);
 sectionABackBtn.addEventListener('click', backToWelcome);
+clinicalBackBtn.addEventListener('click', backToSectionA);
 editInfoBtn.addEventListener('click', showSectionA);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
