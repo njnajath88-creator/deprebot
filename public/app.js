@@ -640,23 +640,57 @@ sectionAForm.addEventListener('submit', (event) => {
   showClinicalScreen();
 });
 
+function scrollToNextQuestion(currentField, targetOverride = null) {
+  const target = targetOverride || currentField?.nextElementSibling;
+  if (!target) return;
+  setTimeout(() => {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 120);
+}
+
+sectionAForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (!radio.checked || radio.value === 'Other') return;
+    const field = radio.closest('.form-field');
+    scrollToNextQuestion(field);
+  });
+});
+
 clinicalForm.querySelectorAll('input[name="clinical-diagnosis"]').forEach((radio) => {
   radio.addEventListener('change', () => {
-    if (radio.value !== 'Yes' && radio.checked) {
+    if (!radio.checked) return;
+    const currentField = radio.closest('.form-field');
+    if (radio.value !== 'Yes') {
       clinicalForm.querySelectorAll('input[name="clinical-duration"]').forEach((r) => {
         r.checked = false;
       });
+      const q3Field = clinicalForm.querySelector('input[name="clinical-treatment"]')?.closest('.form-field');
+      scrollToNextQuestion(currentField, q3Field);
+    } else {
+      scrollToNextQuestion(currentField);
     }
+  });
+});
+
+clinicalForm.querySelectorAll('input[name="clinical-duration"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (!radio.checked) return;
+    scrollToNextQuestion(radio.closest('.form-field'));
   });
 });
 
 clinicalForm.querySelectorAll('input[name="clinical-treatment"]').forEach((radio) => {
   radio.addEventListener('change', () => {
-    if (radio.value !== 'Yes' && radio.checked) {
+    if (!radio.checked) return;
+    const currentField = radio.closest('.form-field');
+    if (radio.value !== 'Yes') {
       clinicalForm.querySelectorAll('input[name="clinical-treatment-type"]').forEach((c) => {
         c.checked = false;
       });
       treatmentOtherInput.value = '';
+      scrollToNextQuestion(currentField, clinicalForm.querySelector('.section-a-actions'));
+    } else {
+      scrollToNextQuestion(currentField);
     }
   });
 });
