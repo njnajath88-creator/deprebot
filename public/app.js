@@ -9,7 +9,15 @@ const introScreen = document.getElementById('intro-screen');
 const introContinueBtn = document.getElementById('intro-continue-btn');
 const welcomeScreen = document.getElementById('welcome-screen');
 const welcomeStartBtn = document.getElementById('welcome-start-btn');
+const sectionAScreen = document.getElementById('section-a-screen');
+const sectionAForm = document.getElementById('section-a-form');
+const sectionABackBtn = document.getElementById('section-a-back-btn');
+const sectionAError = document.getElementById('section-a-error');
+const participantCodeInput = document.getElementById('participant-code-input');
+const participantDateInput = document.getElementById('participant-date-input');
 const appShell = document.getElementById('app-shell');
+const participantBadge = document.getElementById('participant-badge');
+const editInfoBtn = document.getElementById('edit-info-btn');
 const chatMessages = document.getElementById('chat-messages');
 const quickReplies = document.getElementById('quick-replies');
 const chatForm = document.getElementById('chat-form');
@@ -23,6 +31,10 @@ const progressRole = document.getElementById('progress-bar-role');
 
 const state = {
   introDismissed: false,
+  demographics: {
+    participantCode: '',
+    date: '',
+  },
   currentIndex: 0,
   answers: [],
   completed: false,
@@ -30,6 +42,14 @@ const state = {
 };
 
 let autoIntroTimer = null;
+
+function getTodayDateString() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 function showWelcomeCard() {
   if (state.introDismissed) return;
@@ -43,13 +63,50 @@ function showWelcomeCard() {
   }, 880);
 }
 
-function openChatbot() {
-  welcomeScreen.classList.add('fade-out');
+function showSectionA() {
+  sectionAError.classList.add('hidden');
+  sectionAError.textContent = '';
+  if (!participantDateInput.value) {
+    participantDateInput.value = state.demographics.date || getTodayDateString();
+  }
+  if (state.demographics.participantCode) {
+    participantCodeInput.value = state.demographics.participantCode;
+  }
+
+  const fromScreen = !welcomeScreen.classList.contains('hidden') ? welcomeScreen : appShell;
+  fromScreen.classList.add('fade-out');
   setTimeout(() => {
-    welcomeScreen.classList.add('hidden');
+    fromScreen.classList.add('hidden');
+    fromScreen.classList.remove('fade-out');
+    sectionAScreen.classList.remove('hidden');
+    participantCodeInput.focus();
+  }, 380);
+}
+
+function backToWelcome() {
+  sectionAScreen.classList.add('fade-out');
+  setTimeout(() => {
+    sectionAScreen.classList.add('hidden');
+    sectionAScreen.classList.remove('fade-out');
+    welcomeScreen.classList.remove('hidden');
+  }, 380);
+}
+
+function openChatbot() {
+  if (state.demographics.participantCode) {
+    participantBadge.textContent = `ID: ${state.demographics.participantCode}`;
+    participantBadge.classList.remove('hidden');
+  } else {
+    participantBadge.classList.add('hidden');
+  }
+
+  sectionAScreen.classList.add('fade-out');
+  setTimeout(() => {
+    sectionAScreen.classList.add('hidden');
+    sectionAScreen.classList.remove('fade-out');
     appShell.classList.remove('hidden');
     startScreening();
-  }, 420);
+  }, 380);
 }
 
 function updateProgress() {
@@ -168,9 +225,13 @@ async function startScreening() {
   await delay(400);
   typingRow.remove();
 
+  const infoLine = state.demographics.participantCode
+    ? ` (Participant Code: <strong>${escapeHtml(state.demographics.participantCode)}</strong> · Date: <strong>${escapeHtml(state.demographics.date)}</strong>)`
+    : '';
+
   appendMessage(
     'bot',
-    'Hello, I am <strong>DepreBot</strong>. I will ask you <strong>9 brief questions</strong> about how you have been feeling over the past <strong>2 weeks</strong> to calculate a depression screening scale (PHQ-9).',
+    `Hello, I am <strong>DepreBot</strong>${infoLine}. Let us begin <strong>Section B</strong>: I will ask you <strong>9 brief questions</strong> about how you have been feeling over the past <strong>2 weeks</strong> to calculate a depression screening scale (PHQ-9).`,
   );
 
   await askCurrentQuestion();
@@ -206,7 +267,13 @@ async function handleScaleAnswer(value, displayLabel) {
 function buildReportText(result) {
   const lines = [
     'DepreBot — Depression Screening Summary (PHQ-9 Based)',
-    `Date: ${new Date().toLocaleString()}`,
+    ...(state.demographics.participantCode
+      ? [
+          `Participant Code: ${state.demographics.participantCode}`,
+          `Assessment Date: ${state.demographics.date}`,
+        ]
+      : []),
+    `Generated: ${new Date().toLocaleString()}`,
     `Total Score: ${result.totalScore} / ${result.maxScore}`,
     `Severity Scale: ${result.band.label}`,
     '',
@@ -260,6 +327,14 @@ async function showResults() {
       <div class="result-score-pill">Scale Score: ${result.totalScore} / ${result.maxScore}</div>
       <span class="result-band-badge" style="background: ${result.band.color};">${escapeHtml(result.band.label)}</span>
     </div>
+
+    ${
+      state.demographics.participantCode
+        ? `<p style="margin: 0 0 10px; font-size: 0.84rem; font-weight: 600; color: #0d545e;">
+            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)}
+          </p>`
+        : ''
+    }
 
     <p style="margin: 0; font-size: 0.94rem; line-height: 1.5; color: #1e293b;">
       ${escapeHtml(result.band.summary)}
@@ -387,8 +462,33 @@ async function handleFreeTextSubmit(event) {
   );
 }
 
+sectionAForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const participantCode = participantCodeInput.value.trim();
+  const date = participantDateInput.value.trim();
+
+  if (!participantCode) {
+    sectionAError.textContent = 'Please enter a Participant Code to continue.';
+    sectionAError.classList.remove('hidden');
+    participantCodeInput.focus();
+    return;
+  }
+  if (!date) {
+    sectionAError.textContent = 'Please select a Date to continue.';
+    sectionAError.classList.remove('hidden');
+    participantDateInput.focus();
+    return;
+  }
+
+  sectionAError.classList.add('hidden');
+  state.demographics = { participantCode, date };
+  openChatbot();
+});
+
 introContinueBtn.addEventListener('click', showWelcomeCard);
-welcomeStartBtn.addEventListener('click', openChatbot);
+welcomeStartBtn.addEventListener('click', showSectionA);
+sectionABackBtn.addEventListener('click', backToWelcome);
+editInfoBtn.addEventListener('click', showSectionA);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
 chatForm.addEventListener('submit', handleFreeTextSubmit);

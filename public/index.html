@@ -66,7 +66,55 @@
     </div>
   </section>
 
-  <!-- 3. Main DepreBot Chatbot Application -->
+  <!-- 3. Section A : Demographic Variable -->
+  <section id="section-a-screen" class="section-a-screen hidden" aria-label="Section A Demographic Variable">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Participant Information</span>
+          <h2 class="section-a-title">Section A : Demographic Variable</h2>
+        </div>
+      </div>
+
+      <p class="section-a-note">
+        Please enter your participant code and date before beginning the screening questions.
+      </p>
+
+      <div id="section-a-error" class="form-error hidden" role="alert"></div>
+
+      <form id="section-a-form" class="section-a-form" novalidate>
+        <div class="form-field">
+          <label class="field-label" for="participant-code-input">Participant Code</label>
+          <input
+            id="participant-code-input"
+            type="text"
+            class="field-input"
+            placeholder="e.g. P-001"
+            maxlength="40"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="participant-date-input">Date</label>
+          <input
+            id="participant-date-input"
+            type="date"
+            class="field-input"
+            required
+          />
+        </div>
+
+        <div class="section-a-actions">
+          <button id="section-a-back-btn" type="button" class="secondary-btn">Back</button>
+          <button id="section-a-submit-btn" type="submit" class="primary-btn">Continue to Screening</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. Main DepreBot Chatbot Application -->
   <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
     <div class="chat-frame">
       <!-- Top Header -->
@@ -95,12 +143,16 @@
             <div class="header-title-row">
               <h2 class="header-title">DepreBot</h2>
               <span class="status-pill"><span class="status-dot"></span>Online</span>
+              <span id="participant-badge" class="participant-pill hidden"></span>
             </div>
             <p class="header-subtitle">AI-Powered Depression Screening Chatbot</p>
           </div>
         </div>
 
         <div class="header-actions">
+          <button id="edit-info-btn" class="ghost-btn" type="button" title="Edit Participant Code and Date">
+            Edit Info
+          </button>
           <button id="back-btn" class="ghost-btn" type="button" title="Go back to previous question" disabled>
             Back
           </button>

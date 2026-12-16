@@ -265,6 +265,136 @@ body {
   box-shadow: 0 12px 24px -6px rgba(13, 84, 94, 0.55);
 }
 
+/* ---------- 3. Section A : Demographic Variable Screen ---------- */
+.section-a-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.4s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.section-a-screen.fade-out {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+  pointer-events: none;
+}
+
+.section-a-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--white);
+  border: 1px solid var(--mint-200);
+  border-radius: var(--radius-xl);
+  padding: 30px 28px;
+  box-shadow: var(--shadow-card);
+  animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-a-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mint-100);
+  margin-bottom: 16px;
+}
+
+.section-a-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.section-a-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--coral-500);
+  margin-bottom: 3px;
+}
+
+.section-a-title {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--teal-800);
+}
+
+.section-a-note {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--slate-500);
+}
+
+.form-error {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.section-a-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--teal-800);
+}
+
+.field-input {
+  width: 100%;
+  border: 1.5px solid var(--mint-200);
+  background: var(--mint-50);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.96rem;
+  color: var(--teal-950);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-input:focus {
+  background: var(--white);
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(13, 84, 94, 0.14);
+}
+
+.section-a-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.participant-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
 /* ---------- Main Chat App Shell ---------- */
 .app-shell {
   min-height: 100vh;
