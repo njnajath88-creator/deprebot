@@ -546,6 +546,11 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+}
+
+.brand-group > div {
+  min-width: 0;
 }
 
 .header-avatar {
@@ -562,7 +567,8 @@ body {
 .header-title-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
 }
 
 .header-title {
@@ -598,6 +604,7 @@ body {
 .header-actions {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .ghost-btn {
@@ -608,6 +615,7 @@ body {
   padding: 7px 12px;
   font-size: 0.82rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, opacity 0.15s ease;
 }
@@ -1020,22 +1028,116 @@ body {
   40% { transform: scale(1); opacity: 1; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .intro-screen,
+  .welcome-screen,
+  .section-a-screen {
+    min-height: 100dvh;
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .intro-screen,
+  .welcome-screen {
+    align-items: center;
+  }
+  .splash-card,
+  .welcome-body,
+  .section-a-card {
+    padding: 22px 18px;
+  }
+  .welcome-hero {
+    padding: 24px 18px 18px;
+  }
+  .section-a-actions {
+    grid-template-columns: 1fr;
+  }
+  .section-a-actions .secondary-btn {
+    order: 2;
+  }
+  .field-input,
+  .other-line-input,
+  .chat-input {
+    font-size: 16px;
+  }
+
   .app-shell {
+    min-height: 100dvh;
     padding: 0;
   }
   .chat-frame {
     height: 100vh;
+    height: 100dvh;
     border-radius: 0;
     border: none;
   }
   .chat-header {
-    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
+  }
+  .header-avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .header-title {
+    font-size: 1.05rem;
+  }
+  .header-subtitle {
+    font-size: 0.75rem;
+  }
+  .participant-pill {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .ghost-btn {
+    padding: 7px 8px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .progress-strip {
+    padding: 8px 14px 10px;
   }
   .chat-messages {
-    padding: 16px;
+    padding: 14px;
+    gap: 12px;
   }
   .bubble {
-    max-width: 90%;
+    max-width: 88%;
+    font-size: 0.92rem;
+    padding: 11px 14px;
+  }
+  .chat-composer {
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .quick-replies {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .quick-btn {
+    width: 100%;
+    padding: 9px 8px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .chat-input {
+    padding: 10px 12px;
+  }
+  .send-btn {
+    padding: 0 14px;
+  }
+  .disclaimer-foot {
+    font-size: 0.68rem;
+    line-height: 1.35;
   }
 }
