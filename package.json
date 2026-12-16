@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "description": "DepreBot - AI-Powered Depression Screening Chatbot",
   "type": "module",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node scripts/dev-server.js",
     "test": "node --test tests/*.test.js"
   }
 }
