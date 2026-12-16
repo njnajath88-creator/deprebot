@@ -128,7 +128,7 @@ export const SEVERITY_BANDS = [
     max: 4,
     key: 'minimal',
     label: 'Minimal or None',
-    color: '#0EA5E9',
+    color: '#4D908E',
     summary: 'Your responses suggest minimal or no depressive symptoms over the past two weeks.',
     guidance: [
       'Keep up the daily habits that support your sleep, movement, and social connection.',
@@ -140,7 +140,7 @@ export const SEVERITY_BANDS = [
     max: 9,
     key: 'mild',
     label: 'Mild Depression',
-    color: '#2563EB',
+    color: '#136B77',
     summary: 'Your responses point toward mild depressive symptoms that are worth monitoring gently.',
     guidance: [
       'Focus on small, steady routines: regular sleep hours, brief daylight walks, and staying connected with a friend.',
@@ -152,7 +152,7 @@ export const SEVERITY_BANDS = [
     max: 14,
     key: 'moderate',
     label: 'Moderate Depression',
-    color: '#1D4ED8',
+    color: '#0D545E',
     summary: 'Your score falls in the moderate range, meaning symptoms are likely affecting your day-to-day comfort.',
     guidance: [
       'Scheduling a conversation with a doctor, therapist, or mental health counselor is strongly recommended.',
@@ -164,7 +164,7 @@ export const SEVERITY_BANDS = [
     max: 19,
     key: 'moderately_severe',
     label: 'Moderately Severe Depression',
-    color: '#D97706',
+    color: '#F27658',
     summary: 'Your responses indicate moderately severe symptoms that deserve dedicated professional care.',
     guidance: [
       'Please reach out to a healthcare professional or mental health specialist soon to discuss structured support.',

@@ -290,7 +290,7 @@ async function showResults() {
       </div>
     </div>
 
-    <strong style="font-size: 0.9rem; color: #1e40af;">Suggested Next Steps</strong>
+    <strong style="font-size: 0.9rem; color: #0d545e;">Suggested Next Steps</strong>
     <ul class="guidance-list">
       ${result.band.guidance.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
     </ul>
