@@ -349,6 +349,97 @@
           </div>
         </fieldset>
 
+        <fieldset id="clinical-duration-group" class="form-field sex-fieldset hidden">
+          <legend class="field-label">2. If yes, how long ago were you first diagnosed?</legend>
+          <div class="tick-options tick-options-grid">
+            <label class="tick-option">
+              <input type="radio" name="clinical-duration" value="0–6 months" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0–6 months</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-duration" value="6–12 months" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">6–12 months</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-duration" value="1–5 years" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1–5 years</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-duration" value="More than 5 years" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">More than 5 years</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">3. Are you currently receiving treatment for depression?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="clinical-treatment" value="Yes" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Yes</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-treatment" value="No" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">No</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="clinical-treatment" value="Prefer not to say" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Prefer not to say</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset id="clinical-treatment-type-group" class="form-field sex-fieldset hidden">
+          <legend class="field-label">4. If yes, what type of treatment are you currently receiving? (Select all that apply)</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="checkbox" name="clinical-treatment-type" value="Medication" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Medication</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="checkbox" name="clinical-treatment-type" value="Counselling / psychotherapy" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Counselling / psychotherapy</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="checkbox" name="clinical-treatment-type" value="Both" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Both</span>
+            </label>
+
+            <div class="tick-option tick-option-other">
+              <label class="tick-other-toggle">
+                <input id="treatment-other-checkbox" type="checkbox" name="clinical-treatment-type" value="Other" class="tick-input" />
+                <span class="tick-box" aria-hidden="true"></span>
+                <span class="tick-text">Other:</span>
+              </label>
+              <input
+                id="treatment-other-input"
+                type="text"
+                class="other-line-input"
+                placeholder="Please specify..."
+                maxlength="60"
+                aria-label="Other treatment type"
+              />
+            </div>
+          </div>
+        </fieldset>
+
         <div class="section-a-actions">
           <button id="clinical-back-btn" type="button" class="secondary-btn">Back</button>
           <button id="clinical-submit-btn" type="submit" class="primary-btn">Continue to Screening</button>

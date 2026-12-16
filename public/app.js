@@ -17,6 +17,10 @@ const clinicalScreen = document.getElementById('clinical-screen');
 const clinicalForm = document.getElementById('clinical-form');
 const clinicalBackBtn = document.getElementById('clinical-back-btn');
 const clinicalError = document.getElementById('clinical-error');
+const clinicalDurationGroup = document.getElementById('clinical-duration-group');
+const clinicalTreatmentTypeGroup = document.getElementById('clinical-treatment-type-group');
+const treatmentOtherCheckbox = document.getElementById('treatment-other-checkbox');
+const treatmentOtherInput = document.getElementById('treatment-other-input');
 const participantCodeInput = document.getElementById('participant-code-input');
 const participantAgeInput = document.getElementById('participant-age-input');
 const participantDateInput = document.getElementById('participant-date-input');
@@ -50,6 +54,9 @@ const state = {
     occupation: '',
     residence: '',
     priorDiagnosis: '',
+    diagnosisDuration: '',
+    currentTreatment: '',
+    treatmentTypes: '',
   },
   currentIndex: 0,
   answers: [],
@@ -318,6 +325,13 @@ function buildReportText(result) {
           `Occupation: ${state.demographics.occupation}`,
           `Residence: ${state.demographics.residence}`,
           `Prior Depression Diagnosis: ${state.demographics.priorDiagnosis}`,
+          ...(state.demographics.diagnosisDuration
+            ? [`Diagnosis Duration: ${state.demographics.diagnosisDuration}`]
+            : []),
+          `Currently Receiving Treatment: ${state.demographics.currentTreatment}`,
+          ...(state.demographics.treatmentTypes
+            ? [`Treatment Type(s): ${state.demographics.treatmentTypes}`]
+            : []),
         ]
       : []),
     `Generated: ${new Date().toLocaleString()}`,
@@ -380,7 +394,7 @@ async function showResults() {
         ? `<p style="margin: 0 0 10px; font-size: 0.84rem; font-weight: 600; color: #0d545e;">
             Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Sex: ${escapeHtml(state.demographics.sex)}<br>
             Marital Status: ${escapeHtml(state.demographics.maritalStatus)} &nbsp;|&nbsp; Education: ${escapeHtml(state.demographics.education)} &nbsp;|&nbsp; Occupation: ${escapeHtml(state.demographics.occupation)} &nbsp;|&nbsp; Residence: ${escapeHtml(state.demographics.residence)}<br>
-            Prior Depression Diagnosis: ${escapeHtml(state.demographics.priorDiagnosis)}
+            Prior Diagnosis: ${escapeHtml(state.demographics.priorDiagnosis)}${state.demographics.diagnosisDuration ? ` (${escapeHtml(state.demographics.diagnosisDuration)})` : ''} &nbsp;|&nbsp; Current Treatment: ${escapeHtml(state.demographics.currentTreatment)}${state.demographics.treatmentTypes ? ` (${escapeHtml(state.demographics.treatmentTypes)})` : ''}
           </p>`
         : ''
     }
@@ -628,16 +642,104 @@ sectionAForm.addEventListener('submit', (event) => {
   showClinicalScreen();
 });
 
+clinicalForm.querySelectorAll('input[name="clinical-diagnosis"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (radio.value === 'Yes' && radio.checked) {
+      clinicalDurationGroup.classList.remove('hidden');
+    } else if (radio.checked) {
+      clinicalDurationGroup.classList.add('hidden');
+      clinicalForm.querySelectorAll('input[name="clinical-duration"]').forEach((r) => {
+        r.checked = false;
+      });
+    }
+  });
+});
+
+clinicalForm.querySelectorAll('input[name="clinical-treatment"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (radio.value === 'Yes' && radio.checked) {
+      clinicalTreatmentTypeGroup.classList.remove('hidden');
+    } else if (radio.checked) {
+      clinicalTreatmentTypeGroup.classList.add('hidden');
+      clinicalForm.querySelectorAll('input[name="clinical-treatment-type"]').forEach((c) => {
+        c.checked = false;
+      });
+      treatmentOtherInput.value = '';
+    }
+  });
+});
+
+treatmentOtherInput.addEventListener('focus', () => {
+  treatmentOtherCheckbox.checked = true;
+});
+
+treatmentOtherCheckbox.addEventListener('change', () => {
+  if (treatmentOtherCheckbox.checked) {
+    treatmentOtherInput.focus();
+  }
+});
+
 clinicalForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const selectedDiagnosis = clinicalForm.querySelector('input[name="clinical-diagnosis"]:checked');
   if (!selectedDiagnosis) {
-    clinicalError.textContent = 'Please select an option to continue.';
+    clinicalError.textContent = 'Please answer Question 1 to continue.';
     clinicalError.classList.remove('hidden');
     return;
   }
+
+  let diagnosisDuration = '';
+  if (selectedDiagnosis.value === 'Yes') {
+    const selectedDuration = clinicalForm.querySelector('input[name="clinical-duration"]:checked');
+    if (!selectedDuration) {
+      clinicalError.textContent = 'Please select how long ago you were first diagnosed (Question 2).';
+      clinicalError.classList.remove('hidden');
+      return;
+    }
+    diagnosisDuration = selectedDuration.value;
+  }
+
+  const selectedTreatment = clinicalForm.querySelector('input[name="clinical-treatment"]:checked');
+  if (!selectedTreatment) {
+    clinicalError.textContent = 'Please answer Question 3 to continue.';
+    clinicalError.classList.remove('hidden');
+    return;
+  }
+
+  let treatmentTypes = '';
+  if (selectedTreatment.value === 'Yes') {
+    const checkedTypes = Array.from(
+      clinicalForm.querySelectorAll('input[name="clinical-treatment-type"]:checked'),
+    );
+    if (checkedTypes.length === 0) {
+      clinicalError.textContent = 'Please select at least one treatment type (Question 4).';
+      clinicalError.classList.remove('hidden');
+      return;
+    }
+
+    const labels = [];
+    for (const box of checkedTypes) {
+      if (box.value === 'Other') {
+        const customTreatment = treatmentOtherInput.value.trim();
+        if (!customTreatment) {
+          clinicalError.textContent = 'Please specify your treatment under Other.';
+          clinicalError.classList.remove('hidden');
+          treatmentOtherInput.focus();
+          return;
+        }
+        labels.push(`Other (${customTreatment})`);
+      } else {
+        labels.push(box.value);
+      }
+    }
+    treatmentTypes = labels.join(', ');
+  }
+
   clinicalError.classList.add('hidden');
   state.demographics.priorDiagnosis = selectedDiagnosis.value;
+  state.demographics.diagnosisDuration = diagnosisDuration;
+  state.demographics.currentTreatment = selectedTreatment.value;
+  state.demographics.treatmentTypes = treatmentTypes;
   openChatbot();
 });
 
