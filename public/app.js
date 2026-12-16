@@ -1,0 +1,385 @@
+import {
+  RESPONSE_OPTIONS,
+  SCREENING_QUESTIONS,
+  evaluateScreening,
+  parseScaleInput,
+} from './scoring.js';
+
+const introScreen = document.getElementById('intro-screen');
+const introStartBtn = document.getElementById('intro-start-btn');
+const appShell = document.getElementById('app-shell');
+const chatMessages = document.getElementById('chat-messages');
+const quickReplies = document.getElementById('quick-replies');
+const chatForm = document.getElementById('chat-form');
+const userInput = document.getElementById('user-input');
+const backBtn = document.getElementById('back-btn');
+const restartBtn = document.getElementById('restart-btn');
+const progressLabel = document.getElementById('progress-label');
+const progressPercent = document.getElementById('progress-percent');
+const progressFill = document.getElementById('progress-fill');
+const progressRole = document.getElementById('progress-bar-role');
+
+const state = {
+  introDismissed: false,
+  currentIndex: 0,
+  answers: [],
+  completed: false,
+  busy: false,
+};
+
+let autoIntroTimer = null;
+
+function openChatbot() {
+  if (state.introDismissed) return;
+  state.introDismissed = true;
+  if (autoIntroTimer) clearTimeout(autoIntroTimer);
+
+  introScreen.classList.add('fade-out');
+  setTimeout(() => {
+    introScreen.classList.add('hidden');
+    appShell.classList.remove('hidden');
+    startScreening();
+  }, 420);
+}
+
+function updateProgress() {
+  const answeredCount = state.answers.length;
+  const total = SCREENING_QUESTIONS.length;
+  const pct = Math.round((answeredCount / total) * 100);
+
+  if (state.completed) {
+    progressLabel.textContent = `Completed (${total} of ${total})`;
+  } else {
+    progressLabel.textContent = `Question ${Math.min(state.currentIndex + 1, total)} of ${total}`;
+  }
+  progressPercent.textContent = `${pct}%`;
+  progressFill.style.width = `${pct}%`;
+  progressRole.setAttribute('aria-valuenow', String(answeredCount));
+  backBtn.disabled = state.answers.length === 0 || state.busy;
+}
+
+function scrollToBottom() {
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function appendMessage(role, contentHtml) {
+  const row = document.createElement('div');
+  row.className = `msg-row ${role}`;
+
+  if (role === 'bot') {
+    const avatar = document.createElement('div');
+    avatar.className = 'msg-avatar';
+    avatar.textContent = 'DB';
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = contentHtml;
+  row.appendChild(bubble);
+
+  chatMessages.appendChild(row);
+  scrollToBottom();
+  return row;
+}
+
+function showTypingIndicator() {
+  return appendMessage(
+    'bot',
+    '<div class="typing-dots" aria-label="DepreBot is typing"><span></span><span></span><span></span></div>',
+  );
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderQuickReplies() {
+  quickReplies.innerHTML = '';
+  if (state.completed) {
+    const retake = document.createElement('button');
+    retake.type = 'button';
+    retake.className = 'quick-btn';
+    retake.textContent = 'Retake Screening';
+    retake.addEventListener('click', startScreening);
+    quickReplies.appendChild(retake);
+    return;
+  }
+
+  RESPONSE_OPTIONS.forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quick-btn';
+    btn.textContent = opt.shortLabel;
+    btn.disabled = state.busy;
+    btn.addEventListener('click', () => handleScaleAnswer(opt.value, opt.label));
+    quickReplies.appendChild(btn);
+  });
+}
+
+async function askCurrentQuestion() {
+  const q = SCREENING_QUESTIONS[state.currentIndex];
+  if (!q) return;
+
+  state.busy = true;
+  renderQuickReplies();
+  updateProgress();
+
+  const typingRow = showTypingIndicator();
+  await delay(460);
+  typingRow.remove();
+
+  appendMessage(
+    'bot',
+    `<span class="question-tag">Question ${q.number} of ${SCREENING_QUESTIONS.length}</span><br>${escapeHtml(q.prompt)}`,
+  );
+
+  state.busy = false;
+  renderQuickReplies();
+  updateProgress();
+}
+
+async function startScreening() {
+  state.currentIndex = 0;
+  state.answers = [];
+  state.completed = false;
+  state.busy = true;
+  chatMessages.innerHTML = '';
+  renderQuickReplies();
+  updateProgress();
+
+  const typingRow = showTypingIndicator();
+  await delay(400);
+  typingRow.remove();
+
+  appendMessage(
+    'bot',
+    'Hello, I am <strong>DepreBot</strong>. I will ask you <strong>9 brief questions</strong> about how you have been feeling over the past <strong>2 weeks</strong> to calculate a depression screening scale (PHQ-9).',
+  );
+
+  await askCurrentQuestion();
+}
+
+async function handleScaleAnswer(value, displayLabel) {
+  if (state.busy || state.completed) return;
+
+  const currentQuestion = SCREENING_QUESTIONS[state.currentIndex];
+  state.busy = true;
+  renderQuickReplies();
+
+  appendMessage('user', escapeHtml(displayLabel));
+  state.answers.push(value);
+  updateProgress();
+
+  const typingRow = showTypingIndicator();
+  await delay(420);
+  typingRow.remove();
+
+  const empathyText = currentQuestion.empathy[value];
+  appendMessage('bot', escapeHtml(empathyText));
+
+  state.currentIndex += 1;
+
+  if (state.currentIndex < SCREENING_QUESTIONS.length) {
+    await askCurrentQuestion();
+  } else {
+    await showResults();
+  }
+}
+
+function buildReportText(result) {
+  const lines = [
+    'DepreBot — Depression Screening Summary (PHQ-9 Based)',
+    `Date: ${new Date().toLocaleString()}`,
+    `Total Score: ${result.totalScore} / ${result.maxScore}`,
+    `Severity Scale: ${result.band.label}`,
+    '',
+    'Domain Breakdown:',
+    `- ${result.domains.mood.label}: ${result.domains.mood.score} / ${result.domains.mood.max}`,
+    `- ${result.domains.energy.label}: ${result.domains.energy.score} / ${result.domains.energy.max}`,
+    `- ${result.domains.cognition.label}: ${result.domains.cognition.score} / ${result.domains.cognition.max}`,
+    `- ${result.domains.safety.label}: ${result.domains.safety.score} / ${result.domains.safety.max}`,
+    '',
+    'Individual Responses:',
+    ...SCREENING_QUESTIONS.map((q, idx) => {
+      const val = result.answers[idx];
+      const opt = RESPONSE_OPTIONS.find((o) => o.value === val);
+      return `${q.number}. ${q.prompt} -> ${opt ? opt.label : val} (${val})`;
+    }),
+    '',
+    'Note: DepreBot is an informational screening tool, not a clinical diagnosis.',
+  ];
+  return lines.join('\n');
+}
+
+function downloadSummary(result) {
+  const text = buildReportText(result);
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `deprebot-screening-${new Date().toISOString().slice(0, 10)}.txt`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function showResults() {
+  state.completed = true;
+  state.busy = true;
+  updateProgress();
+
+  const typingRow = showTypingIndicator();
+  await delay(550);
+  typingRow.remove();
+
+  const result = evaluateScreening(state.answers);
+  const pointerPercent = Math.min(98, Math.max(2, (result.totalScore / result.maxScore) * 100));
+
+  const card = document.createElement('div');
+  card.className = 'result-card';
+  card.innerHTML = `
+    <div class="result-header">
+      <div class="result-score-pill">Scale Score: ${result.totalScore} / ${result.maxScore}</div>
+      <span class="result-band-badge" style="background: ${result.band.color};">${escapeHtml(result.band.label)}</span>
+    </div>
+
+    <p style="margin: 0; font-size: 0.94rem; line-height: 1.5; color: #1e293b;">
+      ${escapeHtml(result.band.summary)}
+    </p>
+
+    <div class="scale-meter" aria-label="Depression severity scale meter">
+      <div class="scale-segments">
+        <div class="seg-minimal" title="Minimal (0-4)"></div>
+        <div class="seg-mild" title="Mild (5-9)"></div>
+        <div class="seg-moderate" title="Moderate (10-14)"></div>
+        <div class="seg-mod-severe" title="Moderately Severe (15-19)"></div>
+        <div class="seg-severe" title="Severe (20-27)"></div>
+      </div>
+      <div class="scale-pointer-track">
+        <div class="scale-pointer" style="left: ${pointerPercent}%;"></div>
+      </div>
+      <div class="scale-labels">
+        <span>0 Minimal</span>
+        <span>5 Mild</span>
+        <span>10 Moderate</span>
+        <span>15 Mod. Severe</span>
+        <span>20–27 Severe</span>
+      </div>
+    </div>
+
+    <div class="domain-grid">
+      <div class="domain-item">
+        <div class="domain-name">${escapeHtml(result.domains.mood.label)}</div>
+        <div class="domain-val">${result.domains.mood.score} / ${result.domains.mood.max}</div>
+      </div>
+      <div class="domain-item">
+        <div class="domain-name">${escapeHtml(result.domains.energy.label)}</div>
+        <div class="domain-val">${result.domains.energy.score} / ${result.domains.energy.max}</div>
+      </div>
+      <div class="domain-item">
+        <div class="domain-name">${escapeHtml(result.domains.cognition.label)}</div>
+        <div class="domain-val">${result.domains.cognition.score} / ${result.domains.cognition.max}</div>
+      </div>
+    </div>
+
+    <strong style="font-size: 0.9rem; color: #1e40af;">Suggested Next Steps</strong>
+    <ul class="guidance-list">
+      ${result.band.guidance.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
+    </ul>
+
+    ${
+      result.safetyFlag || result.totalScore >= 15
+        ? `<div class="safety-box">
+            <strong>Immediate Support Available:</strong> Because your check-in indicated elevated distress or thoughts of self-harm, please connect with someone right away:<br>
+            • <strong>US &amp; Canada:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)<br>
+            • <strong>India:</strong> Call <strong>14416</strong> (Tele-MANAS) or <strong>1800-599-0019</strong> (Kiran)<br>
+            • <strong>International:</strong> Visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
+          </div>`
+        : `<div class="support-box">
+            <strong>Helpful Reminder:</strong> This score is a screening snapshot, not a diagnosis. If you ever need someone to talk to, call <strong>988</strong> (US/Canada), <strong>14416</strong> (India), or visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+          </div>`
+    }
+
+    <div class="result-actions">
+      <button type="button" class="secondary-btn" id="download-report-btn">Download Summary (.txt)</button>
+      <button type="button" class="secondary-btn" id="retake-inline-btn">Retake Screening</button>
+    </div>
+  `;
+
+  chatMessages.appendChild(card);
+  card.querySelector('#download-report-btn').addEventListener('click', () => downloadSummary(result));
+  card.querySelector('#retake-inline-btn').addEventListener('click', startScreening);
+
+  state.busy = false;
+  renderQuickReplies();
+  updateProgress();
+  scrollToBottom();
+}
+
+async function handleBack() {
+  if (state.busy || state.answers.length === 0) return;
+  if (state.completed) {
+    state.completed = false;
+  }
+  state.answers.pop();
+  state.currentIndex = state.answers.length;
+
+  appendMessage('bot', `Let us revisit Question ${state.currentIndex + 1}.`);
+  await askCurrentQuestion();
+}
+
+async function handleFreeTextSubmit(event) {
+  event.preventDefault();
+  const text = userInput.value.trim();
+  if (!text || state.busy) return;
+  userInput.value = '';
+
+  if (state.completed) {
+    appendMessage('user', escapeHtml(text));
+    const lower = text.toLowerCase();
+    if (/\b(restart|retake|again|reset|new)\b/.test(lower)) {
+      await startScreening();
+      return;
+    }
+    const typingRow = showTypingIndicator();
+    await delay(350);
+    typingRow.remove();
+    appendMessage(
+      'bot',
+      'Your screening scale is complete. You can download your summary above, type <strong>"retake"</strong> to start a fresh check-in, or speak with a trusted professional about your results.',
+    );
+    return;
+  }
+
+  const parsed = parseScaleInput(text);
+  if (parsed !== null) {
+    const matched = RESPONSE_OPTIONS.find((opt) => opt.value === parsed);
+    await handleScaleAnswer(parsed, `${text} (${matched.label})`);
+    return;
+  }
+
+  appendMessage('user', escapeHtml(text));
+  const typingRow = showTypingIndicator();
+  await delay(350);
+  typingRow.remove();
+
+  appendMessage(
+    'bot',
+    'Thank you for sharing that. To score this step accurately on the screening scale, please tap one of the four frequency buttons below (or type <strong>0</strong> for Not at all, <strong>1</strong> for Several days, <strong>2</strong> for More than half the days, or <strong>3</strong> for Nearly every day).',
+  );
+}
+
+introStartBtn.addEventListener('click', openChatbot);
+backBtn.addEventListener('click', handleBack);
+restartBtn.addEventListener('click', startScreening);
+chatForm.addEventListener('submit', handleFreeTextSubmit);
+
+autoIntroTimer = setTimeout(openChatbot, 2600);

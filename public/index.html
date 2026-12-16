@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DepreBot — AI-Powered Depression Screening Chatbot</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Small & Neat Blue-and-White Intro Splash -->
+  <section id="intro-screen" class="intro-screen" aria-label="DepreBot Introduction">
+    <div class="intro-card">
+      <div class="intro-badge" aria-hidden="true">
+        <svg class="bot-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="12" width="52" height="42" rx="18" fill="url(#blueGrad)" />
+          <circle cx="32" cy="7" r="4" fill="#2563EB" />
+          <path d="M32 11V14" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+          <circle cx="24" cy="31" r="4.5" fill="#FFFFFF" />
+          <circle cx="40" cy="31" r="4.5" fill="#FFFFFF" />
+          <path d="M24 41C26.5 44 37.5 44 40 41" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="blueGrad" x1="6" y1="12" x2="58" y2="54" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B82F6" />
+              <stop offset="1" stop-color="#1D4ED8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <h1 class="intro-title">DepreBot</h1>
+      <p class="intro-subtitle">AI-Powered Depression Screening Chatbot</p>
+
+      <p class="intro-note">
+        A calm, private check-in using a 9-question wellness scale.
+      </p>
+
+      <div class="intro-loader" aria-hidden="true">
+        <div class="intro-loader-bar"></div>
+      </div>
+
+      <button id="intro-start-btn" class="primary-btn" type="button">
+        Open Screening Chat
+      </button>
+    </div>
+  </section>
+
+  <!-- Main DepreBot Chatbot Application -->
+  <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
+    <div class="chat-frame">
+      <!-- Top Header -->
+      <header class="chat-header">
+        <div class="brand-group">
+          <div class="header-avatar" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="#FFFFFF" fill-opacity="0.18" />
+              <rect x="6" y="9" width="28" height="22" rx="9" fill="#FFFFFF" />
+              <circle cx="15.5" cy="19.5" r="2.3" fill="#1D4ED8" />
+              <circle cx="24.5" cy="19.5" r="2.3" fill="#1D4ED8" />
+              <path d="M15.5 24.8C17.2 26.6 22.8 26.6 24.5 24.8" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="header-title-row">
+              <h2 class="header-title">DepreBot</h2>
+              <span class="status-pill"><span class="status-dot"></span>Online</span>
+            </div>
+            <p class="header-subtitle">AI-Powered Depression Screening Chatbot</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="back-btn" class="ghost-btn" type="button" title="Go back to previous question" disabled>
+            Back
+          </button>
+          <button id="restart-btn" class="ghost-btn" type="button" title="Restart screening">
+            Restart
+          </button>
+        </div>
+      </header>
+
+      <!-- Progress Strip -->
+      <div class="progress-strip" aria-live="polite">
+        <div class="progress-meta">
+          <span id="progress-label">Question 1 of 9</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar-role">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Chat Message Stream -->
+      <section id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Conversation">
+        <!-- Messages injected dynamically -->
+      </section>
+
+      <!-- Quick-Reply Scale Options & Free-Text Input -->
+      <footer class="chat-composer">
+        <div id="quick-replies" class="quick-replies" role="group" aria-label="Frequency scale options">
+          <!-- Buttons injected dynamically during screening -->
+        </div>
+
+        <form id="chat-form" class="input-row" autocomplete="off">
+          <input
+            id="user-input"
+            type="text"
+            class="chat-input"
+            placeholder="Select an option above or type your response (e.g. 'several days')..."
+            aria-label="Message DepreBot"
+          />
+          <button id="send-btn" type="submit" class="send-btn" aria-label="Send message">
+            Send
+          </button>
+        </form>
+
+        <p class="disclaimer-foot">
+          Screening tool only (PHQ-9 based) — not a medical diagnosis. Your answers stay locally in your browser.
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
