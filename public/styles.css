@@ -387,6 +387,22 @@ body {
   gap: 8px;
 }
 
+.tick-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tick-span-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  .tick-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .tick-option {
   display: flex;
   align-items: center;

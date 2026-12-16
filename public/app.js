@@ -18,6 +18,8 @@ const participantAgeInput = document.getElementById('participant-age-input');
 const participantDateInput = document.getElementById('participant-date-input');
 const sexOtherRadio = document.getElementById('sex-other-radio');
 const sexOtherInput = document.getElementById('sex-other-input');
+const occupationOtherRadio = document.getElementById('occupation-other-radio');
+const occupationOtherInput = document.getElementById('occupation-other-input');
 const appShell = document.getElementById('app-shell');
 const participantBadge = document.getElementById('participant-badge');
 const editInfoBtn = document.getElementById('edit-info-btn');
@@ -39,6 +41,10 @@ const state = {
     age: '',
     date: '',
     sex: '',
+    maritalStatus: '',
+    education: '',
+    occupation: '',
+    residence: '',
   },
   currentIndex: 0,
   answers: [],
@@ -281,6 +287,10 @@ function buildReportText(result) {
           `Assessment Date: ${state.demographics.date}`,
           `Age: ${state.demographics.age}`,
           `Sex: ${state.demographics.sex}`,
+          `Marital Status: ${state.demographics.maritalStatus}`,
+          `Educational Qualification: ${state.demographics.education}`,
+          `Occupation: ${state.demographics.occupation}`,
+          `Residence: ${state.demographics.residence}`,
         ]
       : []),
     `Generated: ${new Date().toLocaleString()}`,
@@ -341,7 +351,8 @@ async function showResults() {
     ${
       state.demographics.participantCode
         ? `<p style="margin: 0 0 10px; font-size: 0.84rem; font-weight: 600; color: #0d545e;">
-            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Sex: ${escapeHtml(state.demographics.sex)}
+            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Sex: ${escapeHtml(state.demographics.sex)}<br>
+            Marital Status: ${escapeHtml(state.demographics.maritalStatus)} &nbsp;|&nbsp; Education: ${escapeHtml(state.demographics.education)} &nbsp;|&nbsp; Occupation: ${escapeHtml(state.demographics.occupation)} &nbsp;|&nbsp; Residence: ${escapeHtml(state.demographics.residence)}
           </p>`
         : ''
     }
@@ -482,6 +493,16 @@ sexOtherRadio.addEventListener('change', () => {
   }
 });
 
+occupationOtherInput.addEventListener('focus', () => {
+  occupationOtherRadio.checked = true;
+});
+
+occupationOtherRadio.addEventListener('change', () => {
+  if (occupationOtherRadio.checked) {
+    occupationOtherInput.focus();
+  }
+});
+
 sectionAForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const participantCode = participantCodeInput.value.trim();
@@ -489,6 +510,10 @@ sectionAForm.addEventListener('submit', (event) => {
   const ageRaw = participantAgeInput.value.trim();
   const ageNum = Number(ageRaw);
   const selectedSexRadio = sectionAForm.querySelector('input[name="participant-sex"]:checked');
+  const selectedMaritalRadio = sectionAForm.querySelector('input[name="participant-marital"]:checked');
+  const selectedEducationRadio = sectionAForm.querySelector('input[name="participant-education"]:checked');
+  const selectedOccupationRadio = sectionAForm.querySelector('input[name="participant-occupation"]:checked');
+  const selectedResidenceRadio = sectionAForm.querySelector('input[name="participant-residence"]:checked');
 
   if (!participantCode) {
     sectionAError.textContent = 'Please enter a Participant Code / Name to continue.';
@@ -518,7 +543,7 @@ sectionAForm.addEventListener('submit', (event) => {
   if (sexValue === 'Other') {
     const customSex = sexOtherInput.value.trim();
     if (!customSex) {
-      sectionAError.textContent = 'Please enter your self-described response for Other.';
+      sectionAError.textContent = 'Please enter your self-described response for Sex.';
       sectionAError.classList.remove('hidden');
       sexOtherInput.focus();
       return;
@@ -526,8 +551,51 @@ sectionAForm.addEventListener('submit', (event) => {
     sexValue = `Other (${customSex})`;
   }
 
+  if (!selectedMaritalRadio) {
+    sectionAError.textContent = 'Please select your Marital Status to continue.';
+    sectionAError.classList.remove('hidden');
+    return;
+  }
+  if (!selectedEducationRadio) {
+    sectionAError.textContent = 'Please select your Educational Qualification to continue.';
+    sectionAError.classList.remove('hidden');
+    return;
+  }
+  if (!selectedOccupationRadio) {
+    sectionAError.textContent = 'Please select your Occupation to continue.';
+    sectionAError.classList.remove('hidden');
+    return;
+  }
+
+  let occupationValue = selectedOccupationRadio.value;
+  if (occupationValue === 'Other') {
+    const customOccupation = occupationOtherInput.value.trim();
+    if (!customOccupation) {
+      sectionAError.textContent = 'Please specify your Occupation under Other.';
+      sectionAError.classList.remove('hidden');
+      occupationOtherInput.focus();
+      return;
+    }
+    occupationValue = `Other (${customOccupation})`;
+  }
+
+  if (!selectedResidenceRadio) {
+    sectionAError.textContent = 'Please select your Residence to continue.';
+    sectionAError.classList.remove('hidden');
+    return;
+  }
+
   sectionAError.classList.add('hidden');
-  state.demographics = { participantCode, date, age: String(ageNum), sex: sexValue };
+  state.demographics = {
+    participantCode,
+    date,
+    age: String(ageNum),
+    sex: sexValue,
+    maritalStatus: selectedMaritalRadio.value,
+    education: selectedEducationRadio.value,
+    occupation: occupationValue,
+    residence: selectedResidenceRadio.value,
+  };
   openChatbot();
 });
 
