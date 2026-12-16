@@ -39,7 +39,7 @@ function openChatbot() {
     introScreen.classList.add('hidden');
     appShell.classList.remove('hidden');
     startScreening();
-  }, 420);
+  }, 880);
 }
 
 function updateProgress() {
@@ -382,4 +382,4 @@ backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
 chatForm.addEventListener('submit', handleFreeTextSubmit);
 
-autoIntroTimer = setTimeout(openChatbot, 2600);
+autoIntroTimer = setTimeout(openChatbot, 5500);
