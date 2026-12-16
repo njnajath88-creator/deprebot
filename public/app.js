@@ -16,6 +16,8 @@ const sectionAError = document.getElementById('section-a-error');
 const participantCodeInput = document.getElementById('participant-code-input');
 const participantAgeInput = document.getElementById('participant-age-input');
 const participantDateInput = document.getElementById('participant-date-input');
+const sexOtherRadio = document.getElementById('sex-other-radio');
+const sexOtherInput = document.getElementById('sex-other-input');
 const appShell = document.getElementById('app-shell');
 const participantBadge = document.getElementById('participant-badge');
 const editInfoBtn = document.getElementById('edit-info-btn');
@@ -36,6 +38,7 @@ const state = {
     participantCode: '',
     age: '',
     date: '',
+    sex: '',
   },
   currentIndex: 0,
   answers: [],
@@ -231,7 +234,7 @@ async function startScreening() {
   typingRow.remove();
 
   const infoLine = state.demographics.participantCode
-    ? ` (Participant Code: <strong>${escapeHtml(state.demographics.participantCode)}</strong> · Age: <strong>${escapeHtml(state.demographics.age)}</strong> · Date: <strong>${escapeHtml(state.demographics.date)}</strong>)`
+    ? ` (Participant Code: <strong>${escapeHtml(state.demographics.participantCode)}</strong> · Date: <strong>${escapeHtml(state.demographics.date)}</strong> · Age: <strong>${escapeHtml(state.demographics.age)}</strong> · Sex: <strong>${escapeHtml(state.demographics.sex)}</strong>)`
     : '';
 
   appendMessage(
@@ -275,8 +278,9 @@ function buildReportText(result) {
     ...(state.demographics.participantCode
       ? [
           `Participant Code: ${state.demographics.participantCode}`,
-          `Age: ${state.demographics.age}`,
           `Assessment Date: ${state.demographics.date}`,
+          `Age: ${state.demographics.age}`,
+          `Sex: ${state.demographics.sex}`,
         ]
       : []),
     `Generated: ${new Date().toLocaleString()}`,
@@ -337,7 +341,7 @@ async function showResults() {
     ${
       state.demographics.participantCode
         ? `<p style="margin: 0 0 10px; font-size: 0.84rem; font-weight: 600; color: #0d545e;">
-            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)}
+            Section A — Participant Code: ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp; Date: ${escapeHtml(state.demographics.date)} &nbsp;|&nbsp; Age: ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp; Sex: ${escapeHtml(state.demographics.sex)}
           </p>`
         : ''
     }
@@ -468,23 +472,28 @@ async function handleFreeTextSubmit(event) {
   );
 }
 
+sexOtherInput.addEventListener('focus', () => {
+  sexOtherRadio.checked = true;
+});
+
+sexOtherRadio.addEventListener('change', () => {
+  if (sexOtherRadio.checked) {
+    sexOtherInput.focus();
+  }
+});
+
 sectionAForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const participantCode = participantCodeInput.value.trim();
+  const date = participantDateInput.value.trim();
   const ageRaw = participantAgeInput.value.trim();
   const ageNum = Number(ageRaw);
-  const date = participantDateInput.value.trim();
+  const selectedSexRadio = sectionAForm.querySelector('input[name="participant-sex"]:checked');
 
   if (!participantCode) {
-    sectionAError.textContent = 'Please enter a Participant Code to continue.';
+    sectionAError.textContent = 'Please enter a Participant Code / Name to continue.';
     sectionAError.classList.remove('hidden');
     participantCodeInput.focus();
-    return;
-  }
-  if (!ageRaw || !Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
-    sectionAError.textContent = 'Please enter a valid Age (1–120) to continue.';
-    sectionAError.classList.remove('hidden');
-    participantAgeInput.focus();
     return;
   }
   if (!date) {
@@ -493,9 +502,32 @@ sectionAForm.addEventListener('submit', (event) => {
     participantDateInput.focus();
     return;
   }
+  if (!ageRaw || !Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+    sectionAError.textContent = 'Please enter a valid Age (1–120) to continue.';
+    sectionAError.classList.remove('hidden');
+    participantAgeInput.focus();
+    return;
+  }
+  if (!selectedSexRadio) {
+    sectionAError.textContent = 'Please select an option for Sex to continue.';
+    sectionAError.classList.remove('hidden');
+    return;
+  }
+
+  let sexValue = selectedSexRadio.value;
+  if (sexValue === 'Other') {
+    const customSex = sexOtherInput.value.trim();
+    if (!customSex) {
+      sectionAError.textContent = 'Please enter your self-described response for Other.';
+      sectionAError.classList.remove('hidden');
+      sexOtherInput.focus();
+      return;
+    }
+    sexValue = `Other (${customSex})`;
+  }
 
   sectionAError.classList.add('hidden');
-  state.demographics = { participantCode, age: String(ageNum), date };
+  state.demographics = { participantCode, date, age: String(ageNum), sex: sexValue };
   openChatbot();
 });
 
