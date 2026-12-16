@@ -17,8 +17,6 @@ const clinicalScreen = document.getElementById('clinical-screen');
 const clinicalForm = document.getElementById('clinical-form');
 const clinicalBackBtn = document.getElementById('clinical-back-btn');
 const clinicalError = document.getElementById('clinical-error');
-const clinicalDurationGroup = document.getElementById('clinical-duration-group');
-const clinicalTreatmentTypeGroup = document.getElementById('clinical-treatment-type-group');
 const treatmentOtherCheckbox = document.getElementById('treatment-other-checkbox');
 const treatmentOtherInput = document.getElementById('treatment-other-input');
 const participantCodeInput = document.getElementById('participant-code-input');
@@ -644,10 +642,7 @@ sectionAForm.addEventListener('submit', (event) => {
 
 clinicalForm.querySelectorAll('input[name="clinical-diagnosis"]').forEach((radio) => {
   radio.addEventListener('change', () => {
-    if (radio.value === 'Yes' && radio.checked) {
-      clinicalDurationGroup.classList.remove('hidden');
-    } else if (radio.checked) {
-      clinicalDurationGroup.classList.add('hidden');
+    if (radio.value !== 'Yes' && radio.checked) {
       clinicalForm.querySelectorAll('input[name="clinical-duration"]').forEach((r) => {
         r.checked = false;
       });
@@ -657,10 +652,7 @@ clinicalForm.querySelectorAll('input[name="clinical-diagnosis"]').forEach((radio
 
 clinicalForm.querySelectorAll('input[name="clinical-treatment"]').forEach((radio) => {
   radio.addEventListener('change', () => {
-    if (radio.value === 'Yes' && radio.checked) {
-      clinicalTreatmentTypeGroup.classList.remove('hidden');
-    } else if (radio.checked) {
-      clinicalTreatmentTypeGroup.classList.add('hidden');
+    if (radio.value !== 'Yes' && radio.checked) {
       clinicalForm.querySelectorAll('input[name="clinical-treatment-type"]').forEach((c) => {
         c.checked = false;
       });

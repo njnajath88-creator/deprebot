@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
+
 <body>
   <!-- 1. Small & Neat Intro Splash -->
   <section id="intro-screen" class="intro-screen" aria-label="DepreBot Splash Intro">
@@ -51,7 +53,9 @@
         <div class="intro-instructions" aria-label="Instructions">
           <span class="instructions-label">Instructions</span>
           <p class="instructions-copy">
-            Please read each question or statement carefully and take your time. Choose the response that best describes your experience over the past two weeks, and once all 9 questions are complete, DepreBot will calculate your depression severity scale along with helpful next steps.
+            Please read each question or statement carefully and take your time. Choose the response that best describes
+            your experience over the past two weeks, and once all 9 questions are complete, DepreBot will calculate your
+            depression severity scale along with helpful next steps.
           </p>
         </div>
 
@@ -82,37 +86,19 @@
       <form id="section-a-form" class="section-a-form" novalidate>
         <div class="form-field">
           <label class="field-label" for="participant-code-input">Participant Code</label>
-          <input
-            id="participant-code-input"
-            type="text"
-            class="field-input"
-            placeholder="Enter name"
-            maxlength="60"
-            required
-          />
+          <input id="participant-code-input" type="text" class="field-input" placeholder="Enter name" maxlength="60"
+            required />
         </div>
 
         <div class="form-field">
           <label class="field-label" for="participant-date-input">Date</label>
-          <input
-            id="participant-date-input"
-            type="date"
-            class="field-input"
-            required
-          />
+          <input id="participant-date-input" type="date" class="field-input" required />
         </div>
 
         <div class="form-field">
           <label class="field-label" for="participant-age-input">Age</label>
-          <input
-            id="participant-age-input"
-            type="number"
-            class="field-input"
-            placeholder="Enter age"
-            min="1"
-            max="120"
-            required
-          />
+          <input id="participant-age-input" type="number" class="field-input" placeholder="Enter age" min="1" max="120"
+            required />
         </div>
 
         <fieldset class="form-field sex-fieldset">
@@ -142,14 +128,8 @@
                 <span class="tick-box" aria-hidden="true"></span>
                 <span class="tick-text">Other / self-describe:</span>
               </label>
-              <input
-                id="sex-other-input"
-                type="text"
-                class="other-line-input"
-                placeholder="Please specify..."
-                maxlength="60"
-                aria-label="Self-describe sex"
-              />
+              <input id="sex-other-input" type="text" class="other-line-input" placeholder="Please specify..."
+                maxlength="60" aria-label="Self-describe sex" />
             </div>
           </div>
         </fieldset>
@@ -265,18 +245,13 @@
 
             <div class="tick-option tick-option-other tick-span-full">
               <label class="tick-other-toggle">
-                <input id="occupation-other-radio" type="radio" name="participant-occupation" value="Other" class="tick-input" />
+                <input id="occupation-other-radio" type="radio" name="participant-occupation" value="Other"
+                  class="tick-input" />
                 <span class="tick-box" aria-hidden="true"></span>
                 <span class="tick-text">Other:</span>
               </label>
-              <input
-                id="occupation-other-input"
-                type="text"
-                class="other-line-input"
-                placeholder="Please specify..."
-                maxlength="60"
-                aria-label="Other occupation"
-              />
+              <input id="occupation-other-input" type="text" class="other-line-input" placeholder="Please specify..."
+                maxlength="60" aria-label="Other occupation" />
             </div>
           </div>
         </fieldset>
@@ -289,18 +264,17 @@
               <span class="tick-box" aria-hidden="true"></span>
               <span class="tick-text">Urban</span>
             </label>
-
+            <label class="tick-option">
+              <input type="radio" name="participant-residence" value="Semi-urban" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">Semi-urban</span>
+            </label>
             <label class="tick-option">
               <input type="radio" name="participant-residence" value="Rural" class="tick-input" />
               <span class="tick-box" aria-hidden="true"></span>
               <span class="tick-text">Rural</span>
             </label>
 
-            <label class="tick-option">
-              <input type="radio" name="participant-residence" value="Semi-urban" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Semi-urban</span>
-            </label>
           </div>
         </fieldset>
 
@@ -327,7 +301,8 @@
 
       <form id="clinical-form" class="section-a-form" novalidate>
         <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">1. Have you previously been diagnosed with depression by a qualified health professional?</legend>
+          <legend class="field-label">1. Have you previously been diagnosed with depression by a qualified health
+            professional?</legend>
           <div class="tick-options">
             <label class="tick-option">
               <input type="radio" name="clinical-diagnosis" value="Yes" class="tick-input" />
@@ -349,7 +324,7 @@
           </div>
         </fieldset>
 
-        <fieldset id="clinical-duration-group" class="form-field sex-fieldset hidden">
+        <fieldset id="clinical-duration-group" class="form-field sex-fieldset">
           <legend class="field-label">2. If yes, how long ago were you first diagnosed?</legend>
           <div class="tick-options tick-options-grid">
             <label class="tick-option">
@@ -401,8 +376,9 @@
           </div>
         </fieldset>
 
-        <fieldset id="clinical-treatment-type-group" class="form-field sex-fieldset hidden">
-          <legend class="field-label">4. If yes, what type of treatment are you currently receiving? (Select all that apply)</legend>
+        <fieldset id="clinical-treatment-type-group" class="form-field sex-fieldset">
+          <legend class="field-label">4. If yes, what type of treatment are you currently receiving? (Select all that
+            apply)</legend>
           <div class="tick-options">
             <label class="tick-option">
               <input type="checkbox" name="clinical-treatment-type" value="Medication" class="tick-input" />
@@ -411,7 +387,8 @@
             </label>
 
             <label class="tick-option">
-              <input type="checkbox" name="clinical-treatment-type" value="Counselling / psychotherapy" class="tick-input" />
+              <input type="checkbox" name="clinical-treatment-type" value="Counselling / psychotherapy"
+                class="tick-input" />
               <span class="tick-box" aria-hidden="true"></span>
               <span class="tick-text">Counselling / psychotherapy</span>
             </label>
@@ -424,18 +401,13 @@
 
             <div class="tick-option tick-option-other">
               <label class="tick-other-toggle">
-                <input id="treatment-other-checkbox" type="checkbox" name="clinical-treatment-type" value="Other" class="tick-input" />
+                <input id="treatment-other-checkbox" type="checkbox" name="clinical-treatment-type" value="Other"
+                  class="tick-input" />
                 <span class="tick-box" aria-hidden="true"></span>
                 <span class="tick-text">Other:</span>
               </label>
-              <input
-                id="treatment-other-input"
-                type="text"
-                class="other-line-input"
-                placeholder="Please specify..."
-                maxlength="60"
-                aria-label="Other treatment type"
-              />
+              <input id="treatment-other-input" type="text" class="other-line-input" placeholder="Please specify..."
+                maxlength="60" aria-label="Other treatment type" />
             </div>
           </div>
         </fieldset>
@@ -468,7 +440,8 @@
               <path d="M72 48L68.5 52" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
               <path d="M42 59H47" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
               <path d="M73 59H78" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
-              <path d="M49 62C49 55.9 53.9 51 60 51C66.1 51 71 55.9 71 62C71 65 65.8 68.5 60 72C54.2 68.5 49 65 49 62Z" fill="#F27658" />
+              <path d="M49 62C49 55.9 53.9 51 60 51C66.1 51 71 55.9 71 62C71 65 65.8 68.5 60 72C54.2 68.5 49 65 49 62Z"
+                fill="#F27658" />
               <path d="M37 64C46 64 54 69 59 78C49 78 40 73 37 64Z" fill="#D6EFE6" />
               <path d="M83 64C74 64 66 69 61 78C71 78 80 73 83 64Z" fill="#D6EFE6" />
             </svg>
@@ -502,7 +475,8 @@
           <span id="progress-label">Question 1 of 9</span>
           <span id="progress-percent">0%</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar-role">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"
+          id="progress-bar-role">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
       </div>
@@ -519,13 +493,9 @@
         </div>
 
         <form id="chat-form" class="input-row" autocomplete="off">
-          <input
-            id="user-input"
-            type="text"
-            class="chat-input"
+          <input id="user-input" type="text" class="chat-input"
             placeholder="Select an option above or type your response (e.g. 'several days')..."
-            aria-label="Message DepreBot"
-          />
+            aria-label="Message DepreBot" />
           <button id="send-btn" type="submit" class="send-btn" aria-label="Send message">
             Send
           </button>
@@ -540,4 +510,5 @@
 
   <script type="module" src="./app.js"></script>
 </body>
+
 </html>
