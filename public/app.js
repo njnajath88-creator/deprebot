@@ -6,7 +6,9 @@ import {
 } from './scoring.js';
 
 const introScreen = document.getElementById('intro-screen');
-const introStartBtn = document.getElementById('intro-start-btn');
+const introContinueBtn = document.getElementById('intro-continue-btn');
+const welcomeScreen = document.getElementById('welcome-screen');
+const welcomeStartBtn = document.getElementById('welcome-start-btn');
 const appShell = document.getElementById('app-shell');
 const chatMessages = document.getElementById('chat-messages');
 const quickReplies = document.getElementById('quick-replies');
@@ -27,16 +29,27 @@ const state = {
   busy: false,
 };
 
-function openChatbot() {
+let autoIntroTimer = null;
+
+function showWelcomeCard() {
   if (state.introDismissed) return;
   state.introDismissed = true;
+  if (autoIntroTimer) clearTimeout(autoIntroTimer);
 
   introScreen.classList.add('fade-out');
   setTimeout(() => {
     introScreen.classList.add('hidden');
+    welcomeScreen.classList.remove('hidden');
+  }, 880);
+}
+
+function openChatbot() {
+  welcomeScreen.classList.add('fade-out');
+  setTimeout(() => {
+    welcomeScreen.classList.add('hidden');
     appShell.classList.remove('hidden');
     startScreening();
-  }, 580);
+  }, 420);
 }
 
 function updateProgress() {
@@ -374,7 +387,10 @@ async function handleFreeTextSubmit(event) {
   );
 }
 
-introStartBtn.addEventListener('click', openChatbot);
+introContinueBtn.addEventListener('click', showWelcomeCard);
+welcomeStartBtn.addEventListener('click', openChatbot);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
 chatForm.addEventListener('submit', handleFreeTextSubmit);
+
+autoIntroTimer = setTimeout(showWelcomeCard, 5500);

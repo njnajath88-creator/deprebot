@@ -8,18 +8,42 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Redesigned DepreBot Introduction Screen -->
-  <section id="intro-screen" class="intro-screen" aria-label="DepreBot Introduction">
-    <div class="intro-card">
-      <div class="intro-hero">
-        <div class="intro-badge" aria-hidden="true">
-          <img class="bot-emblem" src="./logo.svg" alt="" />
-        </div>
-        <h1 class="intro-title">DepreBot</h1>
-        <p class="intro-subtitle">AI-Powered Depression Screening Chatbot</p>
+  <!-- 1. Small & Neat Intro Splash -->
+  <section id="intro-screen" class="intro-screen" aria-label="DepreBot Splash Intro">
+    <div class="splash-card">
+      <div class="splash-badge" aria-hidden="true">
+        <img class="bot-emblem" src="./logo.svg" alt="" />
       </div>
 
-      <div class="intro-body">
+      <h1 class="splash-title">DepreBot</h1>
+      <p class="splash-subtitle">AI-Powered Depression Screening Chatbot</p>
+
+      <p class="splash-note">
+        A calm, private check-in using a 9-question wellness scale.
+      </p>
+
+      <div class="intro-loader" aria-hidden="true">
+        <div class="intro-loader-bar"></div>
+      </div>
+
+      <button id="intro-continue-btn" class="primary-btn" type="button">
+        Continue
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. Redesigned DepreBot Introduction Card -->
+  <section id="welcome-screen" class="welcome-screen hidden" aria-label="DepreBot Introduction">
+    <div class="welcome-card">
+      <div class="welcome-hero">
+        <div class="welcome-badge" aria-hidden="true">
+          <img class="welcome-emblem" src="./logo.svg" alt="" />
+        </div>
+        <h2 class="welcome-title">DepreBot</h2>
+        <p class="welcome-subtitle">AI-Powered Depression Screening Chatbot</p>
+      </div>
+
+      <div class="welcome-body">
         <div class="intro-welcome">
           <span class="welcome-label">Introduction</span>
           <p class="welcome-copy">
@@ -52,14 +76,14 @@
           </div>
         </div>
 
-        <button id="intro-start-btn" class="primary-btn" type="button">
+        <button id="welcome-start-btn" class="primary-btn" type="button">
           Start Screening
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Main DepreBot Chatbot Application -->
+  <!-- 3. Main DepreBot Chatbot Application -->
   <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
     <div class="chat-frame">
       <!-- Top Header -->
