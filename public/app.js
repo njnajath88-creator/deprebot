@@ -17,6 +17,9 @@ const clinicalScreen = document.getElementById('clinical-screen');
 const clinicalForm = document.getElementById('clinical-form');
 const clinicalBackBtn = document.getElementById('clinical-back-btn');
 const clinicalError = document.getElementById('clinical-error');
+const sectionBIntroScreen = document.getElementById('section-b-intro-screen');
+const sectionBBackBtn = document.getElementById('section-b-back-btn');
+const sectionBStartBtn = document.getElementById('section-b-start-btn');
 const treatmentOtherCheckbox = document.getElementById('treatment-other-checkbox');
 const treatmentOtherInput = document.getElementById('treatment-other-input');
 const participantCodeInput = document.getElementById('participant-code-input');
@@ -137,6 +140,24 @@ function backToSectionA() {
   }, 380);
 }
 
+function showSectionBIntro() {
+  clinicalScreen.classList.add('fade-out');
+  setTimeout(() => {
+    clinicalScreen.classList.add('hidden');
+    clinicalScreen.classList.remove('fade-out');
+    sectionBIntroScreen.classList.remove('hidden');
+  }, 380);
+}
+
+function backToClinicalFromSectionB() {
+  sectionBIntroScreen.classList.add('fade-out');
+  setTimeout(() => {
+    sectionBIntroScreen.classList.add('hidden');
+    sectionBIntroScreen.classList.remove('fade-out');
+    clinicalScreen.classList.remove('hidden');
+  }, 380);
+}
+
 function openChatbot() {
   if (state.demographics.participantCode) {
     participantBadge.textContent = `ID: ${state.demographics.participantCode}`;
@@ -145,10 +166,10 @@ function openChatbot() {
     participantBadge.classList.add('hidden');
   }
 
-  clinicalScreen.classList.add('fade-out');
+  sectionBIntroScreen.classList.add('fade-out');
   setTimeout(() => {
-    clinicalScreen.classList.add('hidden');
-    clinicalScreen.classList.remove('fade-out');
+    sectionBIntroScreen.classList.add('hidden');
+    sectionBIntroScreen.classList.remove('fade-out');
     appShell.classList.remove('hidden');
     startScreening();
   }, 380);
@@ -766,13 +787,15 @@ clinicalForm.addEventListener('submit', (event) => {
   state.demographics.diagnosisDuration = diagnosisDuration;
   state.demographics.currentTreatment = selectedTreatment.value;
   state.demographics.treatmentTypes = treatmentTypes;
-  openChatbot();
+  showSectionBIntro();
 });
 
 introContinueBtn.addEventListener('click', showWelcomeCard);
 welcomeStartBtn.addEventListener('click', showSectionA);
 sectionABackBtn.addEventListener('click', backToWelcome);
 clinicalBackBtn.addEventListener('click', backToSectionA);
+sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
+sectionBStartBtn.addEventListener('click', openChatbot);
 editInfoBtn.addEventListener('click', showSectionA);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);

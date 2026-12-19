@@ -414,13 +414,38 @@
 
         <div class="section-a-actions">
           <button id="clinical-back-btn" type="button" class="secondary-btn">Back</button>
-          <button id="clinical-submit-btn" type="submit" class="primary-btn">Continue to Screening</button>
+          <button id="clinical-submit-btn" type="submit" class="primary-btn">Continue</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 5. Main DepreBot Chatbot Application -->
+  <!-- 5. Section B : Clinical Characteristics Introduction -->
+  <section id="section-b-intro-screen" class="section-a-screen hidden" aria-label="Section B Clinical Characteristics">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section B</span>
+          <h2 class="section-a-title">Clinical Characteristics</h2>
+        </div>
+      </div>
+
+      <div class="intro-instructions" aria-label="Introduction">
+        <span class="instructions-label">Introduction</span>
+        <p class="instructions-copy">
+          This questionnaire consists of 21 groups of statements. Please read each group of statements carefully, and then pick out the one statement in each group that best describes the way you have been feeling during the past two weeks, including today. Select the statement by checking the box next to it. If several statements in the group seem to apply equally well, check the highest number for that group. Be sure that you do not choose more than one statement for any group.
+        </p>
+      </div>
+
+      <div class="section-a-actions">
+        <button id="section-b-back-btn" type="button" class="secondary-btn">Back</button>
+        <button id="section-b-start-btn" type="button" class="primary-btn">Continue to Screening</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Main DepreBot Chatbot Application -->
   <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
     <div class="chat-frame">
       <!-- Top Header -->
