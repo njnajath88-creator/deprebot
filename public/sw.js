@@ -1,11 +1,9 @@
-const CACHE_NAME = 'deprebot-app-v1';
+const CACHE_NAME = 'deprebot-app-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
-  '/auth.js',
-  '/supabase-config.js',
   '/scoring.js',
   '/logo.svg',
   '/manifest.webmanifest',
@@ -44,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only cache same-origin requests; never intercept Supabase/Google OAuth calls.
+  // Only cache same-origin requests.
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

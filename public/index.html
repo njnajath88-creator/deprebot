@@ -62,44 +62,7 @@
     </div>
   </section>
 
-  <!-- 2. Google Login (Supabase Auth) Screen -->
-  <section id="auth-screen" class="section-a-screen hidden" aria-label="Sign in with Google">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <div class="splash-badge" aria-hidden="true">
-          <img class="bot-emblem" src="./logo.svg" alt="" />
-        </div>
-        <h2 class="auth-title">Sign in to DepreBot</h2>
-        <p class="auth-subtitle">Continue with your Google account to save your screening securely.</p>
-      </div>
-
-      <div id="auth-setup-notice" class="auth-notice hidden" role="status">
-        <strong>Supabase Setup Needed:</strong> Add your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>public/supabase-config.js</code> to activate live Google Sign-In &amp; CSV database storage.
-      </div>
-
-      <div id="auth-error" class="form-error hidden" role="alert"></div>
-
-      <button id="google-signin-btn" class="google-btn" type="button">
-        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.64-.22-2.44H12v4.62h6.45c-.28 1.5-1.12 2.77-2.38 3.62v3h3.85c2.25-2.08 3.57-5.14 3.57-8.8z" />
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-3c-1.07.72-2.45 1.15-4.08 1.15-3.13 0-5.79-2.11-6.74-4.96H1.28v3.11A12 12 0 0 0 12 24z" />
-          <path fill="#FBBC05" d="M5.26 14.28A7.2 7.2 0 0 1 4.88 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l3.98-3.11z" />
-          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l3.98 3.11c.95-2.85 3.61-4.96 6.74-4.96z" />
-        </svg>
-        <span id="google-signin-label">Continue with Google</span>
-      </button>
-
-      <button id="guest-continue-btn" class="secondary-btn auth-guest-btn hidden" type="button">
-        Continue as Guest (Setup Pending)
-      </button>
-
-      <p class="auth-foot">
-        We only receive your basic Google profile (name &amp; email) to link your submission securely via Supabase.
-      </p>
-    </div>
-  </section>
-
-  <!-- 3. Redesigned DepreBot Introduction Card -->
+  <!-- 2. Redesigned DepreBot Introduction Card -->
   <section id="welcome-screen" class="welcome-screen hidden" aria-label="DepreBot Introduction">
     <div class="welcome-card">
       <div class="welcome-hero">
@@ -111,18 +74,6 @@
       </div>
 
       <div class="welcome-body">
-        <div id="user-session-bar" class="user-session-bar hidden">
-          <div class="user-session-info">
-            <img id="user-avatar-img" class="user-avatar-img hidden" alt="" referrerpolicy="no-referrer" />
-            <div id="user-avatar-fallback" class="user-avatar-fallback">U</div>
-            <div class="user-session-text">
-              <strong id="user-display-name">User</strong>
-              <span id="user-display-email"></span>
-            </div>
-          </div>
-          <button id="signout-btn" class="signout-link-btn" type="button">Sign out</button>
-        </div>
-
         <div class="intro-welcome">
           <span class="welcome-label">Introduction</span>
           <p class="welcome-copy">

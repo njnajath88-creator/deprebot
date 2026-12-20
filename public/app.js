@@ -1,29 +1,7 @@
-import {
-  isSupabaseConfigured,
-  getCurrentSession,
-  onAuthStateChange,
-  signInWithGoogle,
-  signOutUser,
-  saveSubmissionToSupabase,
-} from './auth.js';
-
 const introScreen = document.getElementById('intro-screen');
 const introContinueBtn = document.getElementById('intro-continue-btn');
-const authScreen = document.getElementById('auth-screen');
-const authSetupNotice = document.getElementById('auth-setup-notice');
-const authError = document.getElementById('auth-error');
-const googleSignInBtn = document.getElementById('google-signin-btn');
-const googleSignInLabel = document.getElementById('google-signin-label');
-const guestContinueBtn = document.getElementById('guest-continue-btn');
-
 const welcomeScreen = document.getElementById('welcome-screen');
 const welcomeStartBtn = document.getElementById('welcome-start-btn');
-const userSessionBar = document.getElementById('user-session-bar');
-const userAvatarImg = document.getElementById('user-avatar-img');
-const userAvatarFallback = document.getElementById('user-avatar-fallback');
-const userDisplayName = document.getElementById('user-display-name');
-const userDisplayEmail = document.getElementById('user-display-email');
-const signoutBtn = document.getElementById('signout-btn');
 
 const sectionAScreen = document.getElementById('section-a-screen');
 const sectionAForm = document.getElementById('section-a-form');
@@ -358,64 +336,9 @@ const state = {
   },
   sectionB: {},
   sectionC: {},
-  session: null,
-  lastSavedSignature: null,
 };
 
 let autoIntroTimer = null;
-
-function setAuthError(message) {
-  if (!message) {
-    authError.classList.add('hidden');
-    authError.textContent = '';
-    return;
-  }
-  authError.textContent = message;
-  authError.classList.remove('hidden');
-}
-
-function updateUserSessionBar(session) {
-  state.session = session || null;
-  const user = session?.user;
-  if (!user) {
-    userSessionBar.classList.add('hidden');
-    return;
-  }
-
-  const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email || 'User';
-  const email = user.email || '';
-  const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
-
-  userDisplayName.textContent = name;
-  userDisplayEmail.textContent = email;
-
-  if (avatarUrl) {
-    userAvatarImg.src = avatarUrl;
-    userAvatarImg.classList.remove('hidden');
-    userAvatarFallback.classList.add('hidden');
-  } else {
-    userAvatarImg.classList.add('hidden');
-    userAvatarFallback.textContent = name.charAt(0).toUpperCase();
-    userAvatarFallback.classList.remove('hidden');
-  }
-
-  userSessionBar.classList.remove('hidden');
-}
-
-function configureAuthUI() {
-  const configured = isSupabaseConfigured();
-  if (!configured) {
-    authSetupNotice.classList.remove('hidden');
-    guestContinueBtn.classList.remove('hidden');
-    googleSignInBtn.disabled = true;
-    googleSignInLabel.textContent = 'Google Sign-In (Setup Required)';
-  } else {
-    authSetupNotice.classList.add('hidden');
-    guestContinueBtn.classList.add('hidden');
-    googleSignInBtn.disabled = false;
-    googleSignInLabel.textContent = 'Continue with Google';
-  }
-}
 
 function getTodayDateString() {
   const now = new Date();
@@ -450,7 +373,7 @@ function scrollToNextQuestion(currentField, targetOverride = null) {
   }, 120);
 }
 
-function advanceFromIntro() {
+function showWelcomeCard() {
   if (state.introDismissed) return;
   state.introDismissed = true;
   if (autoIntroTimer) clearTimeout(autoIntroTimer);
@@ -458,37 +381,8 @@ function advanceFromIntro() {
   introScreen.classList.add('fade-out');
   setTimeout(() => {
     introScreen.classList.add('hidden');
-    if (state.session) {
-      welcomeScreen.classList.remove('hidden');
-    } else {
-      configureAuthUI();
-      setAuthError('');
-      authScreen.classList.remove('hidden');
-    }
+    welcomeScreen.classList.remove('hidden');
   }, 880);
-}
-
-function showWelcomeFromAuth() {
-  transitionScreens(authScreen, welcomeScreen);
-}
-
-function hideAllScreens() {
-  [
-    introScreen,
-    authScreen,
-    welcomeScreen,
-    sectionAScreen,
-    clinicalScreen,
-    sectionBIntroScreen,
-    sectionBQuestionsScreen,
-    sectionBPart2Screen,
-    sectionBResultScreen,
-    sectionCScreen,
-    resultsScreen,
-  ].forEach((el) => {
-    el.classList.add('hidden');
-    el.classList.remove('fade-out');
-  });
 }
 
 function showSectionA() {
@@ -654,70 +548,6 @@ function animateAppScore(targetScore, maxScore) {
   requestAnimationFrame(step);
 }
 
-async function persistSubmission(sectionBScore, band, sectionCScore, sectionCAvg) {
-  const statusEl = document.getElementById('db-save-status');
-  if (!statusEl) return;
-
-  if (!isSupabaseConfigured()) {
-    statusEl.className = 'db-save-status muted';
-    statusEl.textContent = 'Guest mode — connect Supabase keys to save responses & export CSV.';
-    return;
-  }
-
-  if (!state.session) {
-    statusEl.className = 'db-save-status muted';
-    statusEl.textContent = 'Signed out — responses were not saved to database.';
-    return;
-  }
-
-  const payload = {
-    participant_code: state.demographics.participantCode,
-    assessment_date: state.demographics.date,
-    age: Number(state.demographics.age),
-    sex: state.demographics.sex,
-    marital_status: state.demographics.maritalStatus,
-    education: state.demographics.education,
-    occupation: state.demographics.occupation,
-    residence: state.demographics.residence,
-    prior_diagnosis: state.demographics.priorDiagnosis,
-    diagnosis_duration: state.demographics.diagnosisDuration || null,
-    current_treatment: state.demographics.currentTreatment,
-    treatment_types: state.demographics.treatmentTypes || null,
-    section_b_score: sectionBScore,
-    section_b_level: band.label,
-    section_b_answers: state.sectionB,
-    section_c_score: sectionCScore,
-    section_c_avg: Number(sectionCAvg),
-    section_c_answers: state.sectionC,
-  };
-
-  const signature = JSON.stringify(payload);
-  if (state.lastSavedSignature === signature) {
-    statusEl.className = 'db-save-status';
-    statusEl.textContent = 'Saved to Supabase database';
-    return;
-  }
-
-  statusEl.className = 'db-save-status muted';
-  statusEl.textContent = 'Saving your response...';
-
-  try {
-    const res = await saveSubmissionToSupabase(payload);
-    if (res.saved) {
-      state.lastSavedSignature = signature;
-      statusEl.className = 'db-save-status';
-      statusEl.textContent = 'Saved to Supabase database';
-    } else {
-      statusEl.className = 'db-save-status muted';
-      statusEl.textContent = 'Not saved (sign in with Google to save responses).';
-    }
-  } catch (err) {
-    console.error('Supabase insert error:', err);
-    statusEl.className = 'db-save-status error';
-    statusEl.textContent = `Could not save to database: ${err.message || 'Unknown error'}`;
-  }
-}
-
 function showResults() {
   const { sectionBScore, sectionBMax, band } = getSectionBSummary();
 
@@ -747,13 +577,10 @@ function showResults() {
     </div>
 
     ${renderScoreTableHtml(band)}
-
-    <div id="db-save-status" class="db-save-status muted"></div>
   `;
 
   transitionScreens(sectionCScreen, resultsScreen, () => {
     animateAppScore(sectionCScore, sectionCMax);
-    persistSubmission(sectionBScore, band, sectionCScore, sectionCAvg);
   });
 }
 
@@ -774,7 +601,6 @@ function restartAssessment() {
   };
   state.sectionB = {};
   state.sectionC = {};
-  state.lastSavedSignature = null;
   sectionAForm.reset();
   clinicalForm.reset();
   sectionBForm.reset();
@@ -1086,37 +912,8 @@ sectionCForm.addEventListener('submit', (event) => {
   showResults();
 });
 
-/* ---------- Auth Buttons ---------- */
-googleSignInBtn.addEventListener('click', async () => {
-  setAuthError('');
-  googleSignInBtn.disabled = true;
-  googleSignInLabel.textContent = 'Redirecting to Google...';
-  try {
-    await signInWithGoogle();
-  } catch (err) {
-    setAuthError(err.message || 'Could not start Google Sign-In.');
-    googleSignInBtn.disabled = false;
-    googleSignInLabel.textContent = 'Continue with Google';
-  }
-});
-
-guestContinueBtn.addEventListener('click', showWelcomeFromAuth);
-
-signoutBtn.addEventListener('click', async () => {
-  try {
-    await signOutUser();
-  } catch (err) {
-    console.error('Sign out error:', err);
-  }
-  updateUserSessionBar(null);
-  configureAuthUI();
-  setAuthError('');
-  hideAllScreens();
-  authScreen.classList.remove('hidden');
-});
-
 /* ---------- Navigation Buttons ---------- */
-introContinueBtn.addEventListener('click', advanceFromIntro);
+introContinueBtn.addEventListener('click', showWelcomeCard);
 welcomeStartBtn.addEventListener('click', showSectionA);
 sectionABackBtn.addEventListener('click', backToWelcome);
 clinicalBackBtn.addEventListener('click', backToSectionA);
@@ -1130,38 +927,7 @@ sectionCBackBtn.addEventListener('click', backToSectionBResult);
 resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionCScreen));
 resultsRestartBtn.addEventListener('click', restartAssessment);
 
-async function initAuth() {
-  configureAuthUI();
-  if (!isSupabaseConfigured()) {
-    autoIntroTimer = setTimeout(advanceFromIntro, 5500);
-    return;
-  }
-
-  const session = await getCurrentSession();
-  updateUserSessionBar(session);
-
-  if (session) {
-    state.introDismissed = true;
-    hideAllScreens();
-    welcomeScreen.classList.remove('hidden');
-  } else {
-    autoIntroTimer = setTimeout(advanceFromIntro, 5500);
-  }
-
-  onAuthStateChange((event, nextSession) => {
-    updateUserSessionBar(nextSession);
-    if (event === 'SIGNED_IN' && nextSession) {
-      if (autoIntroTimer) clearTimeout(autoIntroTimer);
-      state.introDismissed = true;
-      if (!authScreen.classList.contains('hidden') || !introScreen.classList.contains('hidden')) {
-        hideAllScreens();
-        welcomeScreen.classList.remove('hidden');
-      }
-    }
-  });
-}
-
-initAuth();
+autoIntroTimer = setTimeout(showWelcomeCard, 5500);
 
 /* ---------- Downloadable App (PWA Install & Offline Support) ---------- */
 function initPwa() {
