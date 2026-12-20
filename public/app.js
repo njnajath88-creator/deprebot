@@ -1162,3 +1162,75 @@ async function initAuth() {
 }
 
 initAuth();
+
+/* ---------- Downloadable App (PWA Install & Offline Support) ---------- */
+function initPwa() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.warn('Service worker registration skipped:', err.message);
+      });
+    });
+  }
+
+  const installBtn = document.getElementById('install-app-btn');
+  const iosModal = document.getElementById('ios-install-modal');
+  const iosCloseBtn = document.getElementById('ios-install-close-btn');
+  if (!installBtn) return;
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+  if (isStandalone) return;
+
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  let deferredInstallPrompt = null;
+
+  if (isIos) {
+    installBtn.classList.remove('hidden');
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installBtn.classList.remove('hidden');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installBtn.classList.add('hidden');
+    if (iosModal) iosModal.classList.add('hidden');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          installBtn.classList.add('hidden');
+        }
+      } finally {
+        deferredInstallPrompt = null;
+      }
+      return;
+    }
+
+    if (isIos && iosModal) {
+      iosModal.classList.remove('hidden');
+    }
+  });
+
+  if (iosCloseBtn && iosModal) {
+    iosCloseBtn.addEventListener('click', () => {
+      iosModal.classList.add('hidden');
+    });
+    iosModal.addEventListener('click', (event) => {
+      if (event.target === iosModal) {
+        iosModal.classList.add('hidden');
+      }
+    });
+  }
+}
+
+initPwa();

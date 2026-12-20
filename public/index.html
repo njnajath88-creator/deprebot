@@ -5,11 +5,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DepreBot — AI-Powered Depression Screening Chatbot</title>
+  <meta name="theme-color" content="#0d545e" />
+  <meta name="description" content="DepreBot interactive depression screening and usability assessment app." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DepreBot" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 
 <body>
+  <!-- Floating Install App Button (shown when installable on mobile/desktop) -->
+  <button id="install-app-btn" class="install-app-btn hidden" type="button" aria-label="Install DepreBot app">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+    <span>Install App</span>
+  </button>
+
+  <!-- iOS Safari Add to Home Screen Guide -->
+  <div id="ios-install-modal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+    <div class="install-modal-card">
+      <img class="install-modal-icon" src="./icons/icon-192.png" alt="DepreBot app icon" />
+      <h3 id="ios-install-title" class="install-modal-title">Install DepreBot on iPhone / iPad</h3>
+      <ol class="install-modal-steps">
+        <li>Tap the <strong>Share</strong> button in Safari.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> — DepreBot will appear like a native app!</li>
+      </ol>
+      <button id="ios-install-close-btn" type="button" class="primary-btn">Got it</button>
+    </div>
+  </div>
   <!-- 1. Small & Neat Intro Splash -->
   <section id="intro-screen" class="intro-screen" aria-label="DepreBot Splash Intro">
     <div class="splash-card">

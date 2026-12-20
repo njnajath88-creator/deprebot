@@ -37,6 +37,92 @@ body {
   display: none !important;
 }
 
+/* ---------- PWA Install Button & iOS Guide Modal ---------- */
+.install-app-btn {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--mint-200);
+  background: var(--white);
+  color: var(--teal-800);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(13, 84, 94, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.install-app-btn:hover {
+  background: var(--mint-50);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px rgba(13, 84, 94, 0.34);
+}
+
+.install-app-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--coral-500);
+}
+
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(7, 50, 57, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.install-modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--white);
+  border: 1px solid var(--mint-200);
+  border-radius: var(--radius-xl);
+  padding: 26px 22px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  animation: slideUp 0.25s ease;
+}
+
+.install-modal-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 20px rgba(13, 84, 94, 0.16);
+}
+
+.install-modal-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--teal-800);
+}
+
+.install-modal-steps {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--teal-950);
+}
+
+.install-modal-steps li + li {
+  margin-top: 6px;
+}
+
 /* ---------- 1. Small & Neat Intro Splash ---------- */
 .intro-screen {
   min-height: 100vh;
