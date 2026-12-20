@@ -907,6 +907,65 @@ input[type="date"].field-input {
   font-weight: 600;
 }
 
+.results-section-title {
+  margin: 18px 0 8px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--teal-800);
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--mint-200);
+  font-size: 0.9rem;
+}
+
+.score-table th {
+  background: var(--teal-800);
+  color: var(--white);
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.score-table td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--mint-100);
+  color: var(--teal-950);
+  background: var(--white);
+}
+
+.score-table tr.active td {
+  background: var(--mint-50);
+  font-weight: 700;
+  color: var(--teal-800);
+}
+
+.score-table tr.active td:first-child {
+  border-left: 4px solid var(--coral-500);
+}
+
+.score-range-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--coral-500);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
 .result-actions {
   display: flex;
   flex-wrap: wrap;

@@ -36,6 +36,11 @@ const sectionBPart2BackBtn = document.getElementById('section-b-part2-back-btn')
 const sectionBPart2Form = document.getElementById('section-b-part2-form');
 const sectionBPart2Error = document.getElementById('section-b-part2-error');
 
+const sectionCScreen = document.getElementById('section-c-screen');
+const sectionCBackBtn = document.getElementById('section-c-back-btn');
+const sectionCForm = document.getElementById('section-c-form');
+const sectionCError = document.getElementById('section-c-error');
+
 const resultsScreen = document.getElementById('results-screen');
 const resultsContent = document.getElementById('results-content');
 const resultsBackBtn = document.getElementById('results-back-btn');
@@ -278,12 +283,35 @@ const SECTION_B_QUESTIONS = [
 const SECTION_B_PART1 = SECTION_B_QUESTIONS.slice(0, 10);
 const SECTION_B_PART2 = SECTION_B_QUESTIONS.slice(10);
 
+const SECTION_B_SCORE_RANGES = [
+  { key: 'none', min: 0, max: 0, rangeLabel: '0', label: 'No symptoms reported', color: '#4D908E' },
+  { key: 'lower', min: 1, max: 21, rangeLabel: '1–21', label: 'Lower symptom frequency', color: '#136B77' },
+  { key: 'moderate', min: 22, max: 42, rangeLabel: '22–42', label: 'Moderate symptom frequency', color: '#F27658' },
+  { key: 'severe', min: 43, max: 63, rangeLabel: '43–63', label: 'Severe symptom frequency', color: '#DC2626' },
+];
+
 function getSectionBSeverityBand(score) {
-  if (score <= 13) return { label: 'Minimal Depression', color: '#4D908E' };
-  if (score <= 19) return { label: 'Mild Depression', color: '#136B77' };
-  if (score <= 28) return { label: 'Moderate Depression', color: '#F27658' };
-  return { label: 'Severe Depression', color: '#DC2626' };
+  return (
+    SECTION_B_SCORE_RANGES.find((band) => score >= band.min && score <= band.max) ||
+    SECTION_B_SCORE_RANGES[0]
+  );
 }
+
+const SECTION_C_OPTIONS = {
+  '1': 'Strongly disagree',
+  '2': 'Disagree',
+  '3': 'Neither agree nor disagree',
+  '4': 'Agree',
+  '5': 'Strongly agree',
+};
+
+const SECTION_C_QUESTIONS = [
+  { key: 'q1', name: 'section-c-q1', label: '1. The AI-based interactive tool was easy to understand.' },
+  { key: 'q2', name: 'section-c-q2', label: '2. The questions provided by the AI-based tool were relevant to my depressive symptoms.' },
+  { key: 'q3', name: 'section-c-q3', label: '3. I felt comfortable answering the questions through the AI-based interactive tool.' },
+  { key: 'q4', name: 'section-c-q4', label: '4. The AI-based interactive tool completed the depression screening within a reasonable time.' },
+  { key: 'q5', name: 'section-c-q5', label: '5. Overall, I was satisfied with the AI-based interactive depression screening tool.' },
+];
 
 const state = {
   introDismissed: false,
@@ -302,6 +330,7 @@ const state = {
     treatmentTypes: '',
   },
   sectionB: {},
+  sectionC: {},
 };
 
 let autoIntroTimer = null;
@@ -411,9 +440,20 @@ function backToSectionBPart1() {
   transitionScreens(sectionBPart2Screen, sectionBQuestionsScreen);
 }
 
-function buildReportText(totalScore, maxScore, band) {
+function showSectionC() {
+  sectionCError.classList.add('hidden');
+  sectionCError.textContent = '';
+  transitionScreens(sectionBPart2Screen, sectionCScreen);
+}
+
+function backToSectionBPart2() {
+  transitionScreens(sectionCScreen, sectionBPart2Screen);
+}
+
+function buildReportText(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax) {
+  const sectionCAvg = (sectionCScore / SECTION_C_QUESTIONS.length).toFixed(1);
   const lines = [
-    'DepreBot — Section B Screening Summary',
+    'DepreBot — Complete Screening & Usability Summary',
     `Participant Code: ${state.demographics.participantCode}`,
     `Assessment Date: ${state.demographics.date}`,
     `Age: ${state.demographics.age}`,
@@ -431,13 +471,24 @@ function buildReportText(totalScore, maxScore, band) {
       ? [`Treatment Type(s): ${state.demographics.treatmentTypes}`]
       : []),
     '',
-    `Section B Total Score: ${totalScore} / ${maxScore}`,
-    `Severity Level: ${band.label}`,
+    'SECTION B SCORING',
+    `Total Score: ${sectionBScore} / ${sectionBMax}`,
+    `Depression Level: ${band.label} (Score Range: ${band.rangeLabel})`,
+    '',
+    'Score Range Reference:',
+    ...SECTION_B_SCORE_RANGES.map((r) => `- ${r.rangeLabel}: ${r.label}`),
     '',
     'Section B Responses:',
     ...SECTION_B_QUESTIONS.map((q) => {
       const val = state.sectionB[q.key];
       return `${q.label} -> ${val} (${q.options[val] || ''})`;
+    }),
+    '',
+    'SECTION C: USABILITY AND SATISFACTION ASSESSMENT',
+    `Total Score: ${sectionCScore} / ${sectionCMax} (Average: ${sectionCAvg} / 5)`,
+    ...SECTION_C_QUESTIONS.map((q) => {
+      const val = state.sectionC[q.key];
+      return `${q.label} -> ${val} (${SECTION_C_OPTIONS[val] || ''})`;
     }),
     '',
     `Generated: ${new Date().toLocaleString()}`,
@@ -446,13 +497,13 @@ function buildReportText(totalScore, maxScore, band) {
   return lines.join('\n');
 }
 
-function downloadSummary(totalScore, maxScore, band) {
-  const text = buildReportText(totalScore, maxScore, band);
+function downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax) {
+  const text = buildReportText(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax);
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `deprebot-section-b-${new Date().toISOString().slice(0, 10)}.txt`;
+  link.download = `deprebot-summary-${new Date().toISOString().slice(0, 10)}.txt`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -460,16 +511,46 @@ function downloadSummary(totalScore, maxScore, band) {
 }
 
 function showResults() {
-  const maxScore = SECTION_B_QUESTIONS.length * 3;
-  const totalScore = SECTION_B_QUESTIONS.reduce((sum, q) => sum + Number(state.sectionB[q.key] || 0), 0);
-  const band = getSectionBSeverityBand(totalScore);
-  const safetyFlag = Number(state.sectionB.q9 || 0) > 0 || totalScore >= 29;
+  const sectionBMax = SECTION_B_QUESTIONS.length * 3;
+  const sectionBScore = SECTION_B_QUESTIONS.reduce(
+    (sum, q) => sum + Number(state.sectionB[q.key] || 0),
+    0,
+  );
+  const band = getSectionBSeverityBand(sectionBScore);
+  const safetyFlag = Number(state.sectionB.q9 || 0) > 0 || sectionBScore >= 43;
+
+  const sectionCMax = SECTION_C_QUESTIONS.length * 5;
+  const sectionCScore = SECTION_C_QUESTIONS.reduce(
+    (sum, q) => sum + Number(state.sectionC[q.key] || 0),
+    0,
+  );
+  const sectionCAvg = (sectionCScore / SECTION_C_QUESTIONS.length).toFixed(1);
 
   resultsContent.innerHTML = `
     <div class="result-header">
-      <div class="result-score-pill">Section B Score: ${totalScore} / ${maxScore}</div>
+      <div class="result-score-pill">Section B Score: ${sectionBScore} / ${sectionBMax}</div>
       <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
     </div>
+
+    <table class="score-table" aria-label="Section B score range table">
+      <thead>
+        <tr>
+          <th>Score Range</th>
+          <th>Depression Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${SECTION_B_SCORE_RANGES.map((r) => {
+          const isActive = r.key === band.key;
+          return `
+            <tr class="${isActive ? 'active' : ''}">
+              <td>${escapeHtml(r.rangeLabel)}</td>
+              <td>${escapeHtml(r.label)}${isActive ? '<span class="score-range-badge">Your Score</span>' : ''}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
 
     <div class="intro-instructions" style="margin-bottom: 16px;">
       <span class="instructions-label">Participant Summary</span>
@@ -487,6 +568,7 @@ function showResults() {
       </p>
     </div>
 
+    <h3 class="results-section-title">Section B Responses (Q1–Q21)</h3>
     <div class="domain-grid" style="grid-template-columns: 1fr;">
       ${SECTION_B_QUESTIONS.map((q) => {
         const val = state.sectionB[q.key];
@@ -499,6 +581,19 @@ function showResults() {
       }).join('')}
     </div>
 
+    <h3 class="results-section-title">Section C: Usability &amp; Satisfaction (${sectionCScore} / ${sectionCMax} · Avg ${sectionCAvg} / 5)</h3>
+    <div class="domain-grid" style="grid-template-columns: 1fr;">
+      ${SECTION_C_QUESTIONS.map((q) => {
+        const val = state.sectionC[q.key];
+        return `
+          <div class="domain-item">
+            <div class="domain-name">${escapeHtml(q.label)}</div>
+            <div class="domain-val">${escapeHtml(val)} - ${escapeHtml(SECTION_C_OPTIONS[val] || '')}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
     <div class="result-actions">
       <button type="button" class="secondary-btn" id="download-report-btn">Download Summary (.txt)</button>
     </div>
@@ -506,7 +601,7 @@ function showResults() {
     ${
       safetyFlag
         ? `<div class="safety-box">
-            <strong>Immediate Support Available:</strong> Because your check-in indicated thoughts of self-harm, please connect with someone right away:<br>
+            <strong>Immediate Support Available:</strong> Because your check-in indicated elevated distress or thoughts of self-harm, please connect with someone right away:<br>
             • <strong>India:</strong> Call <strong>14416</strong> (Tele-MANAS) or <strong>1800-599-0019</strong> (Kiran)<br>
             • <strong>US &amp; Canada:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)<br>
             • <strong>International:</strong> Visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
@@ -519,9 +614,11 @@ function showResults() {
 
   resultsContent
     .querySelector('#download-report-btn')
-    .addEventListener('click', () => downloadSummary(totalScore, maxScore, band));
+    .addEventListener('click', () =>
+      downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax),
+    );
 
-  transitionScreens(sectionBPart2Screen, resultsScreen);
+  transitionScreens(sectionCScreen, resultsScreen);
 }
 
 function restartAssessment() {
@@ -540,10 +637,12 @@ function restartAssessment() {
     treatmentTypes: '',
   };
   state.sectionB = {};
+  state.sectionC = {};
   sectionAForm.reset();
   clinicalForm.reset();
   sectionBForm.reset();
   sectionBPart2Form.reset();
+  sectionCForm.reset();
   participantDateInput.value = getTodayDateString();
   transitionScreens(resultsScreen, welcomeScreen);
 }
@@ -627,6 +726,13 @@ sectionBForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
 });
 
 sectionBPart2Form.querySelectorAll('input[type="radio"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (!radio.checked) return;
+    scrollToNextQuestion(radio.closest('.form-field'));
+  });
+});
+
+sectionCForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
   radio.addEventListener('change', () => {
     if (!radio.checked) return;
     scrollToNextQuestion(radio.closest('.form-field'));
@@ -824,6 +930,22 @@ sectionBPart2Form.addEventListener('submit', (event) => {
   }
 
   sectionBPart2Error.classList.add('hidden');
+  showSectionC();
+});
+
+sectionCForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  for (const q of SECTION_C_QUESTIONS) {
+    const selected = sectionCForm.querySelector(`input[name="${q.name}"]:checked`);
+    if (!selected) {
+      sectionCError.textContent = `Please answer Question ${q.label.split('.')[0].trim()} to continue.`;
+      sectionCError.classList.remove('hidden');
+      return;
+    }
+    state.sectionC[q.key] = selected.value;
+  }
+
+  sectionCError.classList.add('hidden');
   showResults();
 });
 
@@ -836,7 +958,8 @@ sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
 sectionBIntroNextBtn.addEventListener('click', showSectionBQuestions);
 sectionBQuestionsBackBtn.addEventListener('click', backToSectionBIntro);
 sectionBPart2BackBtn.addEventListener('click', backToSectionBPart1);
-resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionBPart2Screen));
+sectionCBackBtn.addEventListener('click', backToSectionBPart2);
+resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionCScreen));
 resultsRestartBtn.addEventListener('click', restartAssessment);
 
 autoIntroTimer = setTimeout(showWelcomeCard, 5500);
