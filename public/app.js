@@ -36,6 +36,11 @@ const sectionBPart2BackBtn = document.getElementById('section-b-part2-back-btn')
 const sectionBPart2Form = document.getElementById('section-b-part2-form');
 const sectionBPart2Error = document.getElementById('section-b-part2-error');
 
+const sectionBResultScreen = document.getElementById('section-b-result-screen');
+const sectionBResultContent = document.getElementById('section-b-result-content');
+const sectionBResultBackBtn = document.getElementById('section-b-result-back-btn');
+const sectionBResultNextBtn = document.getElementById('section-b-result-next-btn');
+
 const sectionCScreen = document.getElementById('section-c-screen');
 const sectionCBackBtn = document.getElementById('section-c-back-btn');
 const sectionCForm = document.getElementById('section-c-form');
@@ -440,14 +445,87 @@ function backToSectionBPart1() {
   transitionScreens(sectionBPart2Screen, sectionBQuestionsScreen);
 }
 
+function getSectionBSummary() {
+  const sectionBMax = SECTION_B_QUESTIONS.length * 3;
+  const sectionBScore = SECTION_B_QUESTIONS.reduce(
+    (sum, q) => sum + Number(state.sectionB[q.key] || 0),
+    0,
+  );
+  const band = getSectionBSeverityBand(sectionBScore);
+  const safetyFlag = Number(state.sectionB.q9 || 0) > 0 || sectionBScore >= 43;
+  return { sectionBScore, sectionBMax, band, safetyFlag };
+}
+
+function renderScoreTableHtml(band) {
+  return `
+    <table class="score-table" aria-label="Section B score range table">
+      <thead>
+        <tr>
+          <th>Score Range</th>
+          <th>Depression Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${SECTION_B_SCORE_RANGES.map((r) => {
+          const isActive = r.key === band.key;
+          return `
+            <tr class="${isActive ? 'active' : ''}">
+              <td>${escapeHtml(r.rangeLabel)}</td>
+              <td>${escapeHtml(r.label)}${isActive ? '<span class="score-range-badge">Your Score</span>' : ''}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderSupportBoxHtml(safetyFlag) {
+  return safetyFlag
+    ? `<div class="safety-box">
+        <strong>Immediate Support Available:</strong> Because your check-in indicated elevated distress or thoughts of self-harm, please connect with someone right away:<br>
+        • <strong>India:</strong> Call <strong>14416</strong> (Tele-MANAS) or <strong>1800-599-0019</strong> (Kiran)<br>
+        • <strong>US &amp; Canada:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)<br>
+        • <strong>International:</strong> Visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
+      </div>`
+    : `<div class="support-box">
+        <strong>Helpful Reminder:</strong> This score is a screening snapshot, not a medical diagnosis. If you ever need someone to talk to, call <strong>14416</strong> (Tele-MANAS, India), <strong>988</strong> (US/Canada), or visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+      </div>`;
+}
+
+function showSectionBResult() {
+  const { sectionBScore, sectionBMax, band, safetyFlag } = getSectionBSummary();
+
+  sectionBResultContent.innerHTML = `
+    <div class="result-header">
+      <div class="result-score-pill">Section B Score: ${sectionBScore} / ${sectionBMax}</div>
+      <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
+    </div>
+
+    ${renderScoreTableHtml(band)}
+
+    <p style="margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; color: var(--slate-700);">
+      Thank you for completing <strong>Section B</strong>. Please continue to <strong>Section C</strong> (5 quick questions) to share your experience using DepreBot.
+    </p>
+
+    ${renderSupportBoxHtml(safetyFlag)}
+  `;
+
+  transitionScreens(sectionBPart2Screen, sectionBResultScreen);
+}
+
+function backToSectionBPart2FromResult() {
+  transitionScreens(sectionBResultScreen, sectionBPart2Screen);
+}
+
 function showSectionC() {
   sectionCError.classList.add('hidden');
   sectionCError.textContent = '';
-  transitionScreens(sectionBPart2Screen, sectionCScreen);
+  transitionScreens(sectionBResultScreen, sectionCScreen);
 }
 
-function backToSectionBPart2() {
-  transitionScreens(sectionCScreen, sectionBPart2Screen);
+function backToSectionBResult() {
+  transitionScreens(sectionCScreen, sectionBResultScreen);
 }
 
 function buildReportText(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax) {
@@ -511,13 +589,7 @@ function downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectio
 }
 
 function showResults() {
-  const sectionBMax = SECTION_B_QUESTIONS.length * 3;
-  const sectionBScore = SECTION_B_QUESTIONS.reduce(
-    (sum, q) => sum + Number(state.sectionB[q.key] || 0),
-    0,
-  );
-  const band = getSectionBSeverityBand(sectionBScore);
-  const safetyFlag = Number(state.sectionB.q9 || 0) > 0 || sectionBScore >= 43;
+  const { sectionBScore, sectionBMax, band, safetyFlag } = getSectionBSummary();
 
   const sectionCMax = SECTION_C_QUESTIONS.length * 5;
   const sectionCScore = SECTION_C_QUESTIONS.reduce(
@@ -532,25 +604,7 @@ function showResults() {
       <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
     </div>
 
-    <table class="score-table" aria-label="Section B score range table">
-      <thead>
-        <tr>
-          <th>Score Range</th>
-          <th>Depression Level</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${SECTION_B_SCORE_RANGES.map((r) => {
-          const isActive = r.key === band.key;
-          return `
-            <tr class="${isActive ? 'active' : ''}">
-              <td>${escapeHtml(r.rangeLabel)}</td>
-              <td>${escapeHtml(r.label)}${isActive ? '<span class="score-range-badge">Your Score</span>' : ''}</td>
-            </tr>
-          `;
-        }).join('')}
-      </tbody>
-    </table>
+    ${renderScoreTableHtml(band)}
 
     <div class="intro-instructions" style="margin-bottom: 16px;">
       <span class="instructions-label">Participant Summary</span>
@@ -598,18 +652,7 @@ function showResults() {
       <button type="button" class="secondary-btn" id="download-report-btn">Download Summary (.txt)</button>
     </div>
 
-    ${
-      safetyFlag
-        ? `<div class="safety-box">
-            <strong>Immediate Support Available:</strong> Because your check-in indicated elevated distress or thoughts of self-harm, please connect with someone right away:<br>
-            • <strong>India:</strong> Call <strong>14416</strong> (Tele-MANAS) or <strong>1800-599-0019</strong> (Kiran)<br>
-            • <strong>US &amp; Canada:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)<br>
-            • <strong>International:</strong> Visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
-          </div>`
-        : `<div class="support-box">
-            <strong>Helpful Reminder:</strong> This score is a screening snapshot, not a medical diagnosis. If you ever need someone to talk to, call <strong>14416</strong> (Tele-MANAS, India), <strong>988</strong> (US/Canada), or visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
-          </div>`
-    }
+    ${renderSupportBoxHtml(safetyFlag)}
   `;
 
   resultsContent
@@ -930,7 +973,7 @@ sectionBPart2Form.addEventListener('submit', (event) => {
   }
 
   sectionBPart2Error.classList.add('hidden');
-  showSectionC();
+  showSectionBResult();
 });
 
 sectionCForm.addEventListener('submit', (event) => {
@@ -958,7 +1001,9 @@ sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
 sectionBIntroNextBtn.addEventListener('click', showSectionBQuestions);
 sectionBQuestionsBackBtn.addEventListener('click', backToSectionBIntro);
 sectionBPart2BackBtn.addEventListener('click', backToSectionBPart1);
-sectionCBackBtn.addEventListener('click', backToSectionBPart2);
+sectionBResultBackBtn.addEventListener('click', backToSectionBPart2FromResult);
+sectionBResultNextBtn.addEventListener('click', showSectionC);
+sectionCBackBtn.addEventListener('click', backToSectionBResult);
 resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionCScreen));
 resultsRestartBtn.addEventListener('click', restartAssessment);
 

@@ -1059,13 +1059,33 @@
 
         <div class="section-a-actions">
           <button id="section-b-part2-back-btn" type="button" class="secondary-btn">Back (Q1–Q10)</button>
-          <button id="section-b-part2-submit-btn" type="submit" class="primary-btn">Continue to Section C</button>
+          <button id="section-b-part2-submit-btn" type="submit" class="primary-btn">View Section B Result</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 8. Section C : Usability and Satisfaction Assessment -->
+  <!-- 8. Section B Result Screen -->
+  <section id="section-b-result-screen" class="section-a-screen hidden" aria-label="Section B Result">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section B Complete</span>
+          <h2 class="section-a-title">Your Screening Result</h2>
+        </div>
+      </div>
+
+      <div id="section-b-result-content"></div>
+
+      <div class="section-a-actions" style="margin-top: 20px;">
+        <button id="section-b-result-back-btn" type="button" class="secondary-btn">Back (Q11–Q21)</button>
+        <button id="section-b-result-next-btn" type="button" class="primary-btn">Continue to Section C</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Section C : Usability and Satisfaction Assessment -->
   <section id="section-c-screen" class="section-a-screen hidden" aria-label="Section C Usability and Satisfaction Assessment">
     <div class="section-a-card">
       <div class="section-a-header">
@@ -1242,7 +1262,7 @@
         </fieldset>
 
         <div class="section-a-actions">
-          <button id="section-c-back-btn" type="button" class="secondary-btn">Back (Q11–Q21)</button>
+          <button id="section-c-back-btn" type="button" class="secondary-btn">Back to Result</button>
           <button id="section-c-submit-btn" type="submit" class="primary-btn">View Final Score</button>
         </div>
       </form>
