@@ -36,17 +36,40 @@ const resultsContent = document.getElementById('results-content');
 const resultsBackBtn = document.getElementById('results-back-btn');
 const resultsRestartBtn = document.getElementById('results-restart-btn');
 
-const SECTION_B_OPTIONS = {
-  '0': 'Not at all',
-  '1': 'Occasionally',
-  '2': 'Frequently',
-  '3': 'Almost every day',
-};
-
 const SECTION_B_QUESTIONS = [
-  { key: 'q1', name: 'section-b-q1', label: '1. Have you been feeling sad or unhappy during the past two weeks?' },
-  { key: 'q2', name: 'section-b-q2', label: '2. Have you felt hopeless about your future?' },
-  { key: 'q3', name: 'section-b-q3', label: '3. Have you felt that you have failed more than other people or experienced repeated failures in your life?' },
+  {
+    key: 'q1',
+    name: 'section-b-q1',
+    label: '1. Have you been feeling sad or unhappy during the past two weeks?',
+    options: {
+      '0': 'Not at all',
+      '1': 'Occasionally felt sad',
+      '2': 'Felt sad on many days',
+      '3': 'Felt sad nearly every day',
+    },
+  },
+  {
+    key: 'q2',
+    name: 'section-b-q2',
+    label: '2. Have you felt hopeless about your future?',
+    options: {
+      '0': 'Felt hopeful about the future',
+      '1': 'Occasionally felt hopeless',
+      '2': 'Frequently felt hopeless',
+      '3': 'Felt completely hopeless almost every day',
+    },
+  },
+  {
+    key: 'q3',
+    name: 'section-b-q3',
+    label: '3. Have you felt that you have failed more than other people or experienced repeated failures in your life?',
+    options: {
+      '0': 'Not at all',
+      '1': 'Occasionally',
+      '2': 'Frequently',
+      '3': 'Almost every day',
+    },
+  },
 ];
 
 const state = {
@@ -190,7 +213,7 @@ function buildReportText(totalScore, maxScore) {
     'Section B Responses:',
     ...SECTION_B_QUESTIONS.map((q) => {
       const val = state.sectionB[q.key];
-      return `${q.label} -> ${val} (${SECTION_B_OPTIONS[val] || ''})`;
+      return `${q.label} -> ${val} (${q.options[val] || ''})`;
     }),
     '',
     `Generated: ${new Date().toLocaleString()}`,
@@ -243,7 +266,7 @@ function showResults() {
         return `
           <div class="domain-item">
             <div class="domain-name">${escapeHtml(q.label)}</div>
-            <div class="domain-val">${escapeHtml(val)} · ${escapeHtml(SECTION_B_OPTIONS[val] || '')}</div>
+            <div class="domain-val">${escapeHtml(val)} - ${escapeHtml(q.options[val] || '')}</div>
           </div>
         `;
       }).join('')}
