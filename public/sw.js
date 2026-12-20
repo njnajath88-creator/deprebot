@@ -1,9 +1,10 @@
-const CACHE_NAME = 'deprebot-app-v2';
+const CACHE_NAME = 'deprebot-app-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/questions-data.js',
   '/scoring.js',
   '/logo.svg',
   '/manifest.webmanifest',
@@ -42,8 +43,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only cache same-origin requests.
+  // Only cache same-origin public app shell; never cache API or admin routes.
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
 
   event.respondWith(
     fetch(request)

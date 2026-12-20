@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DepreBot Admin Dashboard</title>
+  <meta name="theme-color" content="#0d545e" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+  <!-- 1. Admin Password Login Screen -->
+  <section id="admin-login-screen" class="login-screen" aria-label="Admin Login">
+    <div class="login-card">
+      <div class="login-logo-wrap">
+        <img src="./logo.svg" alt="DepreBot logo" class="login-logo" />
+      </div>
+      <h1 class="login-title">DepreBot Admin</h1>
+      <p class="login-subtitle">Enter your admin password to view participant submissions and export responses.</p>
+
+      <div id="login-error" class="alert-error hidden" role="alert"></div>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label class="login-label" for="admin-password-input">Admin Password</label>
+        <input
+          id="admin-password-input"
+          type="password"
+          class="text-input"
+          placeholder="Enter admin password"
+          required
+        />
+        <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full">
+          Unlock Dashboard
+        </button>
+      </form>
+
+      <a href="/" class="back-link">← Back to DepreBot Screening</a>
+    </div>
+  </section>
+
+  <!-- 2. Admin Dashboard Shell -->
+  <div id="admin-dashboard" class="dashboard hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="./logo.svg" alt="DepreBot logo" class="topbar-logo" />
+        <div>
+          <h1 class="topbar-title">DepreBot Admin Dashboard</h1>
+          <p class="topbar-subtitle">Live participant responses &amp; screening analytics</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="refresh-btn" type="button" class="btn btn-outline">Refresh</button>
+        <button id="export-csv-btn" type="button" class="btn btn-accent">Export CSV (Excel)</button>
+        <button id="logout-btn" type="button" class="btn btn-ghost">Sign out</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="dashboard-error" class="alert-error hidden" role="alert"></div>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid" aria-label="Summary Statistics">
+        <div class="stat-card">
+          <span class="stat-label">Total Completed</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+          <span class="stat-sub">participants submitted</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Avg Section B Score</span>
+          <strong id="stat-avg-b" class="stat-value">0.0</strong>
+          <span class="stat-sub">out of 63</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Avg App Score (Section C)</span>
+          <strong id="stat-avg-c" class="stat-value">0.0</strong>
+          <span id="stat-avg-c-sub" class="stat-sub">out of 25 · 0.0 / 5</span>
+        </div>
+
+        <div class="stat-card stat-card-alert">
+          <span class="stat-label">Severe / Flagged (Q9 &gt; 0)</span>
+          <strong id="stat-flagged" class="stat-value">0</strong>
+          <span class="stat-sub">score ≥ 43 or Q9 &gt; 0</span>
+        </div>
+      </section>
+
+      <!-- Depression Level Breakdown Chart -->
+      <section class="panel" aria-label="Depression Level Breakdown">
+        <div class="panel-header">
+          <h2 class="panel-title">Depression Level Breakdown (Section B)</h2>
+          <span id="last-updated-label" class="muted-text"></span>
+        </div>
+        <div id="level-breakdown" class="breakdown-list"></div>
+      </section>
+
+      <!-- Search, Filter & Submissions Table -->
+      <section class="panel" aria-label="Participant Submissions">
+        <div class="panel-header panel-header-wrap">
+          <h2 class="panel-title">All Submissions (<span id="filtered-count">0</span>)</h2>
+
+          <div class="filters-row">
+            <input
+              id="search-input"
+              type="search"
+              class="text-input search-input"
+              placeholder="Search name, code, occupation, residence..."
+              aria-label="Search submissions"
+            />
+            <select id="level-filter" class="select-input" aria-label="Filter by depression level">
+              <option value="all">All Levels</option>
+              <option value="No symptoms reported">No symptoms (0)</option>
+              <option value="Lower symptom frequency">Lower (1–21)</option>
+              <option value="Moderate symptom frequency">Moderate (22–42)</option>
+              <option value="Severe symptom frequency">Severe (43–63)</option>
+              <option value="flagged">Flagged (Q9 &gt; 0)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Submitted</th>
+                <th>Participant</th>
+                <th>Age / Sex</th>
+                <th>Section B</th>
+                <th>Level</th>
+                <th>App Score</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          No submissions match your current view yet.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 3. Full Participant Detail Modal -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Complete Submission Record</span>
+          <h2 id="detail-modal-title" class="modal-title">Participant Details</h2>
+        </div>
+        <button id="detail-close-btn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="detail-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+
+</html>
