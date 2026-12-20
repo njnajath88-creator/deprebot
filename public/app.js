@@ -494,7 +494,7 @@ function renderSupportBoxHtml(safetyFlag) {
 }
 
 function showSectionBResult() {
-  const { sectionBScore, sectionBMax, band, safetyFlag } = getSectionBSummary();
+  const { sectionBScore, sectionBMax, band } = getSectionBSummary();
 
   sectionBResultContent.innerHTML = `
     <div class="result-header">
@@ -503,12 +503,6 @@ function showSectionBResult() {
     </div>
 
     ${renderScoreTableHtml(band)}
-
-    <p style="margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; color: var(--slate-700);">
-      Thank you for completing <strong>Section B</strong>. Please continue to <strong>Section C</strong> (5 quick questions) to share your experience using DepreBot.
-    </p>
-
-    ${renderSupportBoxHtml(safetyFlag)}
   `;
 
   transitionScreens(sectionBPart2Screen, sectionBResultScreen);
