@@ -438,6 +438,24 @@
         </p>
       </div>
 
+      <div class="section-a-actions">
+        <button id="section-b-back-btn" type="button" class="secondary-btn">Back</button>
+        <button id="section-b-intro-next-btn" type="button" class="primary-btn">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Section B : Clinical Characteristics Questions -->
+  <section id="section-b-questions-screen" class="section-a-screen hidden" aria-label="Section B Questions">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section B</span>
+          <h2 class="section-a-title">Clinical Characteristics</h2>
+        </div>
+      </div>
+
       <div id="section-b-error" class="form-error hidden" role="alert"></div>
 
       <form id="section-b-form" class="section-a-form" novalidate>
@@ -470,15 +488,73 @@
           </div>
         </fieldset>
 
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">2. Have you felt hopeless about your future?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q2" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 · Not at all</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q2" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 · Occasionally</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q2" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 · Frequently</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q2" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 · Almost every day</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">3. Have you felt that you have failed more than other people or experienced repeated failures in your life?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q3" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 · Not at all</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q3" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 · Occasionally</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q3" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 · Frequently</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q3" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 · Almost every day</span>
+            </label>
+          </div>
+        </fieldset>
+
         <div class="section-a-actions">
-          <button id="section-b-back-btn" type="button" class="secondary-btn">Back</button>
+          <button id="section-b-questions-back-btn" type="button" class="secondary-btn">Back</button>
           <button id="section-b-start-btn" type="submit" class="primary-btn">Continue to Screening</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 6. Main DepreBot Chatbot Application -->
+  <!-- 7. Main DepreBot Chatbot Application -->
   <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
     <div class="chat-frame">
       <!-- Top Header -->

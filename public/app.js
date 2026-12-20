@@ -18,9 +18,12 @@ const clinicalForm = document.getElementById('clinical-form');
 const clinicalBackBtn = document.getElementById('clinical-back-btn');
 const clinicalError = document.getElementById('clinical-error');
 const sectionBIntroScreen = document.getElementById('section-b-intro-screen');
+const sectionBIntroNextBtn = document.getElementById('section-b-intro-next-btn');
+const sectionBBackBtn = document.getElementById('section-b-back-btn');
+const sectionBQuestionsScreen = document.getElementById('section-b-questions-screen');
+const sectionBQuestionsBackBtn = document.getElementById('section-b-questions-back-btn');
 const sectionBForm = document.getElementById('section-b-form');
 const sectionBError = document.getElementById('section-b-error');
-const sectionBBackBtn = document.getElementById('section-b-back-btn');
 const treatmentOtherCheckbox = document.getElementById('treatment-other-checkbox');
 const treatmentOtherInput = document.getElementById('treatment-other-input');
 const participantCodeInput = document.getElementById('participant-code-input');
@@ -62,6 +65,8 @@ const state = {
   },
   sectionB: {
     q1: '',
+    q2: '',
+    q3: '',
   },
   currentIndex: 0,
   answers: [],
@@ -162,6 +167,28 @@ function backToClinicalFromSectionB() {
   }, 380);
 }
 
+function showSectionBQuestions() {
+  sectionBError.classList.add('hidden');
+  sectionBError.textContent = '';
+
+  sectionBIntroScreen.classList.add('fade-out');
+  setTimeout(() => {
+    sectionBIntroScreen.classList.add('hidden');
+    sectionBIntroScreen.classList.remove('fade-out');
+    sectionBQuestionsScreen.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 380);
+}
+
+function backToSectionBIntro() {
+  sectionBQuestionsScreen.classList.add('fade-out');
+  setTimeout(() => {
+    sectionBQuestionsScreen.classList.add('hidden');
+    sectionBQuestionsScreen.classList.remove('fade-out');
+    sectionBIntroScreen.classList.remove('hidden');
+  }, 380);
+}
+
 function openChatbot() {
   if (state.demographics.participantCode) {
     participantBadge.textContent = `ID: ${state.demographics.participantCode}`;
@@ -170,10 +197,10 @@ function openChatbot() {
     participantBadge.classList.add('hidden');
   }
 
-  sectionBIntroScreen.classList.add('fade-out');
+  sectionBQuestionsScreen.classList.add('fade-out');
   setTimeout(() => {
-    sectionBIntroScreen.classList.add('hidden');
-    sectionBIntroScreen.classList.remove('fade-out');
+    sectionBQuestionsScreen.classList.add('hidden');
+    sectionBQuestionsScreen.classList.remove('fade-out');
     appShell.classList.remove('hidden');
     startScreening();
   }, 380);
@@ -804,13 +831,29 @@ sectionBForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
 sectionBForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const q1 = sectionBForm.querySelector('input[name="section-b-q1"]:checked');
+  const q2 = sectionBForm.querySelector('input[name="section-b-q2"]:checked');
+  const q3 = sectionBForm.querySelector('input[name="section-b-q3"]:checked');
+
   if (!q1) {
     sectionBError.textContent = 'Please answer Question 1 to continue.';
     sectionBError.classList.remove('hidden');
     return;
   }
+  if (!q2) {
+    sectionBError.textContent = 'Please answer Question 2 to continue.';
+    sectionBError.classList.remove('hidden');
+    return;
+  }
+  if (!q3) {
+    sectionBError.textContent = 'Please answer Question 3 to continue.';
+    sectionBError.classList.remove('hidden');
+    return;
+  }
+
   sectionBError.classList.add('hidden');
   state.sectionB.q1 = q1.value;
+  state.sectionB.q2 = q2.value;
+  state.sectionB.q3 = q3.value;
   openChatbot();
 });
 
@@ -819,6 +862,8 @@ welcomeStartBtn.addEventListener('click', showSectionA);
 sectionABackBtn.addEventListener('click', backToWelcome);
 clinicalBackBtn.addEventListener('click', backToSectionA);
 sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
+sectionBIntroNextBtn.addEventListener('click', showSectionBQuestions);
+sectionBQuestionsBackBtn.addEventListener('click', backToSectionBIntro);
 editInfoBtn.addEventListener('click', showSectionA);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
