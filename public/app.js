@@ -452,8 +452,7 @@ function getSectionBSummary() {
     0,
   );
   const band = getSectionBSeverityBand(sectionBScore);
-  const safetyFlag = Number(state.sectionB.q9 || 0) > 0 || sectionBScore >= 43;
-  return { sectionBScore, sectionBMax, band, safetyFlag };
+  return { sectionBScore, sectionBMax, band };
 }
 
 function renderScoreTableHtml(band) {
@@ -478,19 +477,6 @@ function renderScoreTableHtml(band) {
       </tbody>
     </table>
   `;
-}
-
-function renderSupportBoxHtml(safetyFlag) {
-  return safetyFlag
-    ? `<div class="safety-box">
-        <strong>Immediate Support Available:</strong> Because your check-in indicated elevated distress or thoughts of self-harm, please connect with someone right away:<br>
-        • <strong>India:</strong> Call <strong>14416</strong> (Tele-MANAS) or <strong>1800-599-0019</strong> (Kiran)<br>
-        • <strong>US &amp; Canada:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)<br>
-        • <strong>International:</strong> Visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
-      </div>`
-    : `<div class="support-box">
-        <strong>Helpful Reminder:</strong> This score is a screening snapshot, not a medical diagnosis. If you ever need someone to talk to, call <strong>14416</strong> (Tele-MANAS, India), <strong>988</strong> (US/Canada), or visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
-      </div>`;
 }
 
 function showSectionBResult() {
@@ -520,66 +506,6 @@ function showSectionC() {
 
 function backToSectionBResult() {
   transitionScreens(sectionCScreen, sectionBResultScreen);
-}
-
-function buildReportText(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax) {
-  const sectionCAvg = (sectionCScore / SECTION_C_QUESTIONS.length).toFixed(1);
-  const lines = [
-    'DepreBot — Complete Screening & Usability Summary',
-    `Participant Code: ${state.demographics.participantCode}`,
-    `Assessment Date: ${state.demographics.date}`,
-    `Age: ${state.demographics.age}`,
-    `Sex: ${state.demographics.sex}`,
-    `Marital Status: ${state.demographics.maritalStatus}`,
-    `Educational Qualification: ${state.demographics.education}`,
-    `Occupation: ${state.demographics.occupation}`,
-    `Residence: ${state.demographics.residence}`,
-    `Prior Depression Diagnosis: ${state.demographics.priorDiagnosis}`,
-    ...(state.demographics.diagnosisDuration
-      ? [`Diagnosis Duration: ${state.demographics.diagnosisDuration}`]
-      : []),
-    `Currently Receiving Treatment: ${state.demographics.currentTreatment}`,
-    ...(state.demographics.treatmentTypes
-      ? [`Treatment Type(s): ${state.demographics.treatmentTypes}`]
-      : []),
-    '',
-    'SECTION B SCORING',
-    `Total Score: ${sectionBScore} / ${sectionBMax}`,
-    `Depression Level: ${band.label} (Score Range: ${band.rangeLabel})`,
-    '',
-    'Score Range Reference:',
-    ...SECTION_B_SCORE_RANGES.map((r) => `- ${r.rangeLabel}: ${r.label}`),
-    '',
-    'Section B Responses:',
-    ...SECTION_B_QUESTIONS.map((q) => {
-      const val = state.sectionB[q.key];
-      return `${q.label} -> ${val} (${q.options[val] || ''})`;
-    }),
-    '',
-    'SECTION C: USABILITY AND SATISFACTION ASSESSMENT',
-    `Total Score: ${sectionCScore} / ${sectionCMax} (Average: ${sectionCAvg} / 5)`,
-    ...SECTION_C_QUESTIONS.map((q) => {
-      const val = state.sectionC[q.key];
-      return `${q.label} -> ${val} (${SECTION_C_OPTIONS[val] || ''})`;
-    }),
-    '',
-    `Generated: ${new Date().toLocaleString()}`,
-    'Note: DepreBot is an informational screening tool, not a clinical diagnosis.',
-  ];
-  return lines.join('\n');
-}
-
-function downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax) {
-  const text = buildReportText(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax);
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `deprebot-summary-${new Date().toISOString().slice(0, 10)}.txt`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
 }
 
 function animateAppScore(targetScore, maxScore) {
@@ -623,7 +549,7 @@ function animateAppScore(targetScore, maxScore) {
 }
 
 function showResults() {
-  const { sectionBScore, sectionBMax, band, safetyFlag } = getSectionBSummary();
+  const { sectionBScore, sectionBMax, band } = getSectionBSummary();
 
   const sectionCMax = SECTION_C_QUESTIONS.length * 5;
   const sectionCScore = SECTION_C_QUESTIONS.reduce(
@@ -651,61 +577,7 @@ function showResults() {
     </div>
 
     ${renderScoreTableHtml(band)}
-
-    <div class="intro-instructions" style="margin-bottom: 16px;">
-      <span class="instructions-label">Participant Summary</span>
-      <p class="instructions-copy" style="font-size: 0.88rem;">
-        <strong>Participant Code:</strong> ${escapeHtml(state.demographics.participantCode)} &nbsp;|&nbsp;
-        <strong>Date:</strong> ${escapeHtml(state.demographics.date)} &nbsp;|&nbsp;
-        <strong>Age:</strong> ${escapeHtml(state.demographics.age)} &nbsp;|&nbsp;
-        <strong>Sex:</strong> ${escapeHtml(state.demographics.sex)}<br>
-        <strong>Marital Status:</strong> ${escapeHtml(state.demographics.maritalStatus)} &nbsp;|&nbsp;
-        <strong>Education:</strong> ${escapeHtml(state.demographics.education)} &nbsp;|&nbsp;
-        <strong>Occupation:</strong> ${escapeHtml(state.demographics.occupation)} &nbsp;|&nbsp;
-        <strong>Residence:</strong> ${escapeHtml(state.demographics.residence)}<br>
-        <strong>Prior Diagnosis:</strong> ${escapeHtml(state.demographics.priorDiagnosis)}${state.demographics.diagnosisDuration ? ` (${escapeHtml(state.demographics.diagnosisDuration)})` : ''} &nbsp;|&nbsp;
-        <strong>Current Treatment:</strong> ${escapeHtml(state.demographics.currentTreatment)}${state.demographics.treatmentTypes ? ` (${escapeHtml(state.demographics.treatmentTypes)})` : ''}
-      </p>
-    </div>
-
-    <h3 class="results-section-title">Section B Responses (Q1–Q21)</h3>
-    <div class="domain-grid" style="grid-template-columns: 1fr;">
-      ${SECTION_B_QUESTIONS.map((q) => {
-        const val = state.sectionB[q.key];
-        return `
-          <div class="domain-item">
-            <div class="domain-name">${escapeHtml(q.label)}</div>
-            <div class="domain-val">${escapeHtml(val)} - ${escapeHtml(q.options[val] || '')}</div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-
-    <h3 class="results-section-title">Section C: Usability &amp; Satisfaction (${sectionCScore} / ${sectionCMax} · Avg ${sectionCAvg} / 5)</h3>
-    <div class="domain-grid" style="grid-template-columns: 1fr;">
-      ${SECTION_C_QUESTIONS.map((q) => {
-        const val = state.sectionC[q.key];
-        return `
-          <div class="domain-item">
-            <div class="domain-name">${escapeHtml(q.label)}</div>
-            <div class="domain-val">${escapeHtml(val)} - ${escapeHtml(SECTION_C_OPTIONS[val] || '')}</div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-
-    <div class="result-actions">
-      <button type="button" class="secondary-btn" id="download-report-btn">Download Summary (.txt)</button>
-    </div>
-
-    ${renderSupportBoxHtml(safetyFlag)}
   `;
-
-  resultsContent
-    .querySelector('#download-report-btn')
-    .addEventListener('click', () =>
-      downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax),
-    );
 
   transitionScreens(sectionCScreen, resultsScreen, () => {
     animateAppScore(sectionCScore, sectionCMax);
