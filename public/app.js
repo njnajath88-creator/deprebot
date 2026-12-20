@@ -125,6 +125,28 @@ const SECTION_B_QUESTIONS = [
       '3': 'Constantly blamed and criticized myself',
     },
   },
+  {
+    key: 'q9',
+    name: 'section-b-q9',
+    label: '9. Have you had thoughts that you would be better off dead or thoughts of harming yourself?',
+    options: {
+      '0': 'I have had no such thoughts.',
+      '1': 'I have occasionally had such thoughts.',
+      '2': 'I have repeatedly experienced such thoughts.',
+      '3': 'I experience such thoughts very frequently.',
+    },
+  },
+  {
+    key: 'q10',
+    name: 'section-b-q10',
+    label: '10. Have you experienced frequent crying or felt like crying?',
+    options: {
+      '0': 'I have not felt like crying.',
+      '1': 'I have occasionally felt like crying.',
+      '2': 'I have cried on several occasions.',
+      '3': 'I cry very frequently or find it difficult to control my crying.',
+    },
+  },
 ];
 
 const state = {
@@ -293,6 +315,7 @@ function downloadSummary(totalScore, maxScore) {
 function showResults() {
   const maxScore = SECTION_B_QUESTIONS.length * 3;
   const totalScore = SECTION_B_QUESTIONS.reduce((sum, q) => sum + Number(state.sectionB[q.key] || 0), 0);
+  const safetyFlag = Number(state.sectionB.q9 || 0) > 0;
 
   resultsContent.innerHTML = `
     <div class="result-header">
@@ -331,9 +354,18 @@ function showResults() {
       <button type="button" class="secondary-btn" id="download-report-btn">Download Summary (.txt)</button>
     </div>
 
-    <div class="support-box">
-      <strong>Helpful Reminder:</strong> This score is a screening snapshot, not a medical diagnosis. If you ever need someone to talk to, call <strong>14416</strong> (Tele-MANAS, India), <strong>988</strong> (US/Canada), or visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
-    </div>
+    ${
+      safetyFlag
+        ? `<div class="safety-box">
+            <strong>Immediate Support Available:</strong> Because your check-in indicated thoughts of self-harm, please connect with someone right away:<br>
+            • <strong>India:</strong> Call <strong>14416</strong> (Tele-MANAS) or <strong>1800-599-0019</strong> (Kiran)<br>
+            • <strong>US &amp; Canada:</strong> Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, 24/7)<br>
+            • <strong>International:</strong> Visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>
+          </div>`
+        : `<div class="support-box">
+            <strong>Helpful Reminder:</strong> This score is a screening snapshot, not a medical diagnosis. If you ever need someone to talk to, call <strong>14416</strong> (Tele-MANAS, India), <strong>988</strong> (US/Canada), or visit <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+          </div>`
+    }
   `;
 
   resultsContent
