@@ -966,6 +966,82 @@ input[type="date"].field-input {
   vertical-align: middle;
 }
 
+.app-score-hero {
+  background: linear-gradient(135deg, var(--teal-800) 0%, var(--teal-600) 100%);
+  color: var(--white);
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 28px -10px rgba(13, 84, 94, 0.45);
+}
+
+.app-score-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mint-100);
+  margin-bottom: 6px;
+}
+
+.app-score-value-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.app-score-number {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+
+.app-score-max {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mint-200);
+}
+
+.app-score-track {
+  width: 100%;
+  max-width: 280px;
+  height: 8px;
+  margin: 0 auto 10px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.app-score-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mint-100), var(--coral-400));
+}
+
+.app-score-avg {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mint-50);
+}
+
+.app-score-pop {
+  animation: scorePop 0.35s ease;
+}
+
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
 .result-actions {
   display: flex;
   flex-wrap: wrap;

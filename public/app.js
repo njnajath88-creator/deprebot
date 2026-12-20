@@ -582,6 +582,46 @@ function downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectio
   URL.revokeObjectURL(url);
 }
 
+function animateAppScore(targetScore, maxScore) {
+  const numberEl = document.getElementById('app-score-counter');
+  const fillEl = document.getElementById('app-score-bar-fill');
+  if (!numberEl || !fillEl) return;
+
+  const targetPercent = maxScore > 0 ? (targetScore / maxScore) * 100 : 0;
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    numberEl.textContent = String(targetScore);
+    fillEl.style.width = `${targetPercent}%`;
+    return;
+  }
+
+  const durationMs = 1400;
+  const startTime = performance.now();
+
+  numberEl.textContent = '0';
+  fillEl.style.width = '0%';
+  numberEl.classList.remove('app-score-pop');
+
+  function step(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / durationMs, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    numberEl.textContent = String(Math.round(eased * targetScore));
+    fillEl.style.width = `${eased * targetPercent}%`;
+
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      numberEl.textContent = String(targetScore);
+      fillEl.style.width = `${targetPercent}%`;
+      numberEl.classList.add('app-score-pop');
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
 function showResults() {
   const { sectionBScore, sectionBMax, band, safetyFlag } = getSectionBSummary();
 
@@ -593,6 +633,18 @@ function showResults() {
   const sectionCAvg = (sectionCScore / SECTION_C_QUESTIONS.length).toFixed(1);
 
   resultsContent.innerHTML = `
+    <div class="app-score-hero" aria-live="polite">
+      <div class="app-score-label">Your App Score Is</div>
+      <div class="app-score-value-row">
+        <span id="app-score-counter" class="app-score-number">0</span>
+        <span class="app-score-max">/ ${sectionCMax}</span>
+      </div>
+      <div class="app-score-track" aria-hidden="true">
+        <div id="app-score-bar-fill" class="app-score-fill"></div>
+      </div>
+      <p class="app-score-avg">Average Rating: ${sectionCAvg} / 5</p>
+    </div>
+
     <div class="result-header">
       <div class="result-score-pill">Section B Score: ${sectionBScore} / ${sectionBMax}</div>
       <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
@@ -655,7 +707,9 @@ function showResults() {
       downloadSummary(sectionBScore, sectionBMax, band, sectionCScore, sectionCMax),
     );
 
-  transitionScreens(sectionCScreen, resultsScreen);
+  transitionScreens(sectionCScreen, resultsScreen, () => {
+    animateAppScore(sectionCScore, sectionCMax);
+  });
 }
 
 function restartAssessment() {
