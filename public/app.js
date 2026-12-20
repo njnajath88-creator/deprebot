@@ -64,10 +64,65 @@ const SECTION_B_QUESTIONS = [
     name: 'section-b-q3',
     label: '3. Have you felt that you have failed more than other people or experienced repeated failures in your life?',
     options: {
+      '0': 'Never felt like a failure',
+      '1': 'Occasionally felt unsuccessful',
+      '2': 'Frequently felt like a failure',
+      '3': 'Almost always felt like a failure',
+    },
+  },
+  {
+    key: 'q4',
+    name: 'section-b-q4',
+    label: '4. Have you experienced less enjoyment or pleasure in activities that you previously enjoyed?',
+    options: {
+      '0': 'Enjoyed activities as usual',
+      '1': 'Slightly reduced enjoyment',
+      '2': 'Considerably reduced enjoyment',
+      '3': 'Completely lost interest or pleasure',
+    },
+  },
+  {
+    key: 'q5',
+    name: 'section-b-q5',
+    label: '5. Have you felt guilty about things you have done or failed to do?',
+    options: {
       '0': 'Not at all',
-      '1': 'Occasionally',
-      '2': 'Frequently',
-      '3': 'Almost every day',
+      '1': 'Occasionally felt guilty',
+      '2': 'Frequently felt guilty',
+      '3': 'Felt guilty almost every day',
+    },
+  },
+  {
+    key: 'q6',
+    name: 'section-b-q6',
+    label: '6. Have you felt that you deserve to be punished for your mistakes or actions?',
+    options: {
+      '0': 'Never had such feelings',
+      '1': 'Occasionally felt deserving of punishment',
+      '2': 'Frequently felt deserving of punishment',
+      '3': 'Almost constantly felt deserving of punishment',
+    },
+  },
+  {
+    key: 'q7',
+    name: 'section-b-q7',
+    label: '7. Have you felt dissatisfied with yourself or disliked yourself?',
+    options: {
+      '0': 'Felt satisfied with myself',
+      '1': 'Occasionally felt dissatisfied',
+      '2': 'Frequently disliked myself',
+      '3': 'Strongly disliked myself almost every day',
+    },
+  },
+  {
+    key: 'q8',
+    name: 'section-b-q8',
+    label: '8. Have you blamed yourself or criticized yourself excessively for your mistakes?',
+    options: {
+      '0': 'Never blamed myself excessively',
+      '1': 'Occasionally blamed myself',
+      '2': 'Frequently criticized myself',
+      '3': 'Constantly blamed and criticized myself',
     },
   },
 ];
