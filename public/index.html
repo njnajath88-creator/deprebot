@@ -438,10 +438,43 @@
         </p>
       </div>
 
-      <div class="section-a-actions">
-        <button id="section-b-back-btn" type="button" class="secondary-btn">Back</button>
-        <button id="section-b-start-btn" type="button" class="primary-btn">Continue to Screening</button>
-      </div>
+      <div id="section-b-error" class="form-error hidden" role="alert"></div>
+
+      <form id="section-b-form" class="section-a-form" novalidate>
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">1. Have you been feeling sad or unhappy during the past two weeks?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q1" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 · Not at all</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q1" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 · Occasionally</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q1" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 · Frequently</span>
+            </label>
+
+            <label class="tick-option">
+              <input type="radio" name="section-b-q1" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 · Almost every day</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="section-a-actions">
+          <button id="section-b-back-btn" type="button" class="secondary-btn">Back</button>
+          <button id="section-b-start-btn" type="submit" class="primary-btn">Continue to Screening</button>
+        </div>
+      </form>
     </div>
   </section>
 

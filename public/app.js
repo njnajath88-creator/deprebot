@@ -18,8 +18,9 @@ const clinicalForm = document.getElementById('clinical-form');
 const clinicalBackBtn = document.getElementById('clinical-back-btn');
 const clinicalError = document.getElementById('clinical-error');
 const sectionBIntroScreen = document.getElementById('section-b-intro-screen');
+const sectionBForm = document.getElementById('section-b-form');
+const sectionBError = document.getElementById('section-b-error');
 const sectionBBackBtn = document.getElementById('section-b-back-btn');
-const sectionBStartBtn = document.getElementById('section-b-start-btn');
 const treatmentOtherCheckbox = document.getElementById('treatment-other-checkbox');
 const treatmentOtherInput = document.getElementById('treatment-other-input');
 const participantCodeInput = document.getElementById('participant-code-input');
@@ -58,6 +59,9 @@ const state = {
     diagnosisDuration: '',
     currentTreatment: '',
     treatmentTypes: '',
+  },
+  sectionB: {
+    q1: '',
   },
   currentIndex: 0,
   answers: [],
@@ -790,12 +794,31 @@ clinicalForm.addEventListener('submit', (event) => {
   showSectionBIntro();
 });
 
+sectionBForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (!radio.checked) return;
+    scrollToNextQuestion(radio.closest('.form-field'));
+  });
+});
+
+sectionBForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const q1 = sectionBForm.querySelector('input[name="section-b-q1"]:checked');
+  if (!q1) {
+    sectionBError.textContent = 'Please answer Question 1 to continue.';
+    sectionBError.classList.remove('hidden');
+    return;
+  }
+  sectionBError.classList.add('hidden');
+  state.sectionB.q1 = q1.value;
+  openChatbot();
+});
+
 introContinueBtn.addEventListener('click', showWelcomeCard);
 welcomeStartBtn.addEventListener('click', showSectionA);
 sectionABackBtn.addEventListener('click', backToWelcome);
 clinicalBackBtn.addEventListener('click', backToSectionA);
 sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
-sectionBStartBtn.addEventListener('click', openChatbot);
 editInfoBtn.addEventListener('click', showSectionA);
 backBtn.addEventListener('click', handleBack);
 restartBtn.addEventListener('click', startScreening);
