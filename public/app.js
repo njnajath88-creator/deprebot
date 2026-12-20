@@ -31,6 +31,11 @@ const sectionBQuestionsBackBtn = document.getElementById('section-b-questions-ba
 const sectionBForm = document.getElementById('section-b-form');
 const sectionBError = document.getElementById('section-b-error');
 
+const sectionBPart2Screen = document.getElementById('section-b-part2-screen');
+const sectionBPart2BackBtn = document.getElementById('section-b-part2-back-btn');
+const sectionBPart2Form = document.getElementById('section-b-part2-form');
+const sectionBPart2Error = document.getElementById('section-b-part2-error');
+
 const resultsScreen = document.getElementById('results-screen');
 const resultsContent = document.getElementById('results-content');
 const resultsBackBtn = document.getElementById('results-back-btn');
@@ -147,7 +152,138 @@ const SECTION_B_QUESTIONS = [
       '3': 'I cry very frequently or find it difficult to control my crying.',
     },
   },
+  {
+    key: 'q11',
+    name: 'section-b-q11',
+    label: '11. Have you felt restless or unable to sit still and relax?',
+    options: {
+      '0': 'I feel calm and relaxed.',
+      '1': 'I occasionally feel restless.',
+      '2': 'I frequently find it difficult to relax.',
+      '3': 'I feel restless most of the time.',
+    },
+  },
+  {
+    key: 'q12',
+    name: 'section-b-q12',
+    label: '12. Have you lost interest in other people or activities that were previously important to you?',
+    options: {
+      '0': 'I remain interested in people and activities.',
+      '1': 'I have slightly reduced interest.',
+      '2': 'I have withdrawn from many people and activities.',
+      '3': 'I have almost completely lost interest in them.',
+    },
+  },
+  {
+    key: 'q13',
+    name: 'section-b-q13',
+    label: '13. Have you experienced difficulty in making decisions, even about simple matters?',
+    options: {
+      '0': 'I make decisions easily.',
+      '1': 'I occasionally hesitate while making decisions.',
+      '2': 'I often struggle to make decisions.',
+      '3': 'Even simple decisions feel extremely difficult.',
+    },
+  },
+  {
+    key: 'q14',
+    name: 'section-b-q14',
+    label: '14. Have you felt that you are worthless or that you have little value as a person?',
+    options: {
+      '0': 'I feel valuable and important.',
+      '1': 'I occasionally question my self-worth.',
+      '2': 'I frequently feel that I have little value.',
+      '3': 'I strongly feel that I am worthless.',
+    },
+  },
+  {
+    key: 'q15',
+    name: 'section-b-q15',
+    label: '15. Have you experienced a lack of energy to carry out your usual daily activities?',
+    options: {
+      '0': 'I have enough energy for my daily activities.',
+      '1': 'I occasionally feel low in energy.',
+      '2': 'I struggle to complete some daily activities.',
+      '3': 'I find it extremely difficult to carry out my daily activities.',
+    },
+  },
+  {
+    key: 'q16',
+    name: 'section-b-q16',
+    label: '16. Have you experienced changes in your sleeping pattern, such as sleeping less or sleeping more than usual?',
+    options: {
+      '0': 'My sleeping pattern is normal.',
+      '1': 'I have experienced slight changes in sleep.',
+      '2': 'I frequently sleep less or more than usual.',
+      '3': 'My sleep pattern is severely disturbed.',
+    },
+  },
+  {
+    key: 'q17',
+    name: 'section-b-q17',
+    label: '17. Have you become more easily irritated or annoyed than usual?',
+    options: {
+      '0': 'I feel calm and patient.',
+      '1': 'I occasionally become irritated.',
+      '2': 'I become annoyed over minor things frequently.',
+      '3': 'I feel irritated or angry most of the time.',
+    },
+  },
+  {
+    key: 'q18',
+    name: 'section-b-q18',
+    label: '18. Have you experienced a decrease or increase in your appetite compared with usual?',
+    options: {
+      '0': 'My appetite remains unchanged.',
+      '1': 'I have noticed a slight change in appetite.',
+      '2': 'I have experienced a noticeable change in my eating habits.',
+      '3': 'I have experienced a major change in appetite.',
+    },
+  },
+  {
+    key: 'q19',
+    name: 'section-b-q19',
+    label: '19. Have you experienced difficulty concentrating on activities such as reading, watching television or completing tasks?',
+    options: {
+      '0': 'I can concentrate without difficulty.',
+      '1': 'I occasionally lose concentration.',
+      '2': 'I frequently struggle to focus on tasks.',
+      '3': 'I am unable to concentrate on most activities.',
+    },
+  },
+  {
+    key: 'q20',
+    name: 'section-b-q20',
+    label: '20. Have you felt unusually tired or fatigued even without doing much physical activity?',
+    options: {
+      '0': 'I feel energetic and active.',
+      '1': 'I occasionally experience tiredness.',
+      '2': 'I frequently feel exhausted despite minimal activity.',
+      '3': 'I feel extremely tired almost throughout the day.',
+    },
+  },
+  {
+    key: 'q21',
+    name: 'section-b-q21',
+    label: '21. Have you experienced a decrease in your interest in sexual activities compared with usual?',
+    options: {
+      '0': 'My interest remains unchanged.',
+      '1': 'I have noticed a slight decrease in interest.',
+      '2': 'I have experienced a considerable decrease in interest.',
+      '3': 'I have almost completely lost interest.',
+    },
+  },
 ];
+
+const SECTION_B_PART1 = SECTION_B_QUESTIONS.slice(0, 10);
+const SECTION_B_PART2 = SECTION_B_QUESTIONS.slice(10);
+
+function getSectionBSeverityBand(score) {
+  if (score <= 13) return { label: 'Minimal Depression', color: '#4D908E' };
+  if (score <= 19) return { label: 'Mild Depression', color: '#136B77' };
+  if (score <= 28) return { label: 'Moderate Depression', color: '#F27658' };
+  return { label: 'Severe Depression', color: '#DC2626' };
+}
 
 const state = {
   introDismissed: false,
@@ -265,7 +401,17 @@ function backToSectionBIntro() {
   transitionScreens(sectionBQuestionsScreen, sectionBIntroScreen);
 }
 
-function buildReportText(totalScore, maxScore) {
+function showSectionBPart2() {
+  sectionBPart2Error.classList.add('hidden');
+  sectionBPart2Error.textContent = '';
+  transitionScreens(sectionBQuestionsScreen, sectionBPart2Screen);
+}
+
+function backToSectionBPart1() {
+  transitionScreens(sectionBPart2Screen, sectionBQuestionsScreen);
+}
+
+function buildReportText(totalScore, maxScore, band) {
   const lines = [
     'DepreBot — Section B Screening Summary',
     `Participant Code: ${state.demographics.participantCode}`,
@@ -286,6 +432,7 @@ function buildReportText(totalScore, maxScore) {
       : []),
     '',
     `Section B Total Score: ${totalScore} / ${maxScore}`,
+    `Severity Level: ${band.label}`,
     '',
     'Section B Responses:',
     ...SECTION_B_QUESTIONS.map((q) => {
@@ -299,8 +446,8 @@ function buildReportText(totalScore, maxScore) {
   return lines.join('\n');
 }
 
-function downloadSummary(totalScore, maxScore) {
-  const text = buildReportText(totalScore, maxScore);
+function downloadSummary(totalScore, maxScore, band) {
+  const text = buildReportText(totalScore, maxScore, band);
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -315,11 +462,13 @@ function downloadSummary(totalScore, maxScore) {
 function showResults() {
   const maxScore = SECTION_B_QUESTIONS.length * 3;
   const totalScore = SECTION_B_QUESTIONS.reduce((sum, q) => sum + Number(state.sectionB[q.key] || 0), 0);
-  const safetyFlag = Number(state.sectionB.q9 || 0) > 0;
+  const band = getSectionBSeverityBand(totalScore);
+  const safetyFlag = Number(state.sectionB.q9 || 0) > 0 || totalScore >= 29;
 
   resultsContent.innerHTML = `
     <div class="result-header">
       <div class="result-score-pill">Section B Score: ${totalScore} / ${maxScore}</div>
+      <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
     </div>
 
     <div class="intro-instructions" style="margin-bottom: 16px;">
@@ -370,9 +519,9 @@ function showResults() {
 
   resultsContent
     .querySelector('#download-report-btn')
-    .addEventListener('click', () => downloadSummary(totalScore, maxScore));
+    .addEventListener('click', () => downloadSummary(totalScore, maxScore, band));
 
-  transitionScreens(sectionBQuestionsScreen, resultsScreen);
+  transitionScreens(sectionBPart2Screen, resultsScreen);
 }
 
 function restartAssessment() {
@@ -394,6 +543,7 @@ function restartAssessment() {
   sectionAForm.reset();
   clinicalForm.reset();
   sectionBForm.reset();
+  sectionBPart2Form.reset();
   participantDateInput.value = getTodayDateString();
   transitionScreens(resultsScreen, welcomeScreen);
 }
@@ -470,6 +620,13 @@ treatmentOtherCheckbox.addEventListener('change', () => {
 });
 
 sectionBForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    if (!radio.checked) return;
+    scrollToNextQuestion(radio.closest('.form-field'));
+  });
+});
+
+sectionBPart2Form.querySelectorAll('input[type="radio"]').forEach((radio) => {
   radio.addEventListener('change', () => {
     if (!radio.checked) return;
     scrollToNextQuestion(radio.closest('.form-field'));
@@ -640,7 +797,7 @@ clinicalForm.addEventListener('submit', (event) => {
 
 sectionBForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  for (const q of SECTION_B_QUESTIONS) {
+  for (const q of SECTION_B_PART1) {
     const selected = sectionBForm.querySelector(`input[name="${q.name}"]:checked`);
     if (!selected) {
       sectionBError.textContent = `Please answer Question ${q.label.split('.')[0].trim()} to continue.`;
@@ -651,6 +808,22 @@ sectionBForm.addEventListener('submit', (event) => {
   }
 
   sectionBError.classList.add('hidden');
+  showSectionBPart2();
+});
+
+sectionBPart2Form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  for (const q of SECTION_B_PART2) {
+    const selected = sectionBPart2Form.querySelector(`input[name="${q.name}"]:checked`);
+    if (!selected) {
+      sectionBPart2Error.textContent = `Please answer Question ${q.label.split('.')[0].trim()} to continue.`;
+      sectionBPart2Error.classList.remove('hidden');
+      return;
+    }
+    state.sectionB[q.key] = selected.value;
+  }
+
+  sectionBPart2Error.classList.add('hidden');
   showResults();
 });
 
@@ -662,7 +835,8 @@ clinicalBackBtn.addEventListener('click', backToSectionA);
 sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
 sectionBIntroNextBtn.addEventListener('click', showSectionBQuestions);
 sectionBQuestionsBackBtn.addEventListener('click', backToSectionBIntro);
-resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionBQuestionsScreen));
+sectionBPart2BackBtn.addEventListener('click', backToSectionBPart1);
+resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionBPart2Screen));
 resultsRestartBtn.addEventListener('click', restartAssessment);
 
 autoIntroTimer = setTimeout(showWelcomeCard, 5500);

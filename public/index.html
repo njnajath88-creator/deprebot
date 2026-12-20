@@ -751,13 +751,321 @@
 
         <div class="section-a-actions">
           <button id="section-b-questions-back-btn" type="button" class="secondary-btn">Back</button>
-          <button id="section-b-start-btn" type="submit" class="primary-btn">View Score</button>
+          <button id="section-b-next-btn" type="submit" class="primary-btn">Next (Q11–Q21)</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 7. Section B Screening Summary & Score -->
+  <!-- 7. Section B : Clinical Characteristics Questions (Part 2: Q11–Q21) -->
+  <section id="section-b-part2-screen" class="section-a-screen hidden" aria-label="Section B Questions 11 to 21">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section B · Part 2</span>
+          <h2 class="section-a-title">Clinical Characteristics</h2>
+        </div>
+      </div>
+
+      <div id="section-b-part2-error" class="form-error hidden" role="alert"></div>
+
+      <form id="section-b-part2-form" class="section-a-form" novalidate>
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">11. Have you felt restless or unable to sit still and relax?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q11" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I feel calm and relaxed.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q11" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally feel restless.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q11" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I frequently find it difficult to relax.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q11" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I feel restless most of the time.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">12. Have you lost interest in other people or activities that were previously important to you?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q12" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I remain interested in people and activities.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q12" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I have slightly reduced interest.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q12" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I have withdrawn from many people and activities.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q12" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I have almost completely lost interest in them.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">13. Have you experienced difficulty in making decisions, even about simple matters?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q13" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I make decisions easily.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q13" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally hesitate while making decisions.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q13" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I often struggle to make decisions.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q13" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - Even simple decisions feel extremely difficult.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">14. Have you felt that you are worthless or that you have little value as a person?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q14" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I feel valuable and important.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q14" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally question my self-worth.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q14" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I frequently feel that I have little value.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q14" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I strongly feel that I am worthless.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">15. Have you experienced a lack of energy to carry out your usual daily activities?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q15" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I have enough energy for my daily activities.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q15" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally feel low in energy.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q15" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I struggle to complete some daily activities.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q15" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I find it extremely difficult to carry out my daily activities.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">16. Have you experienced changes in your sleeping pattern, such as sleeping less or sleeping more than usual?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q16" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - My sleeping pattern is normal.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q16" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I have experienced slight changes in sleep.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q16" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I frequently sleep less or more than usual.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q16" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - My sleep pattern is severely disturbed.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">17. Have you become more easily irritated or annoyed than usual?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q17" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I feel calm and patient.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q17" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally become irritated.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q17" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I become annoyed over minor things frequently.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q17" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I feel irritated or angry most of the time.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">18. Have you experienced a decrease or increase in your appetite compared with usual?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q18" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - My appetite remains unchanged.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q18" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I have noticed a slight change in appetite.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q18" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I have experienced a noticeable change in my eating habits.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q18" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I have experienced a major change in appetite.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">19. Have you experienced difficulty concentrating on activities such as reading, watching television or completing tasks?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q19" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I can concentrate without difficulty.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q19" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally lose concentration.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q19" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I frequently struggle to focus on tasks.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q19" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I am unable to concentrate on most activities.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">20. Have you felt unusually tired or fatigued even without doing much physical activity?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q20" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - I feel energetic and active.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q20" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I occasionally experience tiredness.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q20" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I frequently feel exhausted despite minimal activity.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q20" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I feel extremely tired almost throughout the day.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-field sex-fieldset">
+          <legend class="field-label">21. Have you experienced a decrease in your interest in sexual activities compared with usual?</legend>
+          <div class="tick-options">
+            <label class="tick-option">
+              <input type="radio" name="section-b-q21" value="0" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">0 - My interest remains unchanged.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q21" value="1" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">1 - I have noticed a slight decrease in interest.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q21" value="2" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">2 - I have experienced a considerable decrease in interest.</span>
+            </label>
+            <label class="tick-option">
+              <input type="radio" name="section-b-q21" value="3" class="tick-input" />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">3 - I have almost completely lost interest.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="section-a-actions">
+          <button id="section-b-part2-back-btn" type="button" class="secondary-btn">Back (Q1–Q10)</button>
+          <button id="section-b-part2-submit-btn" type="submit" class="primary-btn">View Score</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 8. Section B Screening Summary & Score -->
   <section id="results-screen" class="section-a-screen hidden" aria-label="Screening Results">
     <div class="section-a-card">
       <div class="section-a-header">
