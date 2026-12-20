@@ -548,99 +548,31 @@
 
         <div class="section-a-actions">
           <button id="section-b-questions-back-btn" type="button" class="secondary-btn">Back</button>
-          <button id="section-b-start-btn" type="submit" class="primary-btn">Continue to Screening</button>
+          <button id="section-b-start-btn" type="submit" class="primary-btn">View Score</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 7. Main DepreBot Chatbot Application -->
-  <main id="app-shell" class="app-shell hidden" aria-label="DepreBot Screening Chat">
-    <div class="chat-frame">
-      <!-- Top Header -->
-      <header class="chat-header">
-        <div class="brand-group">
-          <div class="header-avatar" aria-hidden="true">
-            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="14" r="6.5" fill="#D6EFE6" />
-              <path d="M60 20V29" stroke="#D6EFE6" stroke-width="5" stroke-linecap="round" />
-              <rect x="12" y="51" width="12" height="24" rx="6" fill="#D6EFE6" />
-              <rect x="96" y="51" width="12" height="24" rx="6" fill="#D6EFE6" />
-              <rect x="19" y="27" width="82" height="68" rx="31" fill="#D6EFE6" />
-              <path d="M35 89L31 106L50 93Z" fill="#D6EFE6" />
-              <rect x="30" y="38" width="60" height="46" rx="22" fill="#0B4A53" />
-              <path d="M60 43V48" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
-              <path d="M48 48L51.5 52" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
-              <path d="M72 48L68.5 52" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
-              <path d="M42 59H47" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
-              <path d="M73 59H78" stroke="#F27658" stroke-width="4" stroke-linecap="round" />
-              <path d="M49 62C49 55.9 53.9 51 60 51C66.1 51 71 55.9 71 62C71 65 65.8 68.5 60 72C54.2 68.5 49 65 49 62Z"
-                fill="#F27658" />
-              <path d="M37 64C46 64 54 69 59 78C49 78 40 73 37 64Z" fill="#D6EFE6" />
-              <path d="M83 64C74 64 66 69 61 78C71 78 80 73 83 64Z" fill="#D6EFE6" />
-            </svg>
-          </div>
-          <div>
-            <div class="header-title-row">
-              <h2 class="header-title">DepreBot</h2>
-              <span class="status-pill"><span class="status-dot"></span>Online</span>
-              <span id="participant-badge" class="participant-pill hidden"></span>
-            </div>
-            <p class="header-subtitle">AI-Powered Depression Screening Chatbot</p>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <button id="edit-info-btn" class="ghost-btn" type="button" title="Edit Participant Code and Date">
-            Edit Info
-          </button>
-          <button id="back-btn" class="ghost-btn" type="button" title="Go back to previous question" disabled>
-            Back
-          </button>
-          <button id="restart-btn" class="ghost-btn" type="button" title="Restart screening">
-            Restart
-          </button>
-        </div>
-      </header>
-
-      <!-- Progress Strip -->
-      <div class="progress-strip" aria-live="polite">
-        <div class="progress-meta">
-          <span id="progress-label">Question 1 of 9</span>
-          <span id="progress-percent">0%</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"
-          id="progress-bar-role">
-          <div id="progress-fill" class="progress-fill"></div>
+  <!-- 7. Section B Screening Summary & Score -->
+  <section id="results-screen" class="section-a-screen hidden" aria-label="Screening Results">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section B Summary</span>
+          <h2 class="section-a-title">Depression Screening Score</h2>
         </div>
       </div>
 
-      <!-- Chat Message Stream -->
-      <section id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Conversation">
-        <!-- Messages injected dynamically -->
-      </section>
+      <div id="results-content"></div>
 
-      <!-- Quick-Reply Scale Options & Free-Text Input -->
-      <footer class="chat-composer">
-        <div id="quick-replies" class="quick-replies" role="group" aria-label="Frequency scale options">
-          <!-- Buttons injected dynamically during screening -->
-        </div>
-
-        <form id="chat-form" class="input-row" autocomplete="off">
-          <input id="user-input" type="text" class="chat-input"
-            placeholder="Select an option above or type your response (e.g. 'several days')..."
-            aria-label="Message DepreBot" />
-          <button id="send-btn" type="submit" class="send-btn" aria-label="Send message">
-            Send
-          </button>
-        </form>
-
-        <p class="disclaimer-foot">
-          Screening tool only (PHQ-9 based) — not a medical diagnosis. Your answers stay locally in your browser.
-        </p>
-      </footer>
+      <div class="section-a-actions" style="margin-top: 20px;">
+        <button id="results-back-btn" type="button" class="secondary-btn">Back to Questions</button>
+        <button id="results-restart-btn" type="button" class="primary-btn">Start New Screening</button>
+      </div>
     </div>
-  </main>
+  </section>
 
   <script type="module" src="./app.js"></script>
 </body>
