@@ -1,5 +1,6 @@
 import {
   SECTION_B_QUESTIONS,
+  SECTION_C_OPTIONS,
   SECTION_C_QUESTIONS,
 } from './questions-data.js';
 
@@ -31,27 +32,51 @@ const sectionBIntroScreen = document.getElementById('section-b-intro-screen');
 const sectionBIntroNextBtn = document.getElementById('section-b-intro-next-btn');
 const sectionBBackBtn = document.getElementById('section-b-back-btn');
 
-const sectionBQuestionsScreen = document.getElementById('section-b-questions-screen');
-const sectionBQuestionsBackBtn = document.getElementById('section-b-questions-back-btn');
-const sectionBForm = document.getElementById('section-b-form');
-const sectionBError = document.getElementById('section-b-error');
-
-const sectionBPart2Screen = document.getElementById('section-b-part2-screen');
-const sectionBPart2BackBtn = document.getElementById('section-b-part2-back-btn');
-const sectionBPart2Form = document.getElementById('section-b-part2-form');
-const sectionBPart2Error = document.getElementById('section-b-part2-error');
-
-const sectionCScreen = document.getElementById('section-c-screen');
-const sectionCBackBtn = document.getElementById('section-c-back-btn');
-const sectionCForm = document.getElementById('section-c-form');
-const sectionCError = document.getElementById('section-c-error');
+const wizardScreen = document.getElementById('wizard-screen');
+const wizardEyebrow = document.getElementById('wizard-eyebrow');
+const wizardTitle = document.getElementById('wizard-title');
+const wizardProgressLabel = document.getElementById('wizard-progress-label');
+const wizardProgressPercent = document.getElementById('wizard-progress-percent');
+const wizardProgressRole = document.getElementById('wizard-progress-role');
+const wizardProgressFill = document.getElementById('wizard-progress-fill');
+const wizardInstruction = document.getElementById('wizard-instruction');
+const wizardStage = document.getElementById('wizard-stage');
+const wizardError = document.getElementById('wizard-error');
+const wizardBackBtn = document.getElementById('wizard-back-btn');
+const wizardNextBtn = document.getElementById('wizard-next-btn');
 
 const resultsScreen = document.getElementById('results-screen');
 const resultsContent = document.getElementById('results-content');
 const resultsRestartBtn = document.getElementById('results-restart-btn');
 
-const SECTION_B_PART1 = SECTION_B_QUESTIONS.slice(0, 10);
-const SECTION_B_PART2 = SECTION_B_QUESTIONS.slice(10);
+// Unified ordered list for the one-by-one card wizard:
+// Indices 0..20 -> Section B (Q1–Q21), Indices 21..25 -> Section C (Q1–Q5)
+const WIZARD_STEPS = [
+  ...SECTION_B_QUESTIONS.map((q, idx) => ({
+    section: 'B',
+    key: q.key,
+    name: q.name,
+    sectionIndex: idx,
+    sectionTotal: SECTION_B_QUESTIONS.length,
+    label: q.label,
+    options: Object.entries(q.options).map(([value, text]) => ({
+      value,
+      display: `${value} - ${text}`,
+    })),
+  })),
+  ...SECTION_C_QUESTIONS.map((q, idx) => ({
+    section: 'C',
+    key: q.key,
+    name: q.name,
+    sectionIndex: idx,
+    sectionTotal: SECTION_C_QUESTIONS.length,
+    label: q.label,
+    options: Object.entries(SECTION_C_OPTIONS).map(([value, text]) => ({
+      value,
+      display: `${value} - ${text}`,
+    })),
+  })),
+];
 
 const state = {
   introDismissed: false,
@@ -71,6 +96,8 @@ const state = {
   },
   sectionB: {},
   sectionC: {},
+  wizardIndex: 0,
+  wizardLocked: false,
   lastSavedSignature: null,
 };
 
@@ -161,36 +188,149 @@ function backToClinicalFromSectionB() {
   transitionScreens(sectionBIntroScreen, clinicalScreen);
 }
 
-function showSectionBQuestions() {
-  sectionBError.classList.add('hidden');
-  sectionBError.textContent = '';
-  transitionScreens(sectionBIntroScreen, sectionBQuestionsScreen);
+/* ---------- One-by-One Card Wizard (Section B & C) ---------- */
+function getStepAnswer(step) {
+  return step.section === 'B' ? state.sectionB[step.key] : state.sectionC[step.key];
 }
 
-function backToSectionBIntro() {
-  transitionScreens(sectionBQuestionsScreen, sectionBIntroScreen);
+function setStepAnswer(step, value) {
+  if (step.section === 'B') {
+    state.sectionB[step.key] = value;
+  } else {
+    state.sectionC[step.key] = value;
+  }
 }
 
-function showSectionBPart2() {
-  sectionBPart2Error.classList.add('hidden');
-  sectionBPart2Error.textContent = '';
-  transitionScreens(sectionBQuestionsScreen, sectionBPart2Screen);
+function renderWizardStep(direction = 'none') {
+  const step = WIZARD_STEPS[state.wizardIndex];
+  if (!step) return;
+
+  wizardError.classList.add('hidden');
+  wizardError.textContent = '';
+
+  if (step.section === 'B') {
+    wizardEyebrow.textContent = 'Section B';
+    wizardTitle.textContent = 'Depression Screening Using AI-Based Interactive Tool';
+    wizardInstruction.classList.add('hidden');
+  } else {
+    wizardEyebrow.textContent = 'Section C';
+    wizardTitle.textContent = 'Usability and Satisfaction Assessment';
+    wizardInstruction.classList.toggle('hidden', step.sectionIndex !== 0);
+  }
+
+  const completedInSection = step.sectionIndex;
+  const pct = Math.round((completedInSection / step.sectionTotal) * 100);
+  wizardProgressLabel.textContent = `Question ${step.sectionIndex + 1} of ${step.sectionTotal}`;
+  wizardProgressPercent.textContent = `${pct}%`;
+  wizardProgressRole.setAttribute('aria-valuenow', String(pct));
+  wizardProgressFill.style.width = `${pct}%`;
+
+  const savedValue = getStepAnswer(step);
+  const isLastStep = state.wizardIndex === WIZARD_STEPS.length - 1;
+
+  if (savedValue != null && savedValue !== '') {
+    wizardNextBtn.textContent = isLastStep ? 'Submit Responses' : 'Next →';
+    wizardNextBtn.classList.remove('hidden');
+  } else {
+    wizardNextBtn.classList.add('hidden');
+  }
+
+  wizardStage.classList.remove('slide-out-next', 'slide-out-prev', 'slide-in-next', 'slide-in-prev');
+
+  wizardStage.innerHTML = `
+    <fieldset class="form-field sex-fieldset">
+      <span class="wizard-q-pill">Section ${step.section} · ${step.sectionIndex + 1} / ${step.sectionTotal}</span>
+      <legend class="wizard-question-label">${escapeHtml(step.label)}</legend>
+      <div class="tick-options">
+        ${step.options
+          .map(
+            (opt) => `
+            <label class="tick-option wizard-option">
+              <input
+                type="radio"
+                name="${escapeHtml(step.name)}"
+                value="${escapeHtml(opt.value)}"
+                class="tick-input"
+                ${savedValue === opt.value ? 'checked' : ''}
+              />
+              <span class="tick-box" aria-hidden="true"></span>
+              <span class="tick-text">${escapeHtml(opt.display)}</span>
+            </label>
+          `,
+          )
+          .join('')}
+      </div>
+    </fieldset>
+  `;
+
+  if (direction === 'next') {
+    void wizardStage.offsetWidth;
+    wizardStage.classList.add('slide-in-next');
+  } else if (direction === 'prev') {
+    void wizardStage.offsetWidth;
+    wizardStage.classList.add('slide-in-prev');
+  }
+
+  wizardStage.querySelectorAll('input[type="radio"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!radio.checked || state.wizardLocked) return;
+      state.wizardLocked = true;
+      setStepAnswer(step, radio.value);
+
+      const labelEl = radio.closest('.wizard-option');
+      if (labelEl) labelEl.classList.add('just-picked');
+
+      // Show 100% fill momentarily on the final question of each section
+      const nextPct = Math.round(((step.sectionIndex + 1) / step.sectionTotal) * 100);
+      wizardProgressPercent.textContent = `${nextPct}%`;
+      wizardProgressFill.style.width = `${nextPct}%`;
+
+      setTimeout(() => {
+        advanceWizard();
+      }, 320);
+    });
+  });
 }
 
-function backToSectionBPart1() {
-  transitionScreens(sectionBPart2Screen, sectionBQuestionsScreen);
+function advanceWizard() {
+  if (state.wizardIndex >= WIZARD_STEPS.length - 1) {
+    state.wizardLocked = false;
+    showResults();
+    return;
+  }
+
+  wizardStage.classList.add('slide-out-next');
+  setTimeout(() => {
+    state.wizardIndex += 1;
+    renderWizardStep('next');
+    state.wizardLocked = false;
+  }, 190);
 }
 
-function showSectionC() {
-  sectionCError.classList.add('hidden');
-  sectionCError.textContent = '';
-  transitionScreens(sectionBPart2Screen, sectionCScreen);
+function retreatWizard() {
+  if (state.wizardLocked) return;
+  if (state.wizardIndex === 0) {
+    transitionScreens(wizardScreen, sectionBIntroScreen);
+    return;
+  }
+
+  state.wizardLocked = true;
+  wizardStage.classList.add('slide-out-prev');
+  setTimeout(() => {
+    state.wizardIndex -= 1;
+    renderWizardStep('prev');
+    state.wizardLocked = false;
+  }, 190);
 }
 
-function backToSectionBPart2() {
-  transitionScreens(sectionCScreen, sectionBPart2Screen);
+function startWizard() {
+  state.wizardIndex = 0;
+  state.wizardLocked = false;
+  renderWizardStep('none');
+  transitionScreens(sectionBIntroScreen, wizardScreen);
 }
 
+/* ---------- Submission & Completion ---------- */
 async function submitToAdminDashboard() {
   const payload = {
     demographics: state.demographics,
@@ -231,7 +371,7 @@ function showResults() {
   `;
 
   submitToAdminDashboard();
-  transitionScreens(sectionCScreen, resultsScreen);
+  transitionScreens(wizardScreen, resultsScreen);
 }
 
 function restartAssessment() {
@@ -251,17 +391,16 @@ function restartAssessment() {
   };
   state.sectionB = {};
   state.sectionC = {};
+  state.wizardIndex = 0;
+  state.wizardLocked = false;
   state.lastSavedSignature = null;
   sectionAForm.reset();
   clinicalForm.reset();
-  sectionBForm.reset();
-  sectionBPart2Form.reset();
-  sectionCForm.reset();
   participantDateInput.value = getTodayDateString();
   transitionScreens(resultsScreen, welcomeScreen);
 }
 
-/* ---------- Auto-Scroll & Conditional Inputs ---------- */
+/* ---------- Auto-Scroll & Conditional Inputs (Section A & Clinical) ---------- */
 sexOtherInput.addEventListener('focus', () => {
   sexOtherRadio.checked = true;
 });
@@ -330,27 +469,6 @@ treatmentOtherInput.addEventListener('focus', () => {
 
 treatmentOtherCheckbox.addEventListener('change', () => {
   if (treatmentOtherCheckbox.checked) treatmentOtherInput.focus();
-});
-
-sectionBForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    scrollToNextQuestion(radio.closest('.form-field'));
-  });
-});
-
-sectionBPart2Form.querySelectorAll('input[type="radio"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    scrollToNextQuestion(radio.closest('.form-field'));
-  });
-});
-
-sectionCForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    scrollToNextQuestion(radio.closest('.form-field'));
-  });
 });
 
 /* ---------- Form Submissions ---------- */
@@ -515,64 +633,26 @@ clinicalForm.addEventListener('submit', (event) => {
   showSectionBIntro();
 });
 
-sectionBForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  for (const q of SECTION_B_PART1) {
-    const selected = sectionBForm.querySelector(`input[name="${q.name}"]:checked`);
-    if (!selected) {
-      sectionBError.textContent = `Please answer Question ${q.label.split('.')[0].trim()} to continue.`;
-      sectionBError.classList.remove('hidden');
-      return;
-    }
-    state.sectionB[q.key] = selected.value;
-  }
-
-  sectionBError.classList.add('hidden');
-  showSectionBPart2();
-});
-
-sectionBPart2Form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  for (const q of SECTION_B_PART2) {
-    const selected = sectionBPart2Form.querySelector(`input[name="${q.name}"]:checked`);
-    if (!selected) {
-      sectionBPart2Error.textContent = `Please answer Question ${q.label.split('.')[0].trim()} to continue.`;
-      sectionBPart2Error.classList.remove('hidden');
-      return;
-    }
-    state.sectionB[q.key] = selected.value;
-  }
-
-  sectionBPart2Error.classList.add('hidden');
-  showSectionC();
-});
-
-sectionCForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  for (const q of SECTION_C_QUESTIONS) {
-    const selected = sectionCForm.querySelector(`input[name="${q.name}"]:checked`);
-    if (!selected) {
-      sectionCError.textContent = `Please answer Question ${q.label.split('.')[0].trim()} to continue.`;
-      sectionCError.classList.remove('hidden');
-      return;
-    }
-    state.sectionC[q.key] = selected.value;
-  }
-
-  sectionCError.classList.add('hidden');
-  showResults();
-});
-
 /* ---------- Navigation Buttons ---------- */
 introContinueBtn.addEventListener('click', showWelcomeCard);
 welcomeStartBtn.addEventListener('click', showSectionA);
 sectionABackBtn.addEventListener('click', backToWelcome);
 clinicalBackBtn.addEventListener('click', backToSectionA);
 sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
-sectionBIntroNextBtn.addEventListener('click', showSectionBQuestions);
-sectionBQuestionsBackBtn.addEventListener('click', backToSectionBIntro);
-sectionBPart2BackBtn.addEventListener('click', backToSectionBPart1);
-sectionCBackBtn.addEventListener('click', backToSectionBPart2);
+sectionBIntroNextBtn.addEventListener('click', startWizard);
+wizardBackBtn.addEventListener('click', retreatWizard);
+wizardNextBtn.addEventListener('click', () => {
+  if (state.wizardLocked) return;
+  const step = WIZARD_STEPS[state.wizardIndex];
+  const saved = getStepAnswer(step);
+  if (saved == null || saved === '') {
+    wizardError.textContent = 'Please select an option to continue.';
+    wizardError.classList.remove('hidden');
+    return;
+  }
+  state.wizardLocked = true;
+  advanceWizard();
+});
 resultsRestartBtn.addEventListener('click', restartAssessment);
 
 autoIntroTimer = setTimeout(showWelcomeCard, 5500);
