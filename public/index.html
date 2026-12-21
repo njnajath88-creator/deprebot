@@ -520,13 +520,6 @@
         </div>
       </div>
 
-      <div id="wizard-instruction" class="intro-instructions wizard-instruction hidden" aria-label="Instruction">
-        <span class="instructions-label">Instruction</span>
-        <p class="instructions-copy">
-          After using the AI-based interactive tool, indicate how much you agree with each statement.
-        </p>
-      </div>
-
       <div id="wizard-stage" class="wizard-stage"></div>
 
       <div id="wizard-error" class="form-error hidden" role="alert"></div>
@@ -540,7 +533,32 @@
     </div>
   </section>
 
-  <!-- 7. Completion Screen (Scoring is visible to admins only) -->
+  <!-- 7. Section C Introduction -->
+  <section id="section-c-intro-screen" class="section-a-screen hidden" aria-label="Section C Usability and Satisfaction Assessment">
+    <div class="section-a-card">
+      <div class="section-a-header">
+        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
+        <div>
+          <span class="section-a-eyebrow">Section C</span>
+          <h2 class="section-a-title">Usability and Satisfaction Assessment</h2>
+        </div>
+      </div>
+
+      <div class="intro-instructions" aria-label="Instruction">
+        <span class="instructions-label">Instruction</span>
+        <p class="instructions-copy">
+          After using the AI-based interactive tool, indicate how much you agree with each statement.
+        </p>
+      </div>
+
+      <div class="section-a-actions">
+        <button id="section-c-intro-back-btn" type="button" class="secondary-btn">Back</button>
+        <button id="section-c-intro-next-btn" type="button" class="primary-btn">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Completion Screen (Scoring is visible to admins only) -->
   <section id="results-screen" class="section-a-screen hidden" aria-label="Screening Complete">
     <div class="section-a-card">
       <div class="section-a-header">

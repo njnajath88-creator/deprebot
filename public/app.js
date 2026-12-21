@@ -32,6 +32,10 @@ const sectionBIntroScreen = document.getElementById('section-b-intro-screen');
 const sectionBIntroNextBtn = document.getElementById('section-b-intro-next-btn');
 const sectionBBackBtn = document.getElementById('section-b-back-btn');
 
+const sectionCIntroScreen = document.getElementById('section-c-intro-screen');
+const sectionCIntroBackBtn = document.getElementById('section-c-intro-back-btn');
+const sectionCIntroNextBtn = document.getElementById('section-c-intro-next-btn');
+
 const wizardScreen = document.getElementById('wizard-screen');
 const wizardEyebrow = document.getElementById('wizard-eyebrow');
 const wizardTitle = document.getElementById('wizard-title');
@@ -39,7 +43,6 @@ const wizardProgressLabel = document.getElementById('wizard-progress-label');
 const wizardProgressPercent = document.getElementById('wizard-progress-percent');
 const wizardProgressRole = document.getElementById('wizard-progress-role');
 const wizardProgressFill = document.getElementById('wizard-progress-fill');
-const wizardInstruction = document.getElementById('wizard-instruction');
 const wizardStage = document.getElementById('wizard-stage');
 const wizardError = document.getElementById('wizard-error');
 const wizardBackBtn = document.getElementById('wizard-back-btn');
@@ -77,6 +80,8 @@ const WIZARD_STEPS = [
     })),
   })),
 ];
+
+const SECTION_C_START_INDEX = SECTION_B_QUESTIONS.length;
 
 const state = {
   introDismissed: false,
@@ -211,11 +216,9 @@ function renderWizardStep(direction = 'none') {
   if (step.section === 'B') {
     wizardEyebrow.textContent = 'Section B';
     wizardTitle.textContent = 'Depression Screening Using AI-Based Interactive Tool';
-    wizardInstruction.classList.add('hidden');
   } else {
     wizardEyebrow.textContent = 'Section C';
     wizardTitle.textContent = 'Usability and Satisfaction Assessment';
-    wizardInstruction.classList.toggle('hidden', step.sectionIndex !== 0);
   }
 
   const completedInSection = step.sectionIndex;
@@ -293,6 +296,12 @@ function renderWizardStep(direction = 'none') {
 }
 
 function advanceWizard() {
+  if (state.wizardIndex === SECTION_C_START_INDEX - 1) {
+    state.wizardLocked = false;
+    transitionScreens(wizardScreen, sectionCIntroScreen);
+    return;
+  }
+
   if (state.wizardIndex >= WIZARD_STEPS.length - 1) {
     state.wizardLocked = false;
     showResults();
@@ -314,6 +323,11 @@ function retreatWizard() {
     return;
   }
 
+  if (state.wizardIndex === SECTION_C_START_INDEX) {
+    transitionScreens(wizardScreen, sectionCIntroScreen);
+    return;
+  }
+
   state.wizardLocked = true;
   wizardStage.classList.add('slide-out-prev');
   setTimeout(() => {
@@ -328,6 +342,20 @@ function startWizard() {
   state.wizardLocked = false;
   renderWizardStep('none');
   transitionScreens(sectionBIntroScreen, wizardScreen);
+}
+
+function backToSectionBFromSectionCIntro() {
+  state.wizardIndex = SECTION_C_START_INDEX - 1;
+  state.wizardLocked = false;
+  renderWizardStep('prev');
+  transitionScreens(sectionCIntroScreen, wizardScreen);
+}
+
+function startSectionC() {
+  state.wizardIndex = SECTION_C_START_INDEX;
+  state.wizardLocked = false;
+  renderWizardStep('next');
+  transitionScreens(sectionCIntroScreen, wizardScreen);
 }
 
 /* ---------- Submission & Completion ---------- */
@@ -640,6 +668,8 @@ sectionABackBtn.addEventListener('click', backToWelcome);
 clinicalBackBtn.addEventListener('click', backToSectionA);
 sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
 sectionBIntroNextBtn.addEventListener('click', startWizard);
+sectionCIntroBackBtn.addEventListener('click', backToSectionBFromSectionCIntro);
+sectionCIntroNextBtn.addEventListener('click', startSectionC);
 wizardBackBtn.addEventListener('click', retreatWizard);
 wizardNextBtn.addEventListener('click', () => {
   if (state.wizardLocked) return;
