@@ -181,10 +181,6 @@ export default async function handler(req, res) {
     return sendJson(res, 201, {
       ok: true,
       id: inserted?.id || null,
-      section_b_score: record.section_b_score,
-      section_b_level: record.section_b_level,
-      section_c_score: record.section_c_score,
-      section_c_avg: record.section_c_avg,
     });
   } catch (err) {
     console.error('Submit API error:', err);

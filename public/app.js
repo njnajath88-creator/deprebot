@@ -1,8 +1,6 @@
 import {
   SECTION_B_QUESTIONS,
-  SECTION_B_SCORE_RANGES,
   SECTION_C_QUESTIONS,
-  getSectionBSeverityBand,
 } from './questions-data.js';
 
 const introScreen = document.getElementById('intro-screen');
@@ -43,11 +41,6 @@ const sectionBPart2BackBtn = document.getElementById('section-b-part2-back-btn')
 const sectionBPart2Form = document.getElementById('section-b-part2-form');
 const sectionBPart2Error = document.getElementById('section-b-part2-error');
 
-const sectionBResultScreen = document.getElementById('section-b-result-screen');
-const sectionBResultContent = document.getElementById('section-b-result-content');
-const sectionBResultBackBtn = document.getElementById('section-b-result-back-btn');
-const sectionBResultNextBtn = document.getElementById('section-b-result-next-btn');
-
 const sectionCScreen = document.getElementById('section-c-screen');
 const sectionCBackBtn = document.getElementById('section-c-back-btn');
 const sectionCForm = document.getElementById('section-c-form');
@@ -55,7 +48,6 @@ const sectionCError = document.getElementById('section-c-error');
 
 const resultsScreen = document.getElementById('results-screen');
 const resultsContent = document.getElementById('results-content');
-const resultsBackBtn = document.getElementById('results-back-btn');
 const resultsRestartBtn = document.getElementById('results-restart-btn');
 
 const SECTION_B_PART1 = SECTION_B_QUESTIONS.slice(0, 10);
@@ -189,107 +181,14 @@ function backToSectionBPart1() {
   transitionScreens(sectionBPart2Screen, sectionBQuestionsScreen);
 }
 
-function getSectionBSummary() {
-  const sectionBMax = SECTION_B_QUESTIONS.length * 3;
-  const sectionBScore = SECTION_B_QUESTIONS.reduce(
-    (sum, q) => sum + Number(state.sectionB[q.key] || 0),
-    0,
-  );
-  const band = getSectionBSeverityBand(sectionBScore);
-  return { sectionBScore, sectionBMax, band };
-}
-
-function renderScoreTableHtml(band) {
-  return `
-    <table class="score-table" aria-label="Section B score range table">
-      <thead>
-        <tr>
-          <th>Score Range</th>
-          <th>Depression Level</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${SECTION_B_SCORE_RANGES.map((r) => {
-          const isActive = r.key === band.key;
-          return `
-            <tr class="${isActive ? 'active' : ''}">
-              <td>${escapeHtml(r.rangeLabel)}</td>
-              <td>${escapeHtml(r.label)}${isActive ? '<span class="score-range-badge">Your Score</span>' : ''}</td>
-            </tr>
-          `;
-        }).join('')}
-      </tbody>
-    </table>
-  `;
-}
-
-function showSectionBResult() {
-  const { sectionBScore, sectionBMax, band } = getSectionBSummary();
-
-  sectionBResultContent.innerHTML = `
-    <div class="result-header">
-      <div class="result-score-pill">Section B Score: ${sectionBScore} / ${sectionBMax}</div>
-      <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
-    </div>
-
-    ${renderScoreTableHtml(band)}
-  `;
-
-  transitionScreens(sectionBPart2Screen, sectionBResultScreen);
-}
-
-function backToSectionBPart2FromResult() {
-  transitionScreens(sectionBResultScreen, sectionBPart2Screen);
-}
-
 function showSectionC() {
   sectionCError.classList.add('hidden');
   sectionCError.textContent = '';
-  transitionScreens(sectionBResultScreen, sectionCScreen);
+  transitionScreens(sectionBPart2Screen, sectionCScreen);
 }
 
-function backToSectionBResult() {
-  transitionScreens(sectionCScreen, sectionBResultScreen);
-}
-
-function animateAppScore(targetScore, maxScore) {
-  const numberEl = document.getElementById('app-score-counter');
-  const fillEl = document.getElementById('app-score-bar-fill');
-  if (!numberEl || !fillEl) return;
-
-  const targetPercent = maxScore > 0 ? (targetScore / maxScore) * 100 : 0;
-  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    numberEl.textContent = String(targetScore);
-    fillEl.style.width = `${targetPercent}%`;
-    return;
-  }
-
-  const durationMs = 1400;
-  const startTime = performance.now();
-
-  numberEl.textContent = '0';
-  fillEl.style.width = '0%';
-  numberEl.classList.remove('app-score-pop');
-
-  function step(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / durationMs, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-
-    numberEl.textContent = String(Math.round(eased * targetScore));
-    fillEl.style.width = `${eased * targetPercent}%`;
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    } else {
-      numberEl.textContent = String(targetScore);
-      fillEl.style.width = `${targetPercent}%`;
-      numberEl.classList.add('app-score-pop');
-    }
-  }
-
-  requestAnimationFrame(step);
+function backToSectionBPart2() {
+  transitionScreens(sectionCScreen, sectionBPart2Screen);
 }
 
 async function submitToAdminDashboard() {
@@ -316,41 +215,23 @@ async function submitToAdminDashboard() {
 }
 
 function showResults() {
-  const { sectionBScore, sectionBMax, band } = getSectionBSummary();
-
-  const sectionCMax = SECTION_C_QUESTIONS.length * 5;
-  const sectionCScore = SECTION_C_QUESTIONS.reduce(
-    (sum, q) => sum + Number(state.sectionC[q.key] || 0),
-    0,
-  );
-  const sectionCAvg = (sectionCScore / SECTION_C_QUESTIONS.length).toFixed(1);
-
   resultsContent.innerHTML = `
-    <div class="app-score-hero" aria-live="polite">
-      <div class="app-score-label">Your App Score Is</div>
-      <div class="app-score-value-row">
-        <span id="app-score-counter" class="app-score-number">0</span>
-        <span class="app-score-max">/ ${sectionCMax}</span>
+    <div class="complete-hero" role="status" aria-live="polite">
+      <div class="complete-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
       </div>
-      <div class="app-score-track" aria-hidden="true">
-        <div id="app-score-bar-fill" class="app-score-fill"></div>
-      </div>
-      <p class="app-score-avg">Average Rating: ${sectionCAvg} / 5</p>
+      <h3 class="complete-title">Responses Recorded</h3>
+      <p class="complete-copy">
+        Thank you for completing <strong>Section A</strong>, <strong>Section B</strong>, and <strong>Section C</strong>.
+        Your responses have been submitted successfully and will be reviewed confidentially by the administrator.
+      </p>
     </div>
-
-    <div class="result-header">
-      <div class="result-score-pill">Section B Score: ${sectionBScore} / ${sectionBMax}</div>
-      <span class="result-band-badge" style="background: ${band.color};">${escapeHtml(band.label)}</span>
-    </div>
-
-    ${renderScoreTableHtml(band)}
   `;
 
   submitToAdminDashboard();
-
-  transitionScreens(sectionCScreen, resultsScreen, () => {
-    animateAppScore(sectionCScore, sectionCMax);
-  });
+  transitionScreens(sectionCScreen, resultsScreen);
 }
 
 function restartAssessment() {
@@ -663,7 +544,7 @@ sectionBPart2Form.addEventListener('submit', (event) => {
   }
 
   sectionBPart2Error.classList.add('hidden');
-  showSectionBResult();
+  showSectionC();
 });
 
 sectionCForm.addEventListener('submit', (event) => {
@@ -691,10 +572,7 @@ sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
 sectionBIntroNextBtn.addEventListener('click', showSectionBQuestions);
 sectionBQuestionsBackBtn.addEventListener('click', backToSectionBIntro);
 sectionBPart2BackBtn.addEventListener('click', backToSectionBPart1);
-sectionBResultBackBtn.addEventListener('click', backToSectionBPart2FromResult);
-sectionBResultNextBtn.addEventListener('click', showSectionC);
-sectionCBackBtn.addEventListener('click', backToSectionBResult);
-resultsBackBtn.addEventListener('click', () => transitionScreens(resultsScreen, sectionCScreen));
+sectionCBackBtn.addEventListener('click', backToSectionBPart2);
 resultsRestartBtn.addEventListener('click', restartAssessment);
 
 autoIntroTimer = setTimeout(showWelcomeCard, 5500);

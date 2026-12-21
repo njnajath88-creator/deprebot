@@ -1128,6 +1128,47 @@ input[type="date"].field-input {
   100% { transform: scale(1); }
 }
 
+.complete-hero {
+  background: var(--mint-50);
+  border: 1px solid var(--mint-200);
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.complete-check {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-700), var(--teal-600));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 22px -8px rgba(13, 84, 94, 0.45);
+}
+
+.complete-check svg {
+  width: 30px;
+  height: 30px;
+}
+
+.complete-title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--teal-800);
+}
+
+.complete-copy {
+  margin: 0 auto;
+  max-width: 420px;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--slate-700);
+}
+
 .result-actions {
   display: flex;
   flex-wrap: wrap;

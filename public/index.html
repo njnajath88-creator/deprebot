@@ -88,10 +88,8 @@
           <span class="instructions-label">Instructions</span>
           <p class="instructions-copy">
             Please read each question or statement carefully and take your time. Choose the response that best describes
-            your experience over the past two weeks, and once all section A,section B and section C questions are
-            complete,
-            DepreBot will calculate your
-            depression severity scale along with helpful next steps.
+            your experience over the past two weeks. Once all Section A, Section B, and Section C questions are
+            complete, your responses will be securely submitted for review by the administrator.
           </p>
         </div>
 
@@ -1125,33 +1123,13 @@
 
         <div class="section-a-actions">
           <button id="section-b-part2-back-btn" type="button" class="secondary-btn">Back (Q1–Q10)</button>
-          <button id="section-b-part2-submit-btn" type="submit" class="primary-btn">View Section B Result</button>
+          <button id="section-b-part2-submit-btn" type="submit" class="primary-btn">Continue to Section C</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 8. Section B Result Screen -->
-  <section id="section-b-result-screen" class="section-a-screen hidden" aria-label="Section B Result">
-    <div class="section-a-card">
-      <div class="section-a-header">
-        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
-        <div>
-          <span class="section-a-eyebrow">Section B Complete</span>
-          <h2 class="section-a-title">Your Screening Result</h2>
-        </div>
-      </div>
-
-      <div id="section-b-result-content"></div>
-
-      <div class="section-a-actions" style="margin-top: 20px;">
-        <button id="section-b-result-back-btn" type="button" class="secondary-btn">Back (Q11–Q21)</button>
-        <button id="section-b-result-next-btn" type="button" class="primary-btn">Continue to Section C</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Section C : Usability and Satisfaction Assessment -->
+  <!-- 8. Section C : Usability and Satisfaction Assessment -->
   <section id="section-c-screen" class="section-a-screen hidden"
     aria-label="Section C Usability and Satisfaction Assessment">
     <div class="section-a-card">
@@ -1333,28 +1311,27 @@
         </fieldset>
 
         <div class="section-a-actions">
-          <button id="section-c-back-btn" type="button" class="secondary-btn">Back to Result</button>
-          <button id="section-c-submit-btn" type="submit" class="primary-btn">View Final Score</button>
+          <button id="section-c-back-btn" type="button" class="secondary-btn">Back (Q11–Q21)</button>
+          <button id="section-c-submit-btn" type="submit" class="primary-btn">Submit Responses</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- 9. Final Screening & Usability Summary -->
-  <section id="results-screen" class="section-a-screen hidden" aria-label="Screening Results">
+  <!-- 9. Completion Screen (Scoring is visible to admins only) -->
+  <section id="results-screen" class="section-a-screen hidden" aria-label="Screening Complete">
     <div class="section-a-card">
       <div class="section-a-header">
         <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
         <div>
-          <span class="section-a-eyebrow">Final Summary</span>
-          <h2 class="section-a-title">Screening &amp; Usability Results</h2>
+          <span class="section-a-eyebrow">Submission Complete</span>
+          <h2 class="section-a-title">Thank You</h2>
         </div>
       </div>
 
       <div id="results-content"></div>
 
-      <div class="section-a-actions" style="margin-top: 20px;">
-        <button id="results-back-btn" type="button" class="secondary-btn">Back to Section C</button>
+      <div class="section-a-actions" style="margin-top: 20px; grid-template-columns: 1fr;">
         <button id="results-restart-btn" type="button" class="primary-btn">Start New Screening</button>
       </div>
     </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deprebot-app-v3';
+const CACHE_NAME = 'deprebot-app-v4';
 const APP_SHELL = [
   '/',
   '/index.html',
