@@ -267,7 +267,7 @@ function openDetailModal(row) {
 
     <div>
       <h3 class="detail-section-title">
-        Section B: Clinical Characteristics — ${escapeHtml(row.section_b_score)} / 63
+        Section B: Depression Screening Using AI-Based Interactive Tool — ${escapeHtml(row.section_b_score)} / 63
         <span class="level-badge" style="background: ${band.color}; margin-left: 8px;">${escapeHtml(row.section_b_level)}</span>
       </h3>
       <div class="answer-list">
