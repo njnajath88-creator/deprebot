@@ -44,26 +44,6 @@
       <button id="ios-install-close-btn" type="button" class="primary-btn">Got it</button>
     </div>
   </div>
-  <!-- QR Code Download Modal -->
-  <div id="qr-modal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
-    <div class="install-modal-card qr-modal-card">
-      <h3 id="qr-modal-title" class="install-modal-title">Scan to Download DepreBot</h3>
-      <div class="qr-modal-frame">
-        <img class="qr-modal-img" src="./icons/deprebot-qr.svg" alt="QR code for https://deprebot.vercel.app/" />
-      </div>
-      <p class="qr-modal-url">deprebot.vercel.app</p>
-      <ol class="install-modal-steps">
-        <li>Point another phone's camera at this QR code.</li>
-        <li>Open the link and tap <strong>Install App</strong>.</li>
-        <li>On iPhone, tap <strong>Share → Add to Home Screen</strong>.</li>
-      </ol>
-      <div class="qr-modal-actions">
-        <a class="secondary-btn qr-action-btn" href="./icons/deprebot-qr.png" download="deprebot-qr.png">Download PNG</a>
-        <a class="secondary-btn qr-action-btn" href="./qr.html" target="_blank" rel="noopener">Print Poster</a>
-      </div>
-      <button id="qr-modal-close-btn" type="button" class="primary-btn" style="width: 100%; margin-top: 10px;">Close</button>
-    </div>
-  </div>
   <!-- 1. Small & Neat Intro Splash -->
   <section id="intro-screen" class="intro-screen" aria-label="DepreBot Splash Intro">
     <div class="splash-card">
@@ -115,17 +95,6 @@
 
         <button id="welcome-start-btn" class="primary-btn" type="button">
           Start Screening
-        </button>
-
-        <button id="welcome-qr-btn" class="welcome-qr-link" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1" />
-            <rect x="14" y="3" width="7" height="7" rx="1" />
-            <rect x="3" y="14" width="7" height="7" rx="1" />
-            <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1" />
-          </svg>
-          <span>Scan QR Code to Install on Phone</span>
         </button>
       </div>
     </div>
