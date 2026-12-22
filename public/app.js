@@ -37,42 +37,16 @@ const resultsRestartBtn = document.getElementById('results-restart-btn');
 const DEMOGRAPHIC_STEPS = [
   {
     section: 'A',
-    pill: 'Section A · 1 / 8',
+    pill: 'Section A · 1 / 6',
     eyebrow: 'Participant Information',
     title: 'i. Section A : Demographic Variable',
-    type: 'text',
+    type: 'basic-info',
     key: 'participantCode',
-    label: 'Participant Code',
-    placeholder: 'Enter name',
-    maxlength: 60,
-    errorEmpty: 'Please enter a Participant Code or name to continue.',
+    label: 'Basic Participant Details',
   },
   {
     section: 'A',
-    pill: 'Section A · 2 / 8',
-    eyebrow: 'Participant Information',
-    title: 'i. Section A : Demographic Variable',
-    type: 'date',
-    key: 'date',
-    label: 'Date',
-    errorEmpty: 'Please select a date to continue.',
-  },
-  {
-    section: 'A',
-    pill: 'Section A · 3 / 8',
-    eyebrow: 'Participant Information',
-    title: 'i. Section A : Demographic Variable',
-    type: 'number',
-    key: 'age',
-    label: 'Age',
-    placeholder: 'Enter age',
-    min: 1,
-    max: 120,
-    errorEmpty: 'Please enter a valid age between 1 and 120.',
-  },
-  {
-    section: 'A',
-    pill: 'Section A · 4 / 8',
+    pill: 'Section A · 2 / 6',
     eyebrow: 'Participant Information',
     title: 'i. Section A : Demographic Variable',
     type: 'radio',
@@ -91,7 +65,7 @@ const DEMOGRAPHIC_STEPS = [
   },
   {
     section: 'A',
-    pill: 'Section A · 5 / 8',
+    pill: 'Section A · 3 / 6',
     eyebrow: 'Participant Information',
     title: 'i. Section A : Demographic Variable',
     type: 'radio',
@@ -108,7 +82,7 @@ const DEMOGRAPHIC_STEPS = [
   },
   {
     section: 'A',
-    pill: 'Section A · 6 / 8',
+    pill: 'Section A · 4 / 6',
     eyebrow: 'Participant Information',
     title: 'i. Section A : Demographic Variable',
     type: 'radio',
@@ -127,7 +101,7 @@ const DEMOGRAPHIC_STEPS = [
   },
   {
     section: 'A',
-    pill: 'Section A · 7 / 8',
+    pill: 'Section A · 5 / 6',
     eyebrow: 'Participant Information',
     title: 'i. Section A : Demographic Variable',
     type: 'radio',
@@ -149,7 +123,7 @@ const DEMOGRAPHIC_STEPS = [
   },
   {
     section: 'A',
-    pill: 'Section A · 8 / 8',
+    pill: 'Section A · 6 / 6',
     eyebrow: 'Participant Information',
     title: 'i. Section A : Demographic Variable',
     type: 'radio',
@@ -428,10 +402,10 @@ function renderWizardStep(direction = 'none') {
   const savedValue = getStepAnswer(step);
   const isLastStep = state.wizardIndex === WIZARD_STEPS.length - 1;
 
-  if (step.type === 'text' || step.type === 'date' || step.type === 'number') {
+  if (step.type === 'basic-info') {
     wizardNextBtn.textContent = 'Next →';
     wizardNextBtn.classList.remove('hidden');
-    wizardHint.textContent = 'Enter your response and tap Next to continue.';
+    wizardHint.textContent = 'Fill in Participant Code, Date, and Age, then tap Next.';
   } else if (step.type === 'checkbox') {
     wizardNextBtn.textContent = 'Continue →';
     wizardNextBtn.classList.remove('hidden');
@@ -448,43 +422,66 @@ function renderWizardStep(direction = 'none') {
 
   wizardStage.classList.remove('slide-out-next', 'slide-out-prev', 'slide-in-next', 'slide-in-prev');
 
-  if (step.type === 'text' || step.type === 'date' || step.type === 'number') {
-    const inputVal =
-      step.key === 'date' ? savedValue || getTodayDateString() : savedValue;
-    if (step.key === 'date' && !savedValue) {
-      state.demographics.date = inputVal;
-    }
-
-    const attrs = [];
-    if (step.placeholder) attrs.push(`placeholder="${escapeHtml(step.placeholder)}"`);
-    if (step.maxlength) attrs.push(`maxlength="${step.maxlength}"`);
-    if (step.min != null) attrs.push(`min="${step.min}"`);
-    if (step.max != null) attrs.push(`max="${step.max}"`);
+  if (step.type === 'basic-info') {
+    const codeVal = state.demographics.participantCode || '';
+    const dateVal = state.demographics.date || getTodayDateString();
+    const ageVal = state.demographics.age || '';
+    if (!state.demographics.date) state.demographics.date = dateVal;
 
     wizardStage.innerHTML = `
-      <div class="form-field">
+      <div class="wizard-group-fields">
         <span class="wizard-q-pill">${escapeHtml(step.pill)}</span>
-        <label class="wizard-question-label" style="display:block;" for="wizard-text-input">${escapeHtml(step.label)}</label>
-        <input
-          id="wizard-text-input"
-          type="${step.type}"
-          class="field-input wizard-input"
-          value="${escapeHtml(inputVal)}"
-          ${attrs.join(' ')}
-          required
-        />
+        <div class="form-field">
+          <label class="field-label" for="wizard-code-input">Participant Code</label>
+          <input
+            id="wizard-code-input"
+            type="text"
+            class="field-input wizard-input"
+            placeholder="Enter name"
+            maxlength="60"
+            value="${escapeHtml(codeVal)}"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="wizard-date-input">Date</label>
+          <input
+            id="wizard-date-input"
+            type="date"
+            class="field-input wizard-input"
+            value="${escapeHtml(dateVal)}"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="wizard-age-input">Age</label>
+          <input
+            id="wizard-age-input"
+            type="number"
+            class="field-input wizard-input"
+            placeholder="Enter age"
+            min="1"
+            max="120"
+            value="${escapeHtml(ageVal)}"
+            required
+          />
+        </div>
       </div>
     `;
 
-    const inputEl = document.getElementById('wizard-text-input');
-    inputEl.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        handleWizardNextClick();
-      }
+    const codeInput = document.getElementById('wizard-code-input');
+    const dateInput = document.getElementById('wizard-date-input');
+    const ageInput = document.getElementById('wizard-age-input');
+    [codeInput, dateInput, ageInput].forEach((el) => {
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          handleWizardNextClick();
+        }
+      });
     });
     setTimeout(() => {
-      if (step.type !== 'date') inputEl.focus();
+      if (!codeInput.value) codeInput.focus();
     }, 220);
   } else if (step.type === 'checkbox') {
     const parsed = parseTreatmentValues(savedValue);
@@ -674,25 +671,34 @@ function validateAndSaveCurrentStep() {
   const step = WIZARD_STEPS[state.wizardIndex];
   if (!step) return false;
 
-  if (step.type === 'text' || step.type === 'date' || step.type === 'number') {
-    const inputEl = document.getElementById('wizard-text-input');
-    const raw = (inputEl?.value || '').trim();
-    if (!raw) {
-      showWizardError(step.errorEmpty || 'Please complete this field to continue.');
-      inputEl?.focus();
+  if (step.type === 'basic-info') {
+    const codeInput = document.getElementById('wizard-code-input');
+    const dateInput = document.getElementById('wizard-date-input');
+    const ageInput = document.getElementById('wizard-age-input');
+    const participantCode = (codeInput?.value || '').trim();
+    const date = (dateInput?.value || '').trim();
+    const ageRaw = (ageInput?.value || '').trim();
+    const ageNum = Number(ageRaw);
+
+    if (!participantCode) {
+      showWizardError('Please enter a Participant Code or name to continue.');
+      codeInput?.focus();
       return false;
     }
-    if (step.type === 'number') {
-      const num = Number(raw);
-      if (!Number.isFinite(num) || num < (step.min ?? 1) || num > (step.max ?? 120)) {
-        showWizardError(step.errorEmpty || 'Please enter a valid number.');
-        inputEl?.focus();
-        return false;
-      }
-      setStepAnswer(step, String(num));
-    } else {
-      setStepAnswer(step, raw);
+    if (!date) {
+      showWizardError('Please select a date to continue.');
+      dateInput?.focus();
+      return false;
     }
+    if (!ageRaw || !Number.isFinite(ageNum) || ageNum < 1 || ageNum > 120) {
+      showWizardError('Please enter a valid age between 1 and 120.');
+      ageInput?.focus();
+      return false;
+    }
+
+    state.demographics.participantCode = participantCode;
+    state.demographics.date = date;
+    state.demographics.age = String(ageNum);
     showWizardError('');
     return true;
   }

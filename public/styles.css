@@ -309,6 +309,17 @@ body {
   padding: 13px 14px;
 }
 
+.wizard-group-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wizard-group-fields .wizard-q-pill {
+  align-self: flex-start;
+  margin-bottom: 0;
+}
+
 .wizard-progress {
   margin-bottom: 18px;
 }
