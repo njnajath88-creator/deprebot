@@ -9,25 +9,6 @@ const introContinueBtn = document.getElementById('intro-continue-btn');
 const welcomeScreen = document.getElementById('welcome-screen');
 const welcomeStartBtn = document.getElementById('welcome-start-btn');
 
-const sectionAScreen = document.getElementById('section-a-screen');
-const sectionAForm = document.getElementById('section-a-form');
-const sectionABackBtn = document.getElementById('section-a-back-btn');
-const sectionAError = document.getElementById('section-a-error');
-const participantCodeInput = document.getElementById('participant-code-input');
-const participantDateInput = document.getElementById('participant-date-input');
-const participantAgeInput = document.getElementById('participant-age-input');
-const sexOtherRadio = document.getElementById('sex-other-radio');
-const sexOtherInput = document.getElementById('sex-other-input');
-const occupationOtherRadio = document.getElementById('occupation-other-radio');
-const occupationOtherInput = document.getElementById('occupation-other-input');
-
-const clinicalScreen = document.getElementById('clinical-screen');
-const clinicalForm = document.getElementById('clinical-form');
-const clinicalBackBtn = document.getElementById('clinical-back-btn');
-const clinicalError = document.getElementById('clinical-error');
-const treatmentOtherCheckbox = document.getElementById('treatment-other-checkbox');
-const treatmentOtherInput = document.getElementById('treatment-other-input');
-
 const sectionBIntroScreen = document.getElementById('section-b-intro-screen');
 const sectionBIntroNextBtn = document.getElementById('section-b-intro-next-btn');
 const sectionBBackBtn = document.getElementById('section-b-back-btn');
@@ -47,41 +28,274 @@ const wizardStage = document.getElementById('wizard-stage');
 const wizardError = document.getElementById('wizard-error');
 const wizardBackBtn = document.getElementById('wizard-back-btn');
 const wizardNextBtn = document.getElementById('wizard-next-btn');
+const wizardHint = document.getElementById('wizard-hint');
 
 const resultsScreen = document.getElementById('results-screen');
 const resultsContent = document.getElementById('results-content');
 const resultsRestartBtn = document.getElementById('results-restart-btn');
 
-// Unified ordered list for the one-by-one card wizard:
-// Indices 0..20 -> Section B (Q1–Q21), Indices 21..25 -> Section C (Q1–Q5)
-const WIZARD_STEPS = [
-  ...SECTION_B_QUESTIONS.map((q, idx) => ({
-    section: 'B',
-    key: q.key,
-    name: q.name,
-    sectionIndex: idx,
-    sectionTotal: SECTION_B_QUESTIONS.length,
-    label: q.label,
-    options: Object.entries(q.options).map(([value, text]) => ({
-      value,
-      display: `${value} - ${text}`,
-    })),
-  })),
-  ...SECTION_C_QUESTIONS.map((q, idx) => ({
-    section: 'C',
-    key: q.key,
-    name: q.name,
-    sectionIndex: idx,
-    sectionTotal: SECTION_C_QUESTIONS.length,
-    label: q.label,
-    options: Object.entries(SECTION_C_OPTIONS).map(([value, text]) => ({
-      value,
-      display: `${value} - ${text}`,
-    })),
-  })),
+const DEMOGRAPHIC_STEPS = [
+  {
+    section: 'A',
+    pill: 'Section A · 1 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'text',
+    key: 'participantCode',
+    label: 'Participant Code',
+    placeholder: 'Enter name',
+    maxlength: 60,
+    errorEmpty: 'Please enter a Participant Code or name to continue.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 2 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'date',
+    key: 'date',
+    label: 'Date',
+    errorEmpty: 'Please select a date to continue.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 3 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'number',
+    key: 'age',
+    label: 'Age',
+    placeholder: 'Enter age',
+    min: 1,
+    max: 120,
+    errorEmpty: 'Please enter a valid age between 1 and 120.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 4 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'radio',
+    key: 'sex',
+    name: 'participant-sex',
+    label: 'Sex',
+    options: [
+      { value: 'Male', display: 'Male' },
+      { value: 'Female', display: 'Female' },
+      { value: 'Prefer not to say', display: 'Prefer not to say' },
+    ],
+    otherLabel: 'Other / self-describe:',
+    otherPlaceholder: 'Please specify...',
+    errorEmpty: 'Please select your Sex to continue.',
+    errorOther: 'Please enter your self-described response for Sex.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 5 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'radio',
+    key: 'maritalStatus',
+    name: 'participant-marital',
+    label: 'Marital Status',
+    options: [
+      { value: 'UnMarried', display: 'UnMarried' },
+      { value: 'Married', display: 'Married' },
+      { value: 'Widowed', display: 'Widowed' },
+      { value: 'Divorced/separated', display: 'Divorced/separated' },
+    ],
+    errorEmpty: 'Please select your Marital Status to continue.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 6 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'radio',
+    key: 'education',
+    name: 'participant-education',
+    label: 'Educational Qualification',
+    options: [
+      { value: 'No formal education', display: 'No formal education' },
+      { value: 'Primary', display: 'Primary' },
+      { value: 'Secondary', display: 'Secondary' },
+      { value: 'PUC', display: 'PUC' },
+      { value: 'Graduate', display: 'Graduate' },
+      { value: 'Postgraduate', display: 'Postgraduate' },
+    ],
+    errorEmpty: 'Please select your Educational Qualification to continue.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 7 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'radio',
+    key: 'occupation',
+    name: 'participant-occupation',
+    label: 'Occupation',
+    options: [
+      { value: 'Employed', display: 'Employed' },
+      { value: 'Self-employed', display: 'Self-employed' },
+      { value: 'Homemaker', display: 'Homemaker' },
+      { value: 'Student', display: 'Student' },
+      { value: 'Unemployed', display: 'Unemployed' },
+      { value: 'Retired', display: 'Retired' },
+    ],
+    otherLabel: 'Other:',
+    otherPlaceholder: 'Please specify...',
+    errorEmpty: 'Please select your Occupation to continue.',
+    errorOther: 'Please specify your Occupation under Other.',
+  },
+  {
+    section: 'A',
+    pill: 'Section A · 8 / 8',
+    eyebrow: 'Participant Information',
+    title: 'i. Section A : Demographic Variable',
+    type: 'radio',
+    key: 'residence',
+    name: 'participant-residence',
+    label: 'Residence',
+    options: [
+      { value: 'Urban', display: 'Urban' },
+      { value: 'Semi-urban', display: 'Semi-urban' },
+      { value: 'Rural', display: 'Rural' },
+    ],
+    errorEmpty: 'Please select your Residence to continue.',
+  },
 ];
 
-const SECTION_C_START_INDEX = SECTION_B_QUESTIONS.length;
+const CLINICAL_STEPS = [
+  {
+    section: 'A2',
+    pill: 'Clinical · 1 / 4',
+    eyebrow: 'Section A (Continued)',
+    title: 'ii. Clinical Characteristics',
+    type: 'radio',
+    key: 'priorDiagnosis',
+    name: 'clinical-diagnosis',
+    label: '1. Have you previously been diagnosed with depression by a qualified health professional?',
+    options: [
+      { value: 'Yes', display: 'Yes' },
+      { value: 'No', display: 'No' },
+      { value: 'Unsure', display: 'Unsure' },
+      { value: 'Prefer not to say', display: 'Prefer not to say' },
+    ],
+    errorEmpty: 'Please answer Question 1 to continue.',
+  },
+  {
+    section: 'A2',
+    pill: 'Clinical · 2 / 4',
+    eyebrow: 'Section A (Continued)',
+    title: 'ii. Clinical Characteristics',
+    type: 'radio',
+    key: 'diagnosisDuration',
+    name: 'clinical-duration',
+    label: '2. If yes, how long ago were you first diagnosed?',
+    options: [
+      { value: '0–6 months', display: '0–6 months' },
+      { value: '6–12 months', display: '6–12 months' },
+      { value: '1–5 years', display: '1–5 years' },
+      { value: 'More than 5 years', display: 'More than 5 years' },
+    ],
+    errorEmpty: 'Please select how long ago you were first diagnosed (Question 2).',
+  },
+  {
+    section: 'A2',
+    pill: 'Clinical · 3 / 4',
+    eyebrow: 'Section A (Continued)',
+    title: 'ii. Clinical Characteristics',
+    type: 'radio',
+    key: 'currentTreatment',
+    name: 'clinical-treatment',
+    label: '3. Are you currently receiving treatment for depression?',
+    options: [
+      { value: 'Yes', display: 'Yes' },
+      { value: 'No', display: 'No' },
+      { value: 'Unsure', display: 'Unsure' },
+      { value: 'Prefer not to say', display: 'Prefer not to say' },
+    ],
+    errorEmpty: 'Please answer Question 3 to continue.',
+  },
+  {
+    section: 'A2',
+    pill: 'Clinical · 4 / 4',
+    eyebrow: 'Section A (Continued)',
+    title: 'ii. Clinical Characteristics',
+    type: 'checkbox',
+    key: 'treatmentTypes',
+    name: 'clinical-treatment-type',
+    label: '4. If yes, what type of treatment are you currently receiving? (Select all that apply)',
+    options: [
+      { value: 'Medication', display: 'Medication' },
+      { value: 'Counselling / psychotherapy', display: 'Counselling / psychotherapy' },
+      { value: 'Both', display: 'Both' },
+    ],
+    otherLabel: 'Other:',
+    otherPlaceholder: 'Please specify...',
+    errorEmpty: 'Please select at least one treatment type (Question 4).',
+    errorOther: 'Please specify your treatment under Other.',
+  },
+];
+
+const SECTION_B_STEPS = SECTION_B_QUESTIONS.map((q, idx) => ({
+  section: 'B',
+  pill: `Section B · ${idx + 1} / ${SECTION_B_QUESTIONS.length}`,
+  eyebrow: 'Section B',
+  title: 'Depression Screening Using AI-Based Interactive Tool',
+  type: 'radio',
+  key: q.key,
+  name: q.name,
+  sectionIndex: idx,
+  sectionTotal: SECTION_B_QUESTIONS.length,
+  label: q.label,
+  options: Object.entries(q.options).map(([value, text]) => ({
+    value,
+    display: `${value} - ${text}`,
+  })),
+}));
+
+const SECTION_C_STEPS = SECTION_C_QUESTIONS.map((q, idx) => ({
+  section: 'C',
+  pill: `Section C · ${idx + 1} / ${SECTION_C_QUESTIONS.length}`,
+  eyebrow: 'Section C',
+  title: 'Usability and Satisfaction Assessment',
+  type: 'radio',
+  key: q.key,
+  name: q.name,
+  sectionIndex: idx,
+  sectionTotal: SECTION_C_QUESTIONS.length,
+  label: q.label,
+  options: Object.entries(SECTION_C_OPTIONS).map(([value, text]) => ({
+    value,
+    display: `${value} - ${text}`,
+  })),
+}));
+
+// Assign sectionIndex / sectionTotal cleanly for A and A2
+DEMOGRAPHIC_STEPS.forEach((step, idx) => {
+  step.sectionIndex = idx;
+  step.sectionTotal = DEMOGRAPHIC_STEPS.length;
+});
+CLINICAL_STEPS.forEach((step, idx) => {
+  step.sectionIndex = idx;
+  step.sectionTotal = CLINICAL_STEPS.length;
+});
+
+const WIZARD_STEPS = [
+  ...DEMOGRAPHIC_STEPS,
+  ...CLINICAL_STEPS,
+  ...SECTION_B_STEPS,
+  ...SECTION_C_STEPS,
+];
+
+const CLINICAL_START_INDEX = DEMOGRAPHIC_STEPS.length;
+const CLINICAL_Q1_INDEX = CLINICAL_START_INDEX;
+const CLINICAL_Q2_INDEX = CLINICAL_START_INDEX + 1;
+const CLINICAL_Q3_INDEX = CLINICAL_START_INDEX + 2;
+const CLINICAL_Q4_INDEX = CLINICAL_START_INDEX + 3;
+const SECTION_B_START_INDEX = CLINICAL_START_INDEX + CLINICAL_STEPS.length;
+const SECTION_C_START_INDEX = SECTION_B_START_INDEX + SECTION_B_STEPS.length;
 
 const state = {
   introDismissed: false,
@@ -118,7 +332,7 @@ function getTodayDateString() {
 
 function escapeHtml(text) {
   const div = document.createElement('div');
-  div.textContent = text;
+  div.textContent = text == null ? '' : String(text);
   return div.innerHTML;
 }
 
@@ -133,14 +347,6 @@ function transitionScreens(fromScreen, toScreen, onShown = null) {
   }, 380);
 }
 
-function scrollToNextQuestion(currentField, targetOverride = null) {
-  const target = targetOverride || currentField?.nextElementSibling;
-  if (!target) return;
-  setTimeout(() => {
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 120);
-}
-
 function showWelcomeCard() {
   if (state.introDismissed) return;
   state.introDismissed = true;
@@ -153,76 +359,67 @@ function showWelcomeCard() {
   }, 880);
 }
 
-function showSectionA() {
-  sectionAError.classList.add('hidden');
-  sectionAError.textContent = '';
-  if (!participantDateInput.value) {
-    participantDateInput.value = state.demographics.date || getTodayDateString();
-  }
-  if (state.demographics.participantCode) {
-    participantCodeInput.value = state.demographics.participantCode;
-  }
-  if (state.demographics.age) {
-    participantAgeInput.value = state.demographics.age;
-  }
-
-  transitionScreens(welcomeScreen, sectionAScreen, () => {
-    participantCodeInput.focus();
-  });
-}
-
-function backToWelcome() {
-  transitionScreens(sectionAScreen, welcomeScreen);
-}
-
-function showClinicalScreen() {
-  clinicalError.classList.add('hidden');
-  clinicalError.textContent = '';
-  transitionScreens(sectionAScreen, clinicalScreen);
-}
-
-function backToSectionA() {
-  transitionScreens(clinicalScreen, sectionAScreen);
-}
-
-function showSectionBIntro() {
-  transitionScreens(clinicalScreen, sectionBIntroScreen);
-}
-
-function backToClinicalFromSectionB() {
-  transitionScreens(sectionBIntroScreen, clinicalScreen);
-}
-
-/* ---------- One-by-One Card Wizard (Section B & C) ---------- */
 function getStepAnswer(step) {
-  return step.section === 'B' ? state.sectionB[step.key] : state.sectionC[step.key];
+  if (step.section === 'A' || step.section === 'A2') {
+    return state.demographics[step.key] || '';
+  }
+  if (step.section === 'B') return state.sectionB[step.key] || '';
+  return state.sectionC[step.key] || '';
 }
 
 function setStepAnswer(step, value) {
-  if (step.section === 'B') {
+  if (step.section === 'A' || step.section === 'A2') {
+    state.demographics[step.key] = value;
+  } else if (step.section === 'B') {
     state.sectionB[step.key] = value;
   } else {
     state.sectionC[step.key] = value;
   }
 }
 
+function parseOtherValue(raw) {
+  if (typeof raw === 'string' && raw.startsWith('Other (') && raw.endsWith(')')) {
+    return { isOther: true, text: raw.slice(7, -1) };
+  }
+  return { isOther: false, text: '' };
+}
+
+function parseTreatmentValues(raw) {
+  const result = { selected: new Set(), otherText: '' };
+  if (!raw) return result;
+  for (const part of raw.split(',')) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const parsed = parseOtherValue(trimmed);
+    if (parsed.isOther) {
+      result.selected.add('Other');
+      result.otherText = parsed.text;
+    } else {
+      result.selected.add(trimmed);
+    }
+  }
+  return result;
+}
+
+function showWizardError(message) {
+  if (!message) {
+    wizardError.textContent = '';
+    wizardError.classList.add('hidden');
+    return;
+  }
+  wizardError.textContent = message;
+  wizardError.classList.remove('hidden');
+}
+
 function renderWizardStep(direction = 'none') {
   const step = WIZARD_STEPS[state.wizardIndex];
   if (!step) return;
 
-  wizardError.classList.add('hidden');
-  wizardError.textContent = '';
+  showWizardError('');
+  wizardEyebrow.textContent = step.eyebrow;
+  wizardTitle.textContent = step.title;
 
-  if (step.section === 'B') {
-    wizardEyebrow.textContent = 'Section B';
-    wizardTitle.textContent = 'Depression Screening Using AI-Based Interactive Tool';
-  } else {
-    wizardEyebrow.textContent = 'Section C';
-    wizardTitle.textContent = 'Usability and Satisfaction Assessment';
-  }
-
-  const completedInSection = step.sectionIndex;
-  const pct = Math.round((completedInSection / step.sectionTotal) * 100);
+  const pct = Math.round((step.sectionIndex / step.sectionTotal) * 100);
   wizardProgressLabel.textContent = `Question ${step.sectionIndex + 1} of ${step.sectionTotal}`;
   wizardProgressPercent.textContent = `${pct}%`;
   wizardProgressRole.setAttribute('aria-valuenow', String(pct));
@@ -231,40 +428,238 @@ function renderWizardStep(direction = 'none') {
   const savedValue = getStepAnswer(step);
   const isLastStep = state.wizardIndex === WIZARD_STEPS.length - 1;
 
-  if (savedValue != null && savedValue !== '') {
-    wizardNextBtn.textContent = isLastStep ? 'Submit Responses' : 'Next →';
+  if (step.type === 'text' || step.type === 'date' || step.type === 'number') {
+    wizardNextBtn.textContent = 'Next →';
     wizardNextBtn.classList.remove('hidden');
+    wizardHint.textContent = 'Enter your response and tap Next to continue.';
+  } else if (step.type === 'checkbox') {
+    wizardNextBtn.textContent = 'Continue →';
+    wizardNextBtn.classList.remove('hidden');
+    wizardHint.textContent = 'Select all that apply, then tap Continue.';
   } else {
-    wizardNextBtn.classList.add('hidden');
+    if (savedValue) {
+      wizardNextBtn.textContent = isLastStep ? 'Submit Responses' : 'Next →';
+      wizardNextBtn.classList.remove('hidden');
+    } else {
+      wizardNextBtn.classList.add('hidden');
+    }
+    wizardHint.textContent = 'Tap an option to automatically move to the next question.';
   }
 
   wizardStage.classList.remove('slide-out-next', 'slide-out-prev', 'slide-in-next', 'slide-in-prev');
 
-  wizardStage.innerHTML = `
-    <fieldset class="form-field sex-fieldset">
-      <span class="wizard-q-pill">Section ${step.section} · ${step.sectionIndex + 1} / ${step.sectionTotal}</span>
-      <legend class="wizard-question-label">${escapeHtml(step.label)}</legend>
-      <div class="tick-options">
-        ${step.options
-          .map(
-            (opt) => `
-            <label class="tick-option wizard-option">
-              <input
-                type="radio"
-                name="${escapeHtml(step.name)}"
-                value="${escapeHtml(opt.value)}"
-                class="tick-input"
-                ${savedValue === opt.value ? 'checked' : ''}
-              />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">${escapeHtml(opt.display)}</span>
-            </label>
-          `,
-          )
-          .join('')}
+  if (step.type === 'text' || step.type === 'date' || step.type === 'number') {
+    const inputVal =
+      step.key === 'date' ? savedValue || getTodayDateString() : savedValue;
+    if (step.key === 'date' && !savedValue) {
+      state.demographics.date = inputVal;
+    }
+
+    const attrs = [];
+    if (step.placeholder) attrs.push(`placeholder="${escapeHtml(step.placeholder)}"`);
+    if (step.maxlength) attrs.push(`maxlength="${step.maxlength}"`);
+    if (step.min != null) attrs.push(`min="${step.min}"`);
+    if (step.max != null) attrs.push(`max="${step.max}"`);
+
+    wizardStage.innerHTML = `
+      <div class="form-field">
+        <span class="wizard-q-pill">${escapeHtml(step.pill)}</span>
+        <label class="wizard-question-label" style="display:block;" for="wizard-text-input">${escapeHtml(step.label)}</label>
+        <input
+          id="wizard-text-input"
+          type="${step.type}"
+          class="field-input wizard-input"
+          value="${escapeHtml(inputVal)}"
+          ${attrs.join(' ')}
+          required
+        />
       </div>
-    </fieldset>
-  `;
+    `;
+
+    const inputEl = document.getElementById('wizard-text-input');
+    inputEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        handleWizardNextClick();
+      }
+    });
+    setTimeout(() => {
+      if (step.type !== 'date') inputEl.focus();
+    }, 220);
+  } else if (step.type === 'checkbox') {
+    const parsed = parseTreatmentValues(savedValue);
+    wizardStage.innerHTML = `
+      <fieldset class="form-field sex-fieldset">
+        <span class="wizard-q-pill">${escapeHtml(step.pill)}</span>
+        <legend class="wizard-question-label">${escapeHtml(step.label)}</legend>
+        <div class="tick-options">
+          ${step.options
+            .map(
+              (opt) => `
+              <label class="tick-option wizard-option">
+                <input
+                  type="checkbox"
+                  name="${escapeHtml(step.name)}"
+                  value="${escapeHtml(opt.value)}"
+                  class="tick-input"
+                  ${parsed.selected.has(opt.value) ? 'checked' : ''}
+                />
+                <span class="tick-box" aria-hidden="true"></span>
+                <span class="tick-text">${escapeHtml(opt.display)}</span>
+              </label>
+            `,
+            )
+            .join('')}
+          ${
+            step.otherLabel
+              ? `
+              <div class="tick-option wizard-option tick-option-other">
+                <label class="tick-other-toggle">
+                  <input
+                    id="wizard-other-checkbox"
+                    type="checkbox"
+                    name="${escapeHtml(step.name)}"
+                    value="Other"
+                    class="tick-input"
+                    ${parsed.selected.has('Other') ? 'checked' : ''}
+                  />
+                  <span class="tick-box" aria-hidden="true"></span>
+                  <span class="tick-text">${escapeHtml(step.otherLabel)}</span>
+                </label>
+                <input
+                  id="wizard-other-input"
+                  type="text"
+                  class="other-line-input"
+                  placeholder="${escapeHtml(step.otherPlaceholder || 'Please specify...')}"
+                  maxlength="60"
+                  value="${escapeHtml(parsed.otherText)}"
+                  aria-label="Other response"
+                />
+              </div>
+            `
+              : ''
+          }
+        </div>
+      </fieldset>
+    `;
+
+    const otherBox = document.getElementById('wizard-other-checkbox');
+    const otherInput = document.getElementById('wizard-other-input');
+    if (otherBox && otherInput) {
+      otherInput.addEventListener('focus', () => {
+        otherBox.checked = true;
+      });
+      otherBox.addEventListener('change', () => {
+        if (otherBox.checked) otherInput.focus();
+      });
+      otherInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          handleWizardNextClick();
+        }
+      });
+    }
+  } else {
+    const parsedOther = parseOtherValue(savedValue);
+    wizardStage.innerHTML = `
+      <fieldset class="form-field sex-fieldset">
+        <span class="wizard-q-pill">${escapeHtml(step.pill)}</span>
+        <legend class="wizard-question-label">${escapeHtml(step.label)}</legend>
+        <div class="tick-options">
+          ${step.options
+            .map(
+              (opt) => `
+              <label class="tick-option wizard-option">
+                <input
+                  type="radio"
+                  name="${escapeHtml(step.name)}"
+                  value="${escapeHtml(opt.value)}"
+                  class="tick-input"
+                  ${savedValue === opt.value ? 'checked' : ''}
+                />
+                <span class="tick-box" aria-hidden="true"></span>
+                <span class="tick-text">${escapeHtml(opt.display)}</span>
+              </label>
+            `,
+            )
+            .join('')}
+          ${
+            step.otherLabel
+              ? `
+              <div class="tick-option wizard-option tick-option-other">
+                <label class="tick-other-toggle">
+                  <input
+                    id="wizard-other-radio"
+                    type="radio"
+                    name="${escapeHtml(step.name)}"
+                    value="Other"
+                    class="tick-input"
+                    ${parsedOther.isOther ? 'checked' : ''}
+                  />
+                  <span class="tick-box" aria-hidden="true"></span>
+                  <span class="tick-text">${escapeHtml(step.otherLabel)}</span>
+                </label>
+                <input
+                  id="wizard-other-input"
+                  type="text"
+                  class="other-line-input"
+                  placeholder="${escapeHtml(step.otherPlaceholder || 'Please specify...')}"
+                  maxlength="60"
+                  value="${escapeHtml(parsedOther.text)}"
+                  aria-label="Other response"
+                />
+              </div>
+            `
+              : ''
+          }
+        </div>
+      </fieldset>
+    `;
+
+    const otherRadio = document.getElementById('wizard-other-radio');
+    const otherInput = document.getElementById('wizard-other-input');
+    if (otherRadio && otherInput) {
+      otherInput.addEventListener('focus', () => {
+        otherRadio.checked = true;
+        wizardNextBtn.textContent = 'Next →';
+        wizardNextBtn.classList.remove('hidden');
+        wizardHint.textContent = 'Enter details and tap Next to continue.';
+      });
+      otherRadio.addEventListener('change', () => {
+        if (!otherRadio.checked) return;
+        wizardNextBtn.textContent = 'Next →';
+        wizardNextBtn.classList.remove('hidden');
+        wizardHint.textContent = 'Enter details and tap Next to continue.';
+        otherInput.focus();
+      });
+      otherInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          handleWizardNextClick();
+        }
+      });
+    }
+
+    wizardStage.querySelectorAll('input[type="radio"]').forEach((radio) => {
+      if (radio.value === 'Other') return;
+      radio.addEventListener('change', () => {
+        if (!radio.checked || state.wizardLocked) return;
+        state.wizardLocked = true;
+        setStepAnswer(step, radio.value);
+
+        const labelEl = radio.closest('.wizard-option');
+        if (labelEl) labelEl.classList.add('just-picked');
+
+        const nextPct = Math.round(((step.sectionIndex + 1) / step.sectionTotal) * 100);
+        wizardProgressPercent.textContent = `${nextPct}%`;
+        wizardProgressFill.style.width = `${nextPct}%`;
+
+        setTimeout(() => {
+          advanceWizard();
+        }, 320);
+      });
+    });
+  }
 
   if (direction === 'next') {
     void wizardStage.offsetWidth;
@@ -273,29 +668,111 @@ function renderWizardStep(direction = 'none') {
     void wizardStage.offsetWidth;
     wizardStage.classList.add('slide-in-prev');
   }
+}
 
-  wizardStage.querySelectorAll('input[type="radio"]').forEach((radio) => {
-    radio.addEventListener('change', () => {
-      if (!radio.checked || state.wizardLocked) return;
-      state.wizardLocked = true;
-      setStepAnswer(step, radio.value);
+function validateAndSaveCurrentStep() {
+  const step = WIZARD_STEPS[state.wizardIndex];
+  if (!step) return false;
 
-      const labelEl = radio.closest('.wizard-option');
-      if (labelEl) labelEl.classList.add('just-picked');
+  if (step.type === 'text' || step.type === 'date' || step.type === 'number') {
+    const inputEl = document.getElementById('wizard-text-input');
+    const raw = (inputEl?.value || '').trim();
+    if (!raw) {
+      showWizardError(step.errorEmpty || 'Please complete this field to continue.');
+      inputEl?.focus();
+      return false;
+    }
+    if (step.type === 'number') {
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num < (step.min ?? 1) || num > (step.max ?? 120)) {
+        showWizardError(step.errorEmpty || 'Please enter a valid number.');
+        inputEl?.focus();
+        return false;
+      }
+      setStepAnswer(step, String(num));
+    } else {
+      setStepAnswer(step, raw);
+    }
+    showWizardError('');
+    return true;
+  }
 
-      // Show 100% fill momentarily on the final question of each section
-      const nextPct = Math.round(((step.sectionIndex + 1) / step.sectionTotal) * 100);
-      wizardProgressPercent.textContent = `${nextPct}%`;
-      wizardProgressFill.style.width = `${nextPct}%`;
+  if (step.type === 'checkbox') {
+    const checked = Array.from(
+      wizardStage.querySelectorAll(`input[name="${step.name}"]:checked`),
+    );
+    if (checked.length === 0) {
+      showWizardError(step.errorEmpty || 'Please select at least one option.');
+      return false;
+    }
+    const labels = [];
+    for (const box of checked) {
+      if (box.value === 'Other') {
+        const otherInput = document.getElementById('wizard-other-input');
+        const custom = (otherInput?.value || '').trim();
+        if (!custom) {
+          showWizardError(step.errorOther || 'Please specify under Other.');
+          otherInput?.focus();
+          return false;
+        }
+        labels.push(`Other (${custom})`);
+      } else {
+        labels.push(box.value);
+      }
+    }
+    setStepAnswer(step, labels.join(', '));
+    showWizardError('');
+    return true;
+  }
 
-      setTimeout(() => {
-        advanceWizard();
-      }, 320);
-    });
-  });
+  const selected = wizardStage.querySelector(`input[name="${step.name}"]:checked`);
+  if (!selected) {
+    showWizardError(step.errorEmpty || 'Please select an option to continue.');
+    return false;
+  }
+  if (selected.value === 'Other') {
+    const otherInput = document.getElementById('wizard-other-input');
+    const custom = (otherInput?.value || '').trim();
+    if (!custom) {
+      showWizardError(step.errorOther || 'Please specify under Other.');
+      otherInput?.focus();
+      return false;
+    }
+    setStepAnswer(step, `Other (${custom})`);
+    showWizardError('');
+    return true;
+  }
+
+  setStepAnswer(step, selected.value);
+  showWizardError('');
+  return true;
 }
 
 function advanceWizard() {
+  // Conditional branching for Clinical Characteristics Q1 & Q3
+  if (state.wizardIndex === CLINICAL_Q1_INDEX && state.demographics.priorDiagnosis !== 'Yes') {
+    state.demographics.diagnosisDuration = '';
+    wizardStage.classList.add('slide-out-next');
+    setTimeout(() => {
+      state.wizardIndex = CLINICAL_Q3_INDEX;
+      renderWizardStep('next');
+      state.wizardLocked = false;
+    }, 190);
+    return;
+  }
+
+  if (
+    (state.wizardIndex === CLINICAL_Q3_INDEX && state.demographics.currentTreatment !== 'Yes') ||
+    state.wizardIndex === CLINICAL_Q4_INDEX
+  ) {
+    if (state.demographics.currentTreatment !== 'Yes') {
+      state.demographics.treatmentTypes = '';
+    }
+    state.wizardLocked = false;
+    transitionScreens(wizardScreen, sectionBIntroScreen);
+    return;
+  }
+
   if (state.wizardIndex === SECTION_C_START_INDEX - 1) {
     state.wizardLocked = false;
     transitionScreens(wizardScreen, sectionCIntroScreen);
@@ -318,7 +795,13 @@ function advanceWizard() {
 
 function retreatWizard() {
   if (state.wizardLocked) return;
+
   if (state.wizardIndex === 0) {
+    transitionScreens(wizardScreen, welcomeScreen);
+    return;
+  }
+
+  if (state.wizardIndex === SECTION_B_START_INDEX) {
     transitionScreens(wizardScreen, sectionBIntroScreen);
     return;
   }
@@ -328,19 +811,49 @@ function retreatWizard() {
     return;
   }
 
+  let prevIndex = state.wizardIndex - 1;
+  if (state.wizardIndex === CLINICAL_Q3_INDEX && state.demographics.priorDiagnosis !== 'Yes') {
+    prevIndex = CLINICAL_Q1_INDEX;
+  }
+
   state.wizardLocked = true;
   wizardStage.classList.add('slide-out-prev');
   setTimeout(() => {
-    state.wizardIndex -= 1;
+    state.wizardIndex = prevIndex;
     renderWizardStep('prev');
     state.wizardLocked = false;
   }, 190);
 }
 
-function startWizard() {
+function handleWizardNextClick() {
+  if (state.wizardLocked) return;
+  if (!validateAndSaveCurrentStep()) return;
+  state.wizardLocked = true;
+  advanceWizard();
+}
+
+function startSectionAWizard() {
   state.wizardIndex = 0;
   state.wizardLocked = false;
+  if (!state.demographics.date) {
+    state.demographics.date = getTodayDateString();
+  }
   renderWizardStep('none');
+  transitionScreens(welcomeScreen, wizardScreen);
+}
+
+function backToClinicalFromSectionBIntro() {
+  state.wizardIndex =
+    state.demographics.currentTreatment === 'Yes' ? CLINICAL_Q4_INDEX : CLINICAL_Q3_INDEX;
+  state.wizardLocked = false;
+  renderWizardStep('prev');
+  transitionScreens(sectionBIntroScreen, wizardScreen);
+}
+
+function startSectionB() {
+  state.wizardIndex = SECTION_B_START_INDEX;
+  state.wizardLocked = false;
+  renderWizardStep('next');
   transitionScreens(sectionBIntroScreen, wizardScreen);
 }
 
@@ -406,7 +919,7 @@ function restartAssessment() {
   state.demographics = {
     participantCode: '',
     age: '',
-    date: '',
+    date: getTodayDateString(),
     sex: '',
     maritalStatus: '',
     education: '',
@@ -422,267 +935,18 @@ function restartAssessment() {
   state.wizardIndex = 0;
   state.wizardLocked = false;
   state.lastSavedSignature = null;
-  sectionAForm.reset();
-  clinicalForm.reset();
-  participantDateInput.value = getTodayDateString();
   transitionScreens(resultsScreen, welcomeScreen);
 }
 
-/* ---------- Auto-Scroll & Conditional Inputs (Section A & Clinical) ---------- */
-sexOtherInput.addEventListener('focus', () => {
-  sexOtherRadio.checked = true;
-});
-
-sexOtherRadio.addEventListener('change', () => {
-  if (sexOtherRadio.checked) sexOtherInput.focus();
-});
-
-occupationOtherInput.addEventListener('focus', () => {
-  occupationOtherRadio.checked = true;
-});
-
-occupationOtherRadio.addEventListener('change', () => {
-  if (occupationOtherRadio.checked) occupationOtherInput.focus();
-});
-
-sectionAForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked || radio.value === 'Other') return;
-    scrollToNextQuestion(radio.closest('.form-field'));
-  });
-});
-
-clinicalForm.querySelectorAll('input[name="clinical-diagnosis"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    const currentField = radio.closest('.form-field');
-    if (radio.value !== 'Yes') {
-      clinicalForm.querySelectorAll('input[name="clinical-duration"]').forEach((r) => {
-        r.checked = false;
-      });
-      const q3Field = clinicalForm.querySelector('input[name="clinical-treatment"]')?.closest('.form-field');
-      scrollToNextQuestion(currentField, q3Field);
-    } else {
-      scrollToNextQuestion(currentField);
-    }
-  });
-});
-
-clinicalForm.querySelectorAll('input[name="clinical-duration"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    scrollToNextQuestion(radio.closest('.form-field'));
-  });
-});
-
-clinicalForm.querySelectorAll('input[name="clinical-treatment"]').forEach((radio) => {
-  radio.addEventListener('change', () => {
-    if (!radio.checked) return;
-    const currentField = radio.closest('.form-field');
-    if (radio.value !== 'Yes') {
-      clinicalForm.querySelectorAll('input[name="clinical-treatment-type"]').forEach((c) => {
-        c.checked = false;
-      });
-      treatmentOtherInput.value = '';
-      scrollToNextQuestion(currentField, clinicalForm.querySelector('.section-a-actions'));
-    } else {
-      scrollToNextQuestion(currentField);
-    }
-  });
-});
-
-treatmentOtherInput.addEventListener('focus', () => {
-  treatmentOtherCheckbox.checked = true;
-});
-
-treatmentOtherCheckbox.addEventListener('change', () => {
-  if (treatmentOtherCheckbox.checked) treatmentOtherInput.focus();
-});
-
-/* ---------- Form Submissions ---------- */
-sectionAForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const participantCode = participantCodeInput.value.trim();
-  const date = participantDateInput.value.trim();
-  const ageRaw = participantAgeInput.value.trim();
-  const ageNum = Number(ageRaw);
-  const selectedSexRadio = sectionAForm.querySelector('input[name="participant-sex"]:checked');
-  const selectedMaritalRadio = sectionAForm.querySelector('input[name="participant-marital"]:checked');
-  const selectedEducationRadio = sectionAForm.querySelector('input[name="participant-education"]:checked');
-  const selectedOccupationRadio = sectionAForm.querySelector('input[name="participant-occupation"]:checked');
-  const selectedResidenceRadio = sectionAForm.querySelector('input[name="participant-residence"]:checked');
-
-  if (!participantCode) {
-    sectionAError.textContent = 'Please enter a Participant Code / Name to continue.';
-    sectionAError.classList.remove('hidden');
-    participantCodeInput.focus();
-    return;
-  }
-  if (!date) {
-    sectionAError.textContent = 'Please select a Date to continue.';
-    sectionAError.classList.remove('hidden');
-    participantDateInput.focus();
-    return;
-  }
-  if (!ageRaw || !Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
-    sectionAError.textContent = 'Please enter a valid Age (1–120) to continue.';
-    sectionAError.classList.remove('hidden');
-    participantAgeInput.focus();
-    return;
-  }
-  if (!selectedSexRadio) {
-    sectionAError.textContent = 'Please select an option for Sex to continue.';
-    sectionAError.classList.remove('hidden');
-    return;
-  }
-
-  let sexValue = selectedSexRadio.value;
-  if (sexValue === 'Other') {
-    const customSex = sexOtherInput.value.trim();
-    if (!customSex) {
-      sectionAError.textContent = 'Please enter your self-described response for Sex.';
-      sectionAError.classList.remove('hidden');
-      sexOtherInput.focus();
-      return;
-    }
-    sexValue = `Other (${customSex})`;
-  }
-
-  if (!selectedMaritalRadio) {
-    sectionAError.textContent = 'Please select your Marital Status to continue.';
-    sectionAError.classList.remove('hidden');
-    return;
-  }
-  if (!selectedEducationRadio) {
-    sectionAError.textContent = 'Please select your Educational Qualification to continue.';
-    sectionAError.classList.remove('hidden');
-    return;
-  }
-  if (!selectedOccupationRadio) {
-    sectionAError.textContent = 'Please select your Occupation to continue.';
-    sectionAError.classList.remove('hidden');
-    return;
-  }
-
-  let occupationValue = selectedOccupationRadio.value;
-  if (occupationValue === 'Other') {
-    const customOccupation = occupationOtherInput.value.trim();
-    if (!customOccupation) {
-      sectionAError.textContent = 'Please specify your Occupation under Other.';
-      sectionAError.classList.remove('hidden');
-      occupationOtherInput.focus();
-      return;
-    }
-    occupationValue = `Other (${customOccupation})`;
-  }
-
-  if (!selectedResidenceRadio) {
-    sectionAError.textContent = 'Please select your Residence to continue.';
-    sectionAError.classList.remove('hidden');
-    return;
-  }
-
-  sectionAError.classList.add('hidden');
-  state.demographics = {
-    ...state.demographics,
-    participantCode,
-    date,
-    age: String(ageNum),
-    sex: sexValue,
-    maritalStatus: selectedMaritalRadio.value,
-    education: selectedEducationRadio.value,
-    occupation: occupationValue,
-    residence: selectedResidenceRadio.value,
-  };
-  showClinicalScreen();
-});
-
-clinicalForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const selectedDiagnosis = clinicalForm.querySelector('input[name="clinical-diagnosis"]:checked');
-  if (!selectedDiagnosis) {
-    clinicalError.textContent = 'Please answer Question 1 to continue.';
-    clinicalError.classList.remove('hidden');
-    return;
-  }
-
-  let diagnosisDuration = '';
-  if (selectedDiagnosis.value === 'Yes') {
-    const selectedDuration = clinicalForm.querySelector('input[name="clinical-duration"]:checked');
-    if (!selectedDuration) {
-      clinicalError.textContent = 'Please select how long ago you were first diagnosed (Question 2).';
-      clinicalError.classList.remove('hidden');
-      return;
-    }
-    diagnosisDuration = selectedDuration.value;
-  }
-
-  const selectedTreatment = clinicalForm.querySelector('input[name="clinical-treatment"]:checked');
-  if (!selectedTreatment) {
-    clinicalError.textContent = 'Please answer Question 3 to continue.';
-    clinicalError.classList.remove('hidden');
-    return;
-  }
-
-  let treatmentTypes = '';
-  if (selectedTreatment.value === 'Yes') {
-    const checkedTypes = Array.from(
-      clinicalForm.querySelectorAll('input[name="clinical-treatment-type"]:checked'),
-    );
-    if (checkedTypes.length === 0) {
-      clinicalError.textContent = 'Please select at least one treatment type (Question 4).';
-      clinicalError.classList.remove('hidden');
-      return;
-    }
-
-    const labels = [];
-    for (const box of checkedTypes) {
-      if (box.value === 'Other') {
-        const customTreatment = treatmentOtherInput.value.trim();
-        if (!customTreatment) {
-          clinicalError.textContent = 'Please specify your treatment under Other.';
-          clinicalError.classList.remove('hidden');
-          treatmentOtherInput.focus();
-          return;
-        }
-        labels.push(`Other (${customTreatment})`);
-      } else {
-        labels.push(box.value);
-      }
-    }
-    treatmentTypes = labels.join(', ');
-  }
-
-  clinicalError.classList.add('hidden');
-  state.demographics.priorDiagnosis = selectedDiagnosis.value;
-  state.demographics.diagnosisDuration = diagnosisDuration;
-  state.demographics.currentTreatment = selectedTreatment.value;
-  state.demographics.treatmentTypes = treatmentTypes;
-  showSectionBIntro();
-});
-
 /* ---------- Navigation Buttons ---------- */
 introContinueBtn.addEventListener('click', showWelcomeCard);
-welcomeStartBtn.addEventListener('click', showSectionA);
-sectionABackBtn.addEventListener('click', backToWelcome);
-clinicalBackBtn.addEventListener('click', backToSectionA);
-sectionBBackBtn.addEventListener('click', backToClinicalFromSectionB);
-sectionBIntroNextBtn.addEventListener('click', startWizard);
+welcomeStartBtn.addEventListener('click', startSectionAWizard);
+sectionBBackBtn.addEventListener('click', backToClinicalFromSectionBIntro);
+sectionBIntroNextBtn.addEventListener('click', startSectionB);
 sectionCIntroBackBtn.addEventListener('click', backToSectionBFromSectionCIntro);
 sectionCIntroNextBtn.addEventListener('click', startSectionC);
 wizardBackBtn.addEventListener('click', retreatWizard);
-wizardNextBtn.addEventListener('click', () => {
-  if (state.wizardLocked) return;
-  const step = WIZARD_STEPS[state.wizardIndex];
-  const saved = getStepAnswer(step);
-  if (saved == null || saved === '') {
-    wizardError.textContent = 'Please select an option to continue.';
-    wizardError.classList.remove('hidden');
-    return;
-  }
-  state.wizardLocked = true;
-  advanceWizard();
-});
+wizardNextBtn.addEventListener('click', handleWizardNextClick);
 resultsRestartBtn.addEventListener('click', restartAssessment);
 
 autoIntroTimer = setTimeout(showWelcomeCard, 5500);

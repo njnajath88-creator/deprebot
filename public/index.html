@@ -100,373 +100,7 @@
     </div>
   </section>
 
-  <!-- 3. Section A : Demographic Variable -->
-  <section id="section-a-screen" class="section-a-screen hidden" aria-label="Section A Demographic Variable">
-    <div class="section-a-card">
-      <div class="section-a-header">
-        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
-        <div>
-          <span class="section-a-eyebrow">Participant Information</span>
-          <h2 class="section-a-title">i. Section A : Demographic Variable</h2>
-        </div>
-      </div>
-
-      <p class="section-a-note">
-        Please choose or enter the right option before beginning the screening questions.
-      </p>
-
-      <div id="section-a-error" class="form-error hidden" role="alert"></div>
-
-      <form id="section-a-form" class="section-a-form" novalidate>
-        <div class="form-field">
-          <label class="field-label" for="participant-code-input">Participant Code</label>
-          <input id="participant-code-input" type="text" class="field-input" placeholder="Enter name" maxlength="60"
-            required />
-        </div>
-
-        <div class="form-field">
-          <label class="field-label" for="participant-date-input">Date</label>
-          <input id="participant-date-input" type="date" class="field-input" required />
-        </div>
-
-        <div class="form-field">
-          <label class="field-label" for="participant-age-input">Age</label>
-          <input id="participant-age-input" type="number" class="field-input" placeholder="Enter age" min="1" max="120"
-            required />
-        </div>
-
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">Sex</legend>
-          <div class="tick-options">
-            <label class="tick-option">
-              <input type="radio" name="participant-sex" value="Male" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Male</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-sex" value="Female" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Female</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-sex" value="Prefer not to say" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Prefer not to say</span>
-            </label>
-
-            <div class="tick-option tick-option-other">
-              <label class="tick-other-toggle">
-                <input id="sex-other-radio" type="radio" name="participant-sex" value="Other" class="tick-input" />
-                <span class="tick-box" aria-hidden="true"></span>
-                <span class="tick-text">Other / self-describe:</span>
-              </label>
-              <input id="sex-other-input" type="text" class="other-line-input" placeholder="Please specify..."
-                maxlength="60" aria-label="Self-describe sex" />
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">Marital Status</legend>
-          <div class="tick-options tick-options-grid">
-            <label class="tick-option">
-              <input type="radio" name="participant-marital" value="UnMarried" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">UnMarried</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-marital" value="Married" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Married</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-marital" value="Widowed" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Widowed</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-marital" value="Divorced/separated" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Divorced/separated</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">Educational Qualification</legend>
-          <div class="tick-options tick-options-grid">
-            <label class="tick-option">
-              <input type="radio" name="participant-education" value="No formal education" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">No formal education</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-education" value="Primary" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Primary</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-education" value="Secondary" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Secondary</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-education" value="PUC" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">PUC</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-education" value="Graduate" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Graduate</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-education" value="Postgraduate" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Postgraduate</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">Occupation</legend>
-          <div class="tick-options tick-options-grid">
-            <label class="tick-option">
-              <input type="radio" name="participant-occupation" value="Employed" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Employed</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-occupation" value="Self-employed" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Self-employed</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-occupation" value="Homemaker" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Homemaker</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-occupation" value="Student" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Student</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-occupation" value="Unemployed" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Unemployed</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="participant-occupation" value="Retired" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Retired</span>
-            </label>
-
-            <div class="tick-option tick-option-other tick-span-full">
-              <label class="tick-other-toggle">
-                <input id="occupation-other-radio" type="radio" name="participant-occupation" value="Other"
-                  class="tick-input" />
-                <span class="tick-box" aria-hidden="true"></span>
-                <span class="tick-text">Other:</span>
-              </label>
-              <input id="occupation-other-input" type="text" class="other-line-input" placeholder="Please specify..."
-                maxlength="60" aria-label="Other occupation" />
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">Residence</legend>
-          <div class="tick-options tick-options-grid">
-            <label class="tick-option">
-              <input type="radio" name="participant-residence" value="Urban" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Urban</span>
-            </label>
-            <label class="tick-option">
-              <input type="radio" name="participant-residence" value="Semi-urban" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Semi-urban</span>
-            </label>
-            <label class="tick-option">
-              <input type="radio" name="participant-residence" value="Rural" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Rural</span>
-            </label>
-
-          </div>
-        </fieldset>
-
-        <div class="section-a-actions">
-          <button id="section-a-back-btn" type="button" class="secondary-btn">Back</button>
-          <button id="section-a-submit-btn" type="submit" class="primary-btn">Continue</button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- 4. Clinical Characteristics -->
-  <section id="clinical-screen" class="section-a-screen hidden" aria-label="Clinical Characteristics">
-    <div class="section-a-card">
-      <div class="section-a-header">
-        <img class="section-a-logo" src="./logo.svg" alt="DepreBot logo" />
-        <div>
-          <span class="section-a-eyebrow">Section A (Continued)</span>
-          <h2 class="section-a-title">ii. Clinical Characteristics</h2>
-        </div>
-      </div>
-
-      <div id="clinical-error" class="form-error hidden" role="alert"></div>
-
-      <form id="clinical-form" class="section-a-form" novalidate>
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">1. Have you previously been diagnosed with depression by a qualified health
-            professional?</legend>
-          <div class="tick-options">
-            <label class="tick-option">
-              <input type="radio" name="clinical-diagnosis" value="Yes" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Yes</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-diagnosis" value="No" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">No</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-diagnosis" value="Unsure" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Unsure</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-diagnosis" value="Prefer not to say" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Prefer not to say</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset id="clinical-duration-group" class="form-field sex-fieldset">
-          <legend class="field-label">2. If yes, how long ago were you first diagnosed?</legend>
-          <div class="tick-options tick-options-grid">
-            <label class="tick-option">
-              <input type="radio" name="clinical-duration" value="0–6 months" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">0–6 months</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-duration" value="6–12 months" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">6–12 months</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-duration" value="1–5 years" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">1–5 years</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-duration" value="More than 5 years" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">More than 5 years</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="form-field sex-fieldset">
-          <legend class="field-label">3. Are you currently receiving treatment for depression?</legend>
-          <div class="tick-options">
-            <label class="tick-option">
-              <input type="radio" name="clinical-treatment" value="Yes" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Yes</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-treatment" value="No" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">No</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-treatment" value="Unsure" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Unsure</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="radio" name="clinical-treatment" value="Prefer not to say" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Prefer not to say</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset id="clinical-treatment-type-group" class="form-field sex-fieldset">
-          <legend class="field-label">4. If yes, what type of treatment are you currently receiving? (Select all that
-            apply)</legend>
-          <div class="tick-options">
-            <label class="tick-option">
-              <input type="checkbox" name="clinical-treatment-type" value="Medication" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Medication</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="checkbox" name="clinical-treatment-type" value="Counselling / psychotherapy"
-                class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Counselling / psychotherapy</span>
-            </label>
-
-            <label class="tick-option">
-              <input type="checkbox" name="clinical-treatment-type" value="Both" class="tick-input" />
-              <span class="tick-box" aria-hidden="true"></span>
-              <span class="tick-text">Both</span>
-            </label>
-
-            <div class="tick-option tick-option-other">
-              <label class="tick-other-toggle">
-                <input id="treatment-other-checkbox" type="checkbox" name="clinical-treatment-type" value="Other"
-                  class="tick-input" />
-                <span class="tick-box" aria-hidden="true"></span>
-                <span class="tick-text">Other:</span>
-              </label>
-              <input id="treatment-other-input" type="text" class="other-line-input" placeholder="Please specify..."
-                maxlength="60" aria-label="Other treatment type" />
-            </div>
-          </div>
-        </fieldset>
-
-        <div class="section-a-actions">
-          <button id="clinical-back-btn" type="button" class="secondary-btn">Back</button>
-          <button id="clinical-submit-btn" type="submit" class="primary-btn">Continue</button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- 5. Section B : Depression Screening Using AI-Based Interactive Tool Introduction -->
+  <!-- 3. Section B : Depression Screening Using AI-Based Interactive Tool Introduction -->
   <section id="section-b-intro-screen" class="section-a-screen hidden"
     aria-label="Section B Depression Screening Using AI-Based Interactive Tool">
     <div class="section-a-card">
@@ -476,11 +110,6 @@
           <span class="section-a-eyebrow">Section B</span>
           <h2 class="section-a-title">Depression Screening Using AI-Based Interactive Tool</h2>
         </div>
-      </div>
-
-      <div class="study-banner" aria-label="Research Study Title">
-        A STUDY ON THE EFFECTIVENESS OF AN AI-BASED INTERACTIVE TOOL FOR DEPRESSION SCREENING AMONG DEPRESSIVE PATIENTS
-        AT A SELECTED HOSPITAL IN BENGALURU
       </div>
 
       <div class="intro-instructions" aria-label="Introduction">
@@ -501,7 +130,7 @@
     </div>
   </section>
 
-  <!-- 6. One-by-One Question Wizard (Section B Q1–Q21 & Section C Q1–Q5) -->
+  <!-- 4. One-by-One Question Wizard (Section A, Clinical, Section B & Section C) -->
   <section id="wizard-screen" class="section-a-screen hidden" aria-label="Screening Questions">
     <div class="section-a-card wizard-card">
       <div class="section-a-header">
@@ -532,11 +161,11 @@
         <button id="wizard-next-btn" type="button" class="primary-btn hidden">Next →</button>
       </div>
 
-      <p class="wizard-hint">Tap an option to automatically move to the next question.</p>
+      <p id="wizard-hint" class="wizard-hint">Tap an option to automatically move to the next question.</p>
     </div>
   </section>
 
-  <!-- 7. Section C Introduction -->
+  <!-- 5. Section C Introduction -->
   <section id="section-c-intro-screen" class="section-a-screen hidden"
     aria-label="Section C Usability and Satisfaction Assessment">
     <div class="section-a-card">
@@ -562,7 +191,7 @@
     </div>
   </section>
 
-  <!-- 8. Completion Screen (Scoring is visible to admins only) -->
+  <!-- 6. Completion Screen (Scoring is visible to admins only) -->
   <section id="results-screen" class="section-a-screen hidden" aria-label="Screening Complete">
     <div class="section-a-card">
       <div class="section-a-header">
