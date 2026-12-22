@@ -653,3 +653,49 @@ body {
     font-size: 16px;
   }
 }
+
+/* Admin QR Modal */
+.qr-admin-card {
+  max-width: 440px;
+}
+
+.qr-admin-body {
+  align-items: center;
+  text-align: center;
+}
+
+.qr-admin-frame {
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--mint-200);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.qr-admin-img {
+  width: 220px;
+  height: 220px;
+  display: block;
+}
+
+.qr-admin-url {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--teal-700);
+  background: var(--mint-50);
+  border: 1px solid var(--mint-100);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.qr-admin-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.qr-admin-actions .btn {
+  text-decoration: none;
+  justify-content: center;
+}

@@ -123,6 +123,78 @@ body {
   margin-top: 6px;
 }
 
+.qr-modal-card {
+  max-width: 390px;
+}
+
+.qr-modal-frame {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid var(--mint-200);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 10px;
+}
+
+.qr-modal-img {
+  width: 196px;
+  height: 196px;
+  display: block;
+}
+
+.qr-modal-url {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--teal-700);
+}
+
+.qr-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.qr-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.86rem;
+  padding: 10px 12px;
+}
+
+.welcome-qr-link {
+  margin-top: 12px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px dashed var(--mint-200);
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: var(--teal-700);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.welcome-qr-link:hover {
+  background: var(--mint-50);
+  border-color: var(--teal-600);
+}
+
+.welcome-qr-link svg {
+  width: 16px;
+  height: 16px;
+  color: var(--coral-500);
+  flex-shrink: 0;
+}
+
 /* ---------- 1. Small & Neat Intro Splash ---------- */
 .intro-screen {
   min-height: 100vh;

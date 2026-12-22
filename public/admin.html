@@ -53,6 +53,7 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="qr-btn" type="button" class="btn btn-outline">QR Code</button>
         <button id="refresh-btn" type="button" class="btn btn-outline">Refresh</button>
         <button id="export-csv-btn" type="button" class="btn btn-accent">Export CSV (Excel)</button>
         <button id="logout-btn" type="button" class="btn btn-ghost">Sign out</button>
@@ -158,6 +159,34 @@
         <button id="detail-close-btn" type="button" class="btn btn-outline btn-sm">Close</button>
       </div>
       <div id="detail-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 4. Share / Install QR Code Modal -->
+  <div id="admin-qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-qr-title">
+    <div class="modal-card qr-admin-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Share With Participants</span>
+          <h2 id="admin-qr-title" class="modal-title">App QR Code</h2>
+        </div>
+        <button id="admin-qr-close-btn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div class="modal-body qr-admin-body">
+        <p class="muted-text" style="margin: 0;">
+          Let participants scan this QR code with their phone camera to open and install DepreBot directly.
+        </p>
+        <div class="qr-admin-frame">
+          <img src="./icons/deprebot-qr.svg" alt="QR code for https://deprebot.vercel.app/" class="qr-admin-img" />
+        </div>
+        <div class="qr-admin-url">https://deprebot.vercel.app/</div>
+        <div class="qr-admin-actions">
+          <button id="admin-qr-copy-btn" type="button" class="btn btn-primary">Copy Link</button>
+          <a href="./icons/deprebot-qr.png" download="deprebot-qr.png" class="btn btn-outline">Download PNG</a>
+          <a href="./icons/deprebot-qr.svg" download="deprebot-qr.svg" class="btn btn-outline">Download SVG</a>
+          <a href="./qr.html" target="_blank" rel="noopener" class="btn btn-accent">Open Printable Poster</a>
+        </div>
+      </div>
     </div>
   </div>
 

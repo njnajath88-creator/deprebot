@@ -19,6 +19,10 @@ const dashboardError = document.getElementById('dashboard-error');
 const refreshBtn = document.getElementById('refresh-btn');
 const exportCsvBtn = document.getElementById('export-csv-btn');
 const logoutBtn = document.getElementById('logout-btn');
+const qrBtn = document.getElementById('qr-btn');
+const adminQrModal = document.getElementById('admin-qr-modal');
+const adminQrCloseBtn = document.getElementById('admin-qr-close-btn');
+const adminQrCopyBtn = document.getElementById('admin-qr-copy-btn');
 
 const statTotal = document.getElementById('stat-total');
 const statAvgB = document.getElementById('stat-avg-b');
@@ -475,6 +479,26 @@ logoutBtn.addEventListener('click', () => {
 detailCloseBtn.addEventListener('click', () => detailModal.classList.add('hidden'));
 detailModal.addEventListener('click', (event) => {
   if (event.target === detailModal) detailModal.classList.add('hidden');
+});
+
+qrBtn.addEventListener('click', () => adminQrModal.classList.remove('hidden'));
+adminQrCloseBtn.addEventListener('click', () => adminQrModal.classList.add('hidden'));
+adminQrModal.addEventListener('click', (event) => {
+  if (event.target === adminQrModal) adminQrModal.classList.add('hidden');
+});
+adminQrCopyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('https://deprebot.vercel.app/');
+    adminQrCopyBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      adminQrCopyBtn.textContent = 'Copy Link';
+    }, 1800);
+  } catch {
+    adminQrCopyBtn.textContent = 'Copy failed';
+    setTimeout(() => {
+      adminQrCopyBtn.textContent = 'Copy Link';
+    }, 1800);
+  }
 });
 
 if (adminPassword) {

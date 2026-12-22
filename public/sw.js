@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deprebot-app-v7';
+const CACHE_NAME = 'deprebot-app-v8';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -7,11 +7,14 @@ const APP_SHELL = [
   '/questions-data.js',
   '/scoring.js',
   '/logo.svg',
+  '/qr.html',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',
   '/icons/apple-touch-icon.png',
+  '/icons/deprebot-qr.svg',
+  '/icons/deprebot-qr.png',
 ];
 
 self.addEventListener('install', (event) => {

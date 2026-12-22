@@ -758,3 +758,29 @@ function initPwa() {
 }
 
 initPwa();
+
+/* ---------- QR Code Share / Install Modal ---------- */
+function initQrModal() {
+  const qrBtn = document.getElementById('welcome-qr-btn');
+  const qrModal = document.getElementById('qr-modal');
+  const qrCloseBtn = document.getElementById('qr-modal-close-btn');
+  if (!qrBtn || !qrModal) return;
+
+  qrBtn.addEventListener('click', () => {
+    qrModal.classList.remove('hidden');
+  });
+
+  if (qrCloseBtn) {
+    qrCloseBtn.addEventListener('click', () => {
+      qrModal.classList.add('hidden');
+    });
+  }
+
+  qrModal.addEventListener('click', (event) => {
+    if (event.target === qrModal) {
+      qrModal.classList.add('hidden');
+    }
+  });
+}
+
+initQrModal();
